@@ -29,6 +29,7 @@
     "@angular/language-server": "^21.2.15",
     "@eslint/js": "^10.0.1",
     "@tailwindcss/postcss": "^4.1.12",
+    "daisyui": "^5.5.20",
     "eslint": "^10.4.1",
     "globals": "^17.6.0",
     "jsdom": "^28.0.0",
