@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { LoginForm } from './login.types';
 import { LoginService } from './login.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-login',
@@ -13,6 +14,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 })
 export class Login {
   private loginService = inject(LoginService);
+  private authService = inject(AuthService);
+
   private router = inject(Router);
 
   isLoading = signal(false);
@@ -48,8 +51,9 @@ export class Login {
     };
 
     this.loginService.login(body).subscribe({
-      next: (_res) => {
+      next: (res) => {
         this.isLoading.set(false);
+        this.authService.setAccessToken(res.body!.accessToken);
         this.router.navigate(['/game/sheet']);
       },
       error: (err) => {
