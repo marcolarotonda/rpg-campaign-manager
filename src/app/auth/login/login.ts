@@ -1,8 +1,9 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { LoginForm } from './login.types';
 import { LoginService } from './login.service';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -12,6 +13,11 @@ import { LoginService } from './login.service';
 })
 export class Login {
   private loginService = inject(LoginService);
+  private router = inject(Router);
+
+  isLoading = signal(false);
+  errorMessage = signal<string | null>(null);
+
   loginForm = new FormGroup<LoginForm>({
     email: new FormControl('', {
       nonNullable: true,
@@ -33,13 +39,33 @@ export class Login {
       return;
     }
 
+    this.isLoading.set(true);
+    this.errorMessage.set(null);
+
     const body = {
       email: this.loginForm.controls.email.value!,
       password: this.loginForm.controls.password.value!,
     };
+
     this.loginService.login(body).subscribe({
-      next: () => {},
-      error: () => {},
+      next: (_res) => {
+        this.isLoading.set(false);
+        this.router.navigate(['/game/sheet']);
+      },
+      error: (err) => {
+        this.isLoading.set(false);
+        this.errorMessage.set(this.getErrorMessage(err));
+      },
     });
+  }
+
+  private getErrorMessage(err: HttpErrorResponse): string {
+    if (err.status === 401) {
+      return 'Email o password non corretti.';
+    }
+    if (err.status === 0) {
+      return 'Impossibile contattare il server. Controlla la connessione.';
+    }
+    return 'Si è verificato un errore. Riprova più tardi.';
   }
 }
