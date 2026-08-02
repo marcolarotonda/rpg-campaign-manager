@@ -2,5 +2,6 @@ import { Environment } from './environment.types';
 
 export const environment: Environment = {
   production: false,
-  apiUrl: 'http://localhost:3000/auth/v1',
+  authApiUrl: 'http://localhost:3000/auth/v1',
+  beApiUrl: 'http://localhost:3001'
 };
