@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class LoginService {
-  private apiUrl = environment.apiUrl;
+  private apiUrl = environment.authApiUrl;
   private http = inject(HttpClient);
 
   login(body: LoginBody): Observable<HttpResponse<{ accessToken: string }>> {

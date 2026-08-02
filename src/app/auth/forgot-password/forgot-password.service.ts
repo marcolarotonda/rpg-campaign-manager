@@ -5,7 +5,7 @@ import { ForgotPasswordBody } from './forgot-password.types';
 
 @Injectable({ providedIn: 'root' })
 export class ForgotPasswordService {
-  private apiUrl = environment.apiUrl;
+  private apiUrl = environment.authApiUrl;
   private http = inject(HttpClient);
   forgotPassword(body: ForgotPasswordBody) {
     return this.http.post(`${this.apiUrl}/forgot-password`, body, {

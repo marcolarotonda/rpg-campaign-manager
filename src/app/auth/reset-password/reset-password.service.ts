@@ -5,7 +5,7 @@ import { ResetPasswordBody } from './reset-password.types';
 
 @Injectable({ providedIn: 'root' })
 export class ResetPasswordService {
-  private apiUrl = environment.apiUrl;
+  private apiUrl = environment.authApiUrl;
   private http = inject(HttpClient);
 
   resetPassword(body: ResetPasswordBody) {

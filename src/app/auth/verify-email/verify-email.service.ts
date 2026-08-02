@@ -5,7 +5,7 @@ import { VerifyEmailBody } from './verify-email.types';
 
 @Injectable({ providedIn: 'root' })
 export class VerifyEmailService {
-  private apiUrl = environment.apiUrl;
+  private apiUrl = environment.authApiUrl;
   private http = inject(HttpClient);
   verifyEmail(body: VerifyEmailBody) {
     return this.http.post(`${this.apiUrl}/verify-email`, body, {

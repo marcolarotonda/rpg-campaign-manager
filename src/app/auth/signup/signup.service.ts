@@ -5,7 +5,7 @@ import { SignupBody } from './signup.types';
 
 @Injectable({ providedIn: 'root' })
 export class SignupService {
-  private apiUrl = environment.apiUrl;
+  private apiUrl = environment.authApiUrl;
   private http = inject(HttpClient);
   signup(body: SignupBody) {
     return this.http.post(`${this.apiUrl}/signup`, body, {

@@ -6,7 +6,7 @@ import { environment } from 'src/environments/environment';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
-  private apiUrl = environment.apiUrl;
+  private apiUrl = environment.authApiUrl;
   private accessToken = signal<string | null>(null);
 
   isAuthenticated = computed(() => !!this.accessToken());
