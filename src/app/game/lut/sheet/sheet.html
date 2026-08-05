@@ -1,1 +1,193 @@
-<p>lut sheet works!</p>
+<div class="min-h-screen bg-base-200 p-4 md:p-8">
+  <!-- Loading -->
+  @if (isLoading()) {
+    <div class="min-h-screen flex items-center justify-center">
+      <span class="loading loading-spinner loading-lg"></span>
+    </div>
+  }
+
+  <!-- Errore -->
+  @if (errorMessage()) {
+    <div class="max-w-3xl mx-auto">
+      <div class="alert alert-error text-sm">
+        <span>{{ errorMessage() }}</span>
+      </div>
+    </div>
+  }
+
+  <!-- Scheda personaggio -->
+  @if (character(); as character) {
+    <div class="max-w-4xl mx-auto flex flex-col gap-6">
+      <!-- Header: nome, razza, classe -->
+      <div class="card shadow-2xl bg-base-100">
+        <div class="card-body">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <h2 class="text-3xl font-bold">{{ character.name }}</h2>
+              <p class="text-sm opacity-70 mt-1">
+                {{ character.race.name }} · {{ character.class.name }}
+              </p>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="badge badge-lg badge-warning gap-1">
+                <span>{{ character.gold }} oro</span>
+              </div>
+              <div class="badge badge-lg badge-neutral gap-1">
+                <span>Armatura {{ character.armor }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats principali: salute, mana -->
+      <div class="stats stats-vertical md:stats-horizontal shadow-2xl bg-base-100">
+        <div class="stat">
+          <div class="stat-title">Salute</div>
+          <div class="stat-value text-error">
+            {{ character.actualHealth }} / {{ character.maxHealth }}
+          </div>
+          <div class="stat-desc">
+            <progress
+              class="progress progress-error w-full mt-1"
+              [value]="character.actualHealth"
+              [max]="character.maxHealth"
+            ></progress>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-title">Mana</div>
+          <div class="stat-value text-info">
+            {{ character.actualMana }} / {{ character.maxMana }}
+          </div>
+          <div class="stat-desc">
+            <progress
+              class="progress progress-info w-full mt-1"
+              [value]="character.actualMana"
+              [max]="character.maxMana"
+            ></progress>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caratteristiche -->
+      <div class="card shadow-2xl bg-base-100">
+        <div class="card-body">
+          <h3 class="card-title text-lg mb-2">Caratteristiche</h3>
+
+          @if (character.characteristicValues.length === 0) {
+            <p class="text-sm opacity-70">Nessuna caratteristica assegnata.</p>
+          }
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            @for (cv of character.characteristicValues; track cv.id) {
+              <div class="rounded-box border border-base-300 p-3 flex flex-col items-center gap-1">
+                <span class="text-xs opacity-60">Caratteristica #{{ cv.characteristicId }}</span>
+                <span class="text-xl font-bold">
+                  {{ cv.modifier > 0 ? '+' : '' }}{{ cv.modifier }}
+                </span>
+                <div class="flex gap-1">
+                  @if (cv.doubleDice) {
+                    <span class="badge badge-xs badge-primary">Dadi doppi</span>
+                  }
+                  @if (cv.merit) {
+                    <span class="badge badge-xs badge-success">Merito</span>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Abilità -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Abilità di classe -->
+        <div class="card shadow-2xl bg-base-100">
+          <div class="card-body">
+            <h3 class="card-title text-lg mb-2">
+              Abilità di classe
+              <span class="badge badge-outline">{{ character.class.name }}</span>
+            </h3>
+
+            @if (character.classAbilities.length === 0) {
+              <p class="text-sm opacity-70">Nessuna abilità di classe.</p>
+            }
+
+            <ul class="flex flex-col gap-3">
+              @for (ability of character.classAbilities; track ability.id) {
+                <li class="border border-base-300 rounded-box p-3">
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="font-semibold">{{ ability.name }}</span>
+                    @if (ability.tag) {
+                      <span class="badge badge-sm badge-secondary">{{ ability.tag }}</span>
+                    }
+                  </div>
+                  <p class="text-sm opacity-70">{{ ability.description }}</p>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+
+        <!-- Abilità di razza -->
+        <div class="card shadow-2xl bg-base-100">
+          <div class="card-body">
+            <h3 class="card-title text-lg mb-2">
+              Abilità di razza
+              <span class="badge badge-outline">{{ character.race.name }}</span>
+            </h3>
+
+            @if (character.race.abilities.length === 0) {
+              <p class="text-sm opacity-70">Nessuna abilità di razza.</p>
+            }
+
+            <ul class="flex flex-col gap-3">
+              @for (ability of character.race.abilities; track ability.id) {
+                <li class="border border-base-300 rounded-box p-3">
+                  <span class="font-semibold block mb-1">{{ ability.name }}</span>
+                  <p class="text-sm opacity-70">{{ ability.description }}</p>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventario -->
+      <div class="card shadow-2xl bg-base-100">
+        <div class="card-body">
+          <h3 class="card-title text-lg mb-2">Inventario</h3>
+
+          @if (character.items.length === 0) {
+            <p class="text-sm opacity-70">L'inventario è vuoto.</p>
+          } @else {
+            <div class="overflow-x-auto">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Oggetto</th>
+                    <th>Descrizione</th>
+                    <th class="text-right">Quantità</th>
+                    <th class="text-right">Valore</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (item of character.items; track item.id) {
+                    <tr>
+                      <td class="font-medium">{{ item.name }}</td>
+                      <td class="opacity-70">{{ item.description ?? '—' }}</td>
+                      <td class="text-right">{{ item.quantity }}</td>
+                      <td class="text-right">{{ item.value ?? '—' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</div>
