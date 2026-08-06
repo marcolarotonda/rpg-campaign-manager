@@ -1,0 +1,70 @@
+export type Character = {
+  id: number;
+  name: string;
+  armor: number;
+  maxHealth: number;
+  actualHealth: number;
+  maxMana: number;
+  actualMana: number;
+  gold: number;
+  exp: number;
+  race: Race;
+  class: Class;
+  characteristicValues: CharacteristicValues[];
+  classAbilities: ClassAbilities[];
+  items: Item[];
+};
+
+export type Race = {
+  id: number;
+  name: string;
+  health: number;
+  mana: number;
+  abilities: RaceAbility[];
+};
+
+export type RaceAbility = {
+  id: number;
+  name: string;
+  raceId: number;
+  description: string;
+};
+
+export type Class = {
+  id: number;
+  name: string;
+  healthModifier: number;
+  manaModifier: number;
+};
+
+export type CharacteristicValues = {
+  id: number;
+  characterId: number;
+  characteristicId: number;
+  modifier: number;
+  doubleDice: boolean;
+  merit: boolean;
+  characteristic: Characteristic;
+};
+
+export type Characteristic = {
+  id: number;
+  name: string;
+  order: number;
+};
+
+export type ClassAbilities = {
+  id: number;
+  name: string;
+  description: string;
+  tag: string | null;
+};
+
+export type Item = {
+  id: number;
+  name: string;
+  characterId: number;
+  description: string | null;
+  quantity: number;
+  value: number | null;
+};

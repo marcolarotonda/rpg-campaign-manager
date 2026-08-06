@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { Character } from './sheet';
+import { Character } from './sheet.types';
 
 @Injectable({ providedIn: 'root' })
 export class SheetService {
