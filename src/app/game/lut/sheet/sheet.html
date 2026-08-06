@@ -21,39 +21,38 @@
           <h1 class="text-3xl md:text-4xl text-primary tracking-wide">L'Ultima Torcia</h1>
           <h2 class="text-xl tracking-[0.15em] uppercase mt-1 mb-4">Scheda del Personaggio</h2>
 
-          <!-- Nome / Razza / Ruolo come 3 campi distinti -->
+          <!-- Nome / Razza / Ruolo / Pregio come campi distinti -->
           <div class="flex flex-wrap gap-6 mb-2">
             <div>
-              <span class="uppercase text-xs tracking-wide opacity-70 block">Nome</span>
+              <span class="uppercase text-sm tracking-wide opacity-70 block">Nome</span>
               <span class="border-b border-dotted border-primary px-1 text-lg font-semibold">{{
                 character.name
               }}</span>
             </div>
             <div>
-              <span class="uppercase text-xs tracking-wide opacity-70 block">Razza</span>
+              <span class="uppercase text-sm tracking-wide opacity-70 block">Razza</span>
               <span class="border-b border-dotted border-primary px-1 text-lg">{{
                 character.race.name
               }}</span>
             </div>
             <div>
-              <span class="uppercase text-xs tracking-wide opacity-70 block">Ruolo</span>
+              <span class="uppercase text-sm tracking-wide opacity-70 block">Ruolo</span>
               <span class="border-b border-dotted border-primary px-1 text-lg">{{
                 character.class.name
               }}</span>
             </div>
+            <div>
+              <span class="uppercase text-sm tracking-wide opacity-70 block">Pregio</span>
+              <span class="border-b border-dotted border-primary px-1 text-lg inline-block min-w-[160px]"
+                >{{ merit() }}</span
+              >
+            </div>
           </div>
-
-          <p class="text-lg leading-relaxed">
-            <span class="uppercase tracking-wide opacity-70">Pregio</span>
-            <span class="border-b border-dotted border-primary px-2 inline-block min-w-[220px]"
-              >&nbsp;{{ merit() }}</span
-            >
-          </p>
         </div>
       </div>
 
       <!-- ===================== CARATTERISTICHE + ARMATURA/SALUTE/MANA ===================== -->
-      <div class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <!-- Caratteristiche -->
         <div>
           <h3 class="text-lg text-primary mb-3 tracking-wide">Caratteristiche</h3>
@@ -86,13 +85,17 @@
             }
           </ul>
         </div>
-        <!-- Armatura / Salute / Mana -->
-        <div class="flex gap-8 justify-center md:justify-start">
+
+        <!-- Armatura / Salute / Mana: una riga ciascuno, allineate col bordo sinistro delle abilita' -->
+        <div class="flex flex-col gap-3 w-full">
+          <!-- Spacer invisibile, stessa altezza del titolo "Caratteristiche", per far partire questo blocco all'altezza della prima caratteristica -->
+          <h3 class="text-lg mb-3 tracking-wide invisible" aria-hidden="true">Caratteristiche</h3>
+
           <!-- Armatura: solo valore, non ha un "max" nello schema -->
-          <div class="flex flex-col items-center gap-1 w-24">
+          <div class="flex items-center gap-3">
             <svg
               viewBox="0 0 24 24"
-              class="w-9 h-9 fill-none stroke-base-content"
+              class="w-8 h-8 shrink-0 fill-none stroke-base-content"
               stroke-width="1.5"
             >
               <path
@@ -100,40 +103,38 @@
                 stroke-linejoin="round"
               />
             </svg>
-            <span class="text-xs uppercase tracking-wide opacity-70">Armatura</span>
-            <span class="font-semibold text-lg">
-              {{ character.armor }}
-            </span>
+            <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0">Armatura</span>
+            <span class="font-semibold text-xl">{{ character.armor }}</span>
           </div>
 
           <!-- Salute: barra attuale/max -->
-          <div class="flex flex-col items-center gap-1 w-28">
-            <svg viewBox="0 0 24 24" class="w-9 h-9 fill-error">
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-error">
               <path d="M12 2c3 4.5 6 8.2 6 12a6 6 0 1 1-12 0c0-3.8 3-7.5 6-12Z" />
             </svg>
-            <span class="text-xs uppercase tracking-wide opacity-70">Salute</span>
+            <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0">Salute</span>
             <progress
-              class="progress progress-error w-full"
+              class="progress progress-error flex-1"
               [value]="character.actualHealth"
               [max]="character.maxHealth"
             ></progress>
-            <span class="font-semibold text-lg"
+            <span class="font-semibold text-base whitespace-nowrap"
               >{{ character.actualHealth }} / {{ character.maxHealth }}</span
             >
           </div>
 
           <!-- Mana: barra attuale/max -->
-          <div class="flex flex-col items-center gap-1 w-28">
-            <svg viewBox="0 0 24 24" class="w-9 h-9 fill-info">
+          <div class="flex items-center gap-3">
+            <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-info">
               <circle cx="12" cy="12" r="9" />
             </svg>
-            <span class="text-xs uppercase tracking-wide opacity-70">Mana</span>
+            <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0">Mana</span>
             <progress
-              class="progress progress-info w-full"
+              class="progress progress-info flex-1"
               [value]="character.actualMana"
               [max]="character.maxMana"
             ></progress>
-            <span class="font-semibold text-lg"
+            <span class="font-semibold text-base whitespace-nowrap"
               >{{ character.actualMana }} / {{ character.maxMana }}</span
             >
           </div>
