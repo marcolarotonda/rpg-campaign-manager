@@ -1,10 +1,29 @@
 <div class="flex flex-wrap gap-10 items-center">
+  <!-- ==================== PUNTI AVVENTURA ==================== -->
   <div class="flex items-center gap-3">
-    <span class="uppercase tracking-wide font-semibold">Punti Avventura</span>
+    <span class="uppercase tracking-wide font-semibold"> Punti Avventura </span>
+
     <div
       class="ornate-box relative bg-base-100 border-2 border-primary rounded-sm w-20 h-12 flex items-center justify-center font-semibold"
     >
-      {{ resources().exp }}
+      @if (isEditing('exp')) {
+        <input
+          type="number"
+          class="w-full h-full text-center font-semibold bg-transparent focus:outline-none"
+          [(ngModel)]="draftValue"
+          (blur)="confirmEdit('exp')"
+          (keydown.enter)="confirmEdit('exp')"
+          autofocus
+        />
+      } @else {
+        <span
+          class="cursor-pointer w-full h-full flex items-center justify-center"
+          (click)="startEdit('exp')"
+        >
+          {{ resources().exp }}
+        </span>
+      }
+
       <span class="ornate-corner text-primary top-0 left-0 !w-3 !h-3"></span>
       <span class="ornate-corner text-primary top-0 right-0 rotate-90 !w-3 !h-3"></span>
       <span class="ornate-corner text-primary bottom-0 right-0 rotate-180 !w-3 !h-3"></span>
@@ -12,12 +31,31 @@
     </div>
   </div>
 
+  <!-- ==================== FIORINI ==================== -->
   <div class="flex items-center gap-3">
-    <span class="uppercase tracking-wide font-semibold">Fiorini</span>
+    <span class="uppercase tracking-wide font-semibold"> Fiorini </span>
+
     <div
       class="ornate-box relative bg-base-100 border-2 border-primary rounded-sm w-20 h-12 flex items-center justify-center font-semibold"
     >
-      {{ resources().gold }}
+      @if (isEditing('gold')) {
+        <input
+          type="number"
+          class="w-full h-full text-center font-semibold bg-transparent focus:outline-none"
+          [(ngModel)]="draftValue"
+          (blur)="confirmEdit('gold')"
+          (keydown.enter)="confirmEdit('gold')"
+          autofocus
+        />
+      } @else {
+        <span
+          class="cursor-pointer w-full h-full flex items-center justify-center"
+          (click)="startEdit('gold')"
+        >
+          {{ resources().gold }}
+        </span>
+      }
+
       <span class="ornate-corner text-primary top-0 left-0 !w-3 !h-3"></span>
       <span class="ornate-corner text-primary top-0 right-0 rotate-90 !w-3 !h-3"></span>
       <span class="ornate-corner text-primary bottom-0 right-0 rotate-180 !w-3 !h-3"></span>

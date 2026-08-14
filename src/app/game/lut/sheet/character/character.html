@@ -18,7 +18,7 @@
     <app-abilities abilitiesType="Ruolo" [abilities]="classAbilities()" />
   </div>
 
-  <app-resources [resources]="resources()" />
+  <app-resources [resources]="resources()" (resourceUpdate)="onResourceUpdate($event)"/>
 
   <app-equipment [equipment]="equipment()" />
 </div>
