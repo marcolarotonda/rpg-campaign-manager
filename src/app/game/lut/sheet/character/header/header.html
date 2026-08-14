@@ -1,9 +1,21 @@
 <div class="flex flex-wrap gap-6 mb-2">
   <div>
     <span class="uppercase text-sm tracking-wide opacity-70 block">Nome</span>
-    <span class="border-b border-dotted border-primary px-1 text-lg font-semibold">{{
-      characterHeader().name
-    }}</span>
+    @if (editingName()) {
+      <input
+        class="border-b border-dotted border-primary px-1 text-lg font-semibold bg-transparent focus:outline-none"
+        [(ngModel)]="draftName"
+        (blur)="confirmEditName()"
+        (keydown.enter)="confirmEditName()"
+      />
+    } @else {
+      <span
+        class="border-b border-dotted border-primary px-1 text-lg font-semibold cursor-pointer"
+        (click)="startEditName()"
+        title="Clicca per modificare"
+        >{{ characterHeader().name }}</span
+      >
+    }
   </div>
   <div>
     <span class="uppercase text-sm tracking-wide opacity-70 block">Razza</span>

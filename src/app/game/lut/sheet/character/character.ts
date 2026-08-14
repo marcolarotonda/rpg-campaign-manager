@@ -1,5 +1,5 @@
-import { Component, computed, input } from '@angular/core';
-import { Character, CharacterAbility } from '../sheet.types';
+import { Component, computed, input, output } from '@angular/core';
+import { Character, CharacterAbility, UpdateCharacterField } from '../sheet.types';
 import { Header } from './header/header';
 import { Characteristics } from './characteristics/characteristics';
 import { Stats } from './stats/stats';
@@ -56,6 +56,12 @@ export class CharacterComponent {
   }));
 
   equipment = computed(() => this.character().items);
+
+  fieldUpdate = output<UpdateCharacterField>();
+
+  onNameChange(name: string) {
+    this.fieldUpdate.emit({ name });
+  }
 }
 
 function mapAbility(ability: CharacterAbility) {

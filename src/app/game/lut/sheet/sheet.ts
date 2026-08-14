@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { SheetService } from './sheet.service';
-import { Character } from './sheet.types';
+import { Character, UpdateCharacterField } from './sheet.types';
 import { CharacterComponent } from './character/character';
 
 @Component({
@@ -27,6 +27,16 @@ export class Sheet {
         this.errorMessage.set('Impossibile caricare la scheda del personaggio.');
         this.isLoading.set(false);
       },
+    });
+  }
+
+  onFieldUpdate(update: UpdateCharacterField) {
+    const current = this.character();
+    if (!current) return;
+
+    this.sheetService.updateCharacterField(update).subscribe({
+      next: () => this.character.set({ ...current, ...update }),
+      error: () => this.errorMessage.set('Impossibile salvare le modifiche.'),
     });
   }
 }

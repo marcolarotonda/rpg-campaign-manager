@@ -4,7 +4,7 @@
       <h1 class="text-3xl md:text-4xl text-primary tracking-wide">L'Ultima Torcia</h1>
       <h2 class="text-xl tracking-[0.15em] uppercase mt-1 mb-4">Scheda del Personaggio</h2>
 
-      <app-header [characterHeader]="characterHeader()" />
+      <app-header [characterHeader]="characterHeader()" (nameChange)="onNameChange($event)" />
     </div>
   </div>
 
