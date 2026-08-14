@@ -1,12 +1,13 @@
 import { Component, input, output, signal } from '@angular/core';
 import { CharacterStats } from '../../sheet.types';
 import { FormsModule } from '@angular/forms';
+import { AutoFocus } from '../../auto-focus';
 
 type StatField = keyof CharacterStats;
 
 @Component({
   selector: 'app-stats',
-  imports: [FormsModule],
+  imports: [FormsModule, AutoFocus],
   templateUrl: './stats.html',
   styleUrl: './stats.css',
 })

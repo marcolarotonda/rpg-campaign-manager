@@ -13,7 +13,7 @@
           [(ngModel)]="draftValue"
           (blur)="confirmEdit('exp')"
           (keydown.enter)="confirmEdit('exp')"
-          autofocus
+          appAutoFocus
         />
       } @else {
         <span
@@ -45,7 +45,7 @@
           [(ngModel)]="draftValue"
           (blur)="confirmEdit('gold')"
           (keydown.enter)="confirmEdit('gold')"
-          autofocus
+          appAutoFocus
         />
       } @else {
         <span

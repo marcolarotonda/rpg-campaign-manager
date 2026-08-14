@@ -1,10 +1,11 @@
 import { Component, input, output, signal } from '@angular/core';
 import { CharacterHeader } from '../../sheet.types';
 import { FormsModule } from '@angular/forms';
+import { AutoFocus } from '../../auto-focus';
 
 @Component({
   selector: 'app-header',
-  imports: [FormsModule],
+  imports: [FormsModule, AutoFocus],
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
@@ -21,6 +22,8 @@ export class Header {
   }
 
   confirmEditName() {
+    if (!this.editingName()) return;
+
     const value = this.draftName().trim();
     this.editingName.set(false);
     if (value && value !== this.characterHeader().name) {

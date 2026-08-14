@@ -1,12 +1,13 @@
 import { Component, input, output, signal } from '@angular/core';
 import { CharacterResources } from '../../sheet.types';
 import { FormsModule } from '@angular/forms';
+import { AutoFocus } from '../../auto-focus';
 
 type ResourceField = keyof CharacterResources;
 
 @Component({
   selector: 'app-resources',
-  imports: [FormsModule],
+  imports: [FormsModule, AutoFocus],
   templateUrl: './resources.html',
   styleUrl: './resources.css',
 })

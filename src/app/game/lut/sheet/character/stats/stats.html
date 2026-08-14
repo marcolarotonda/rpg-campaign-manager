@@ -22,7 +22,7 @@
         [(ngModel)]="draftValue"
         (blur)="confirmEdit('armor')"
         (keydown.enter)="confirmEdit('armor')"
-        autofocus
+        appAutoFocus
       />
     } @else {
       <span
@@ -56,6 +56,7 @@
         [(ngModel)]="draftValue"
         (blur)="confirmEdit('actualHealth')"
         (keydown.enter)="confirmEdit('actualHealth')"
+        appAutoFocus
       />
     } @else {
       <span
@@ -76,6 +77,7 @@
         [(ngModel)]="draftValue"
         (blur)="confirmEdit('maxHealth')"
         (keydown.enter)="confirmEdit('maxHealth')"
+        appAutoFocus
       />
     } @else {
       <span
@@ -109,6 +111,7 @@
         [(ngModel)]="draftValue"
         (blur)="confirmEdit('actualMana')"
         (keydown.enter)="confirmEdit('actualMana')"
+        appAutoFocus
       />
     } @else {
       <span
@@ -129,6 +132,7 @@
         [(ngModel)]="draftValue"
         (blur)="confirmEdit('maxMana')"
         (keydown.enter)="confirmEdit('maxMana')"
+        appAutoFocus
       />
     } @else {
       <span
