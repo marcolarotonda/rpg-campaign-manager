@@ -10,7 +10,7 @@
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
     <app-characteristics [characteristics]="sortedCharacteristics()" />
-    <app-stats [characterStats]="characterStats()" />
+    <app-stats [characterStats]="characterStats()" (statUpdate)="onStatUpdate($event)" />
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { Character, CharacterAbility, UpdateCharacterField } from '../sheet.types';
+import { Character, CharacterAbility, CharacterStats, UpdateCharacterField } from '../sheet.types';
 import { Header } from './header/header';
 import { Characteristics } from './characteristics/characteristics';
 import { Stats } from './stats/stats';
@@ -61,6 +61,10 @@ export class CharacterComponent {
 
   onNameChange(name: string) {
     this.fieldUpdate.emit({ name });
+  }
+
+  onStatUpdate(update: Partial<CharacterStats>) {
+    this.fieldUpdate.emit(update);
   }
 }
 

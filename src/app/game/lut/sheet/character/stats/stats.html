@@ -1,9 +1,9 @@
-<!-- Armatura / Salute / Mana: una riga ciascuno, allineate col bordo sinistro delle abilita' -->
+<!-- Armatura / Salute / Mana -->
 <div class="flex flex-col gap-3 w-full">
-  <!-- Spacer invisibile, stessa altezza del titolo "Caratteristiche", per far partire questo blocco all'altezza della prima caratteristica -->
+  <!-- Spacer invisibile, stessa altezza del titolo "Caratteristiche" -->
   <h3 class="text-lg mb-3 tracking-wide invisible" aria-hidden="true">Caratteristiche</h3>
 
-  <!-- Armatura: solo valore, non ha un "max" nello schema -->
+  <!-- ==================== ARMATURA ==================== -->
   <div class="flex items-center gap-3">
     <svg
       viewBox="0 0 24 24"
@@ -12,39 +12,131 @@
     >
       <path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z" stroke-linejoin="round" />
     </svg>
-    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0">Armatura</span>
-    <span class="font-semibold text-xl">{{ characterStats().armor }}</span>
+
+    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0"> Armatura </span>
+
+    @if (isEditing('armor')) {
+      <input
+        type="number"
+        class="w-20 border-b border-dotted border-primary px-1 text-xl font-semibold bg-transparent focus:outline-none"
+        [(ngModel)]="draftValue"
+        (blur)="confirmEdit('armor')"
+        (keydown.enter)="confirmEdit('armor')"
+        autofocus
+      />
+    } @else {
+      <span
+        class="font-semibold text-xl cursor-pointer border-b border-dotted border-primary px-1"
+        (click)="startEdit('armor')"
+      >
+        {{ characterStats().armor }}
+      </span>
+    }
   </div>
 
-  <!-- Salute: barra attuale/max -->
+  <!-- ==================== SALUTE ==================== -->
   <div class="flex items-center gap-3">
     <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-error">
       <path d="M12 2c3 4.5 6 8.2 6 12a6 6 0 1 1-12 0c0-3.8 3-7.5 6-12Z" />
     </svg>
-    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0">Salute</span>
+
+    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0"> Salute </span>
+
     <progress
       class="progress progress-error flex-1"
       [value]="characterStats().actualHealth"
       [max]="characterStats().maxHealth"
     ></progress>
-    <span class="font-semibold text-base whitespace-nowrap"
-      >{{ characterStats().actualHealth }} / {{ characterStats().maxHealth }}</span
-    >
+
+    <!-- Actual Health -->
+    @if (isEditing('actualHealth')) {
+      <input
+        type="number"
+        class="w-14 border-b border-dotted border-primary text-right bg-transparent focus:outline-none"
+        [(ngModel)]="draftValue"
+        (blur)="confirmEdit('actualHealth')"
+        (keydown.enter)="confirmEdit('actualHealth')"
+      />
+    } @else {
+      <span
+        class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
+        (click)="startEdit('actualHealth')"
+      >
+        {{ characterStats().actualHealth }}
+      </span>
+    }
+
+    <span>/</span>
+
+    <!-- Max Health -->
+    @if (isEditing('maxHealth')) {
+      <input
+        type="number"
+        class="w-14 border-b border-dotted border-primary bg-transparent focus:outline-none"
+        [(ngModel)]="draftValue"
+        (blur)="confirmEdit('maxHealth')"
+        (keydown.enter)="confirmEdit('maxHealth')"
+      />
+    } @else {
+      <span
+        class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
+        (click)="startEdit('maxHealth')"
+      >
+        {{ characterStats().maxHealth }}
+      </span>
+    }
   </div>
 
-  <!-- Mana: barra attuale/max -->
+  <!-- ==================== MANA ==================== -->
   <div class="flex items-center gap-3">
     <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-info">
       <circle cx="12" cy="12" r="9" />
     </svg>
-    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0">Mana</span>
+
+    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0"> Mana </span>
+
     <progress
       class="progress progress-info flex-1"
       [value]="characterStats().actualMana"
       [max]="characterStats().maxMana"
     ></progress>
-    <span class="font-semibold text-base whitespace-nowrap"
-      >{{ characterStats().actualMana }} / {{ characterStats().maxMana }}</span
-    >
+
+    <!-- Actual Mana -->
+    @if (isEditing('actualMana')) {
+      <input
+        type="number"
+        class="w-14 border-b border-dotted border-primary text-right bg-transparent focus:outline-none"
+        [(ngModel)]="draftValue"
+        (blur)="confirmEdit('actualMana')"
+        (keydown.enter)="confirmEdit('actualMana')"
+      />
+    } @else {
+      <span
+        class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
+        (click)="startEdit('actualMana')"
+      >
+        {{ characterStats().actualMana }}
+      </span>
+    }
+
+    <span>/</span>
+
+    <!-- Max Mana -->
+    @if (isEditing('maxMana')) {
+      <input
+        type="number"
+        class="w-14 border-b border-dotted border-primary bg-transparent focus:outline-none"
+        [(ngModel)]="draftValue"
+        (blur)="confirmEdit('maxMana')"
+        (keydown.enter)="confirmEdit('maxMana')"
+      />
+    } @else {
+      <span
+        class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
+        (click)="startEdit('maxMana')"
+      >
+        {{ characterStats().maxMana }}
+      </span>
+    }
   </div>
 </div>
