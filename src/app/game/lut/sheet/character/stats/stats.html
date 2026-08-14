@@ -1,0 +1,50 @@
+<!-- Armatura / Salute / Mana: una riga ciascuno, allineate col bordo sinistro delle abilita' -->
+<div class="flex flex-col gap-3 w-full">
+  <!-- Spacer invisibile, stessa altezza del titolo "Caratteristiche", per far partire questo blocco all'altezza della prima caratteristica -->
+  <h3 class="text-lg mb-3 tracking-wide invisible" aria-hidden="true">Caratteristiche</h3>
+
+  <!-- Armatura: solo valore, non ha un "max" nello schema -->
+  <div class="flex items-center gap-3">
+    <svg
+      viewBox="0 0 24 24"
+      class="w-8 h-8 shrink-0 fill-none stroke-base-content"
+      stroke-width="1.5"
+    >
+      <path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z" stroke-linejoin="round" />
+    </svg>
+    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0">Armatura</span>
+    <span class="font-semibold text-xl">{{ characterStats().armor }}</span>
+  </div>
+
+  <!-- Salute: barra attuale/max -->
+  <div class="flex items-center gap-3">
+    <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-error">
+      <path d="M12 2c3 4.5 6 8.2 6 12a6 6 0 1 1-12 0c0-3.8 3-7.5 6-12Z" />
+    </svg>
+    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0">Salute</span>
+    <progress
+      class="progress progress-error flex-1"
+      [value]="characterStats().actualHealth"
+      [max]="characterStats().maxHealth"
+    ></progress>
+    <span class="font-semibold text-base whitespace-nowrap"
+      >{{ characterStats().actualHealth }} / {{ characterStats().maxHealth }}</span
+    >
+  </div>
+
+  <!-- Mana: barra attuale/max -->
+  <div class="flex items-center gap-3">
+    <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-info">
+      <circle cx="12" cy="12" r="9" />
+    </svg>
+    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0">Mana</span>
+    <progress
+      class="progress progress-info flex-1"
+      [value]="characterStats().actualMana"
+      [max]="characterStats().maxMana"
+    ></progress>
+    <span class="font-semibold text-base whitespace-nowrap"
+      >{{ characterStats().actualMana }} / {{ characterStats().maxMana }}</span
+    >
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div>
+  <h3 class="text-lg text-primary mb-3 tracking-wide">Caratteristiche</h3>
+
+  <ul class="flex flex-col gap-1.5">
+    @for (cv of characteristics(); track cv.id) {
+      <li class="grid grid-cols-[1rem_8rem_4rem] items-baseline gap-2">
+        <!-- Pregio -->
+        <span class="text-center text-warning">
+          @if (cv.merit) {
+            <span title="Pregio">✦</span>
+          }
+        </span>
+
+        <!-- Nome caratteristica -->
+        <span class="uppercase tracking-wide">
+          {{ cv.characteristic.name }}
+        </span>
+
+        <!-- Valore: colonna fissa per il "2" cosi la D e' sempre allineata -->
+        <span class="font-semibold grid grid-cols-[0.75rem_auto] items-baseline">
+          <span class="text-right">{{ cv.doubleDice ? '2' : '1' }}</span>
+          <span>D{{ cv.modifier !== 0 ? (cv.modifier > 0 ? '+' : '') + cv.modifier : '' }}</span>
+        </span>
+      </li>
+    }
+  </ul>
+</div>

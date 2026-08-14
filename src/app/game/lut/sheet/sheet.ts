@@ -1,10 +1,11 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { SheetService } from './sheet.service';
 import { Character } from './sheet.types';
+import { CharacterComponent } from './character/character';
 
 @Component({
   selector: 'app-sheet',
-  imports: [],
+  imports: [CharacterComponent],
   templateUrl: './sheet.html',
   styleUrl: './sheet.css',
 })
@@ -14,18 +15,6 @@ export class Sheet {
   isLoading = signal(false);
   errorMessage = signal('');
   character = signal<Character | null>(null);
-
-  sortedCharacteristics = computed(() =>
-    [...(this.character()?.characteristicValues ?? [])].sort(
-      (a, b) => a.characteristic.order - b.characteristic.order,
-    ),
-  );
-
-  merit = computed(() =>
-    this.character()
-      ?.characteristicValues.filter((cv) => cv.merit === true)
-      .map((cv) => cv.characteristic.name),
-  );
 
   constructor() {
     this.isLoading.set(true);

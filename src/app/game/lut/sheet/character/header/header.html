@@ -1,0 +1,26 @@
+<div class="flex flex-wrap gap-6 mb-2">
+  <div>
+    <span class="uppercase text-sm tracking-wide opacity-70 block">Nome</span>
+    <span class="border-b border-dotted border-primary px-1 text-lg font-semibold">{{
+      characterHeader().name
+    }}</span>
+  </div>
+  <div>
+    <span class="uppercase text-sm tracking-wide opacity-70 block">Razza</span>
+    <span class="border-b border-dotted border-primary px-1 text-lg">{{
+      characterHeader().raceName
+    }}</span>
+  </div>
+  <div>
+    <span class="uppercase text-sm tracking-wide opacity-70 block">Ruolo</span>
+    <span class="border-b border-dotted border-primary px-1 text-lg">{{
+      characterHeader().className
+    }}</span>
+  </div>
+  <div>
+    <span class="uppercase text-sm tracking-wide opacity-70 block">Pregio</span>
+    <span class="border-b border-dotted border-primary px-1 text-lg inline-block min-w-[160px]">{{
+      characterHeader().merit
+    }}</span>
+  </div>
+</div>

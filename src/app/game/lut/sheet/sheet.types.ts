@@ -1,3 +1,34 @@
+export type CharacterHeader = {
+  name: string;
+  raceName: string;
+  className: string;
+  merit: string[];
+};
+
+export type CharacterStats = {
+  armor: number;
+  maxHealth: number;
+  actualHealth: number;
+  maxMana: number;
+  actualMana: number;
+};
+
+export type AbilityType = 'Razza' | 'Ruolo';
+
+type BaseAbility = {
+  name: string;
+  description: string;
+};
+
+type CharacterRaceAbility = BaseAbility;
+type CharacterClassAbility = BaseAbility & { tag: string | null };
+export type CharacterAbility = CharacterRaceAbility | CharacterClassAbility;
+
+export type CharacterResources = {
+  gold: number;
+  exp: number;
+};
+
 export type Character = {
   id: number;
   name: string;
@@ -67,4 +98,19 @@ export type Item = {
   description: string | null;
   quantity: number;
   value: number | null;
+};
+
+export type UpdateCharacterField = Partial<{
+  name: string;
+  armor: number;
+  actualHealth: number;
+  maxHealth: number;
+  actualMana: number;
+  maxMana: number;
+  exp: number;
+  gold: number;
+}>;
+
+export type Message = {
+  message: string;
 };

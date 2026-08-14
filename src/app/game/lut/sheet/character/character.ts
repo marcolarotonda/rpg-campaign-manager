@@ -1,0 +1,73 @@
+import { Component, computed, input } from '@angular/core';
+import { Character, CharacterAbility } from '../sheet.types';
+import { Header } from './header/header';
+import { Characteristics } from './characteristics/characteristics';
+import { Stats } from './stats/stats';
+import { Abilities } from './abilities/abilities';
+import { Resources } from './resources/resources';
+import { Equipment } from './equipment/equipment';
+
+@Component({
+  selector: 'app-character',
+  imports: [Header, Characteristics, Stats, Abilities, Resources, Equipment],
+  templateUrl: './character.html',
+  styleUrl: './character.css',
+})
+export class CharacterComponent {
+  character = input.required<Character>();
+
+  characterHeader = computed(() => ({
+    name: this.character().name,
+    raceName: this.character().race.name,
+    className: this.character().class.name,
+    merit: this.merit(),
+  }));
+  merit = computed(() =>
+    this.character()
+      ?.characteristicValues.filter((cv) => cv.merit === true)
+      .map((cv) => cv.characteristic.name),
+  );
+
+  sortedCharacteristics = computed(() =>
+    [...(this.character()?.characteristicValues ?? [])].sort(
+      (a, b) => a.characteristic.order - b.characteristic.order,
+    ),
+  );
+
+  characterStats = computed(() => ({
+    armor: this.character().armor,
+    maxHealth: this.character().maxHealth,
+    actualHealth: this.character().actualHealth,
+    maxMana: this.character().maxMana,
+    actualMana: this.character().actualMana,
+  }));
+
+  raceAbilities = computed(() =>
+    this.character().race.abilities.map((ability) => mapAbility(ability)),
+  );
+
+  classAbilities = computed(() =>
+    this.character().classAbilities.map((ability) => mapAbility(ability)),
+  );
+
+  resources = computed(() => ({
+    gold: this.character().gold,
+    exp: this.character().exp,
+  }));
+
+  equipment = computed(() => this.character().items);
+}
+
+function mapAbility(ability: CharacterAbility) {
+  if ('tag' in ability) {
+    return {
+      name: ability.name,
+      description: ability.description,
+      tag: ability.tag,
+    };
+  }
+  return {
+    name: ability.name,
+    description: ability.description,
+  };
+}
