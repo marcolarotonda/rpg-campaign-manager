@@ -17,26 +17,20 @@
             <th [attr.aria-sort]="nameAriaSort()">
               <button
                 type="button"
-                class="inline-flex items-center gap-1 uppercase tracking-wide cursor-pointer hover:text-primary"
+                class="inline-flex items-center gap-1.5 uppercase tracking-wide cursor-pointer rounded px-1 -mx-1 py-0.5 hover:bg-primary/10 hover:text-primary"
+                [class.text-primary]="nameSortDirection() !== null"
                 (click)="toggleNameSort()"
                 title="Ordina per nome"
               >
                 Nome
-                <svg
-                  viewBox="0 0 24 24"
-                  class="w-3 h-3 shrink-0 fill-none stroke-current"
-                  stroke-width="2.5"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 fill-current" aria-hidden="true">
                   @if (nameSortDirection() === null) {
-                    <path d="M8 10.5 12 6.5l4 4" class="opacity-40" />
-                    <path d="M8 13.5 12 17.5l4-4" class="opacity-40" />
+                    <path d="M12 4.5 17.5 11H6.5z" class="opacity-50" />
+                    <path d="M12 19.5 6.5 13h11z" class="opacity-50" />
                   } @else if (nameSortDirection() === 'asc') {
-                    <path d="M7 14.5 12 9l5 5.5" />
+                    <path d="M12 4.5 18.5 12h-13z" />
                   } @else {
-                    <path d="M7 9.5 12 15l5-5.5" />
+                    <path d="M12 19.5 5.5 12h13z" />
                   }
                 </svg>
               </button>
