@@ -1,7 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { Character, Message, UpdateCharacterField } from './sheet.types';
+import {
+  Character,
+  CreateItemBody,
+  InsertedItem,
+  Message,
+  UpdateCharacterField,
+} from './sheet.types';
 
 @Injectable({ providedIn: 'root' })
 export class SheetService {
@@ -14,5 +20,9 @@ export class SheetService {
 
   updateCharacterField(body: UpdateCharacterField) {
     return this.http.patch<Message>(`${this.apiUrl}/characters`, body);
+  }
+
+  addItem(body: CreateItemBody) {
+    return this.http.post<InsertedItem>(`${this.apiUrl}/items`, body);
   }
 }

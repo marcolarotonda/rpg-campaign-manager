@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { SheetService } from './sheet.service';
-import { Character, UpdateCharacterField } from './sheet.types';
+import { Character, CreateItemBody, NewItem, UpdateCharacterField } from './sheet.types';
 import { CharacterComponent } from './character/character';
 
 @Component({
@@ -37,6 +37,28 @@ export class Sheet {
     this.sheetService.updateCharacterField(update).subscribe({
       next: () => this.character.set({ ...current, ...update }),
       error: () => this.errorMessage.set('Impossibile salvare le modifiche.'),
+    });
+  }
+
+  onItemAdd(item: NewItem) {
+    const current = this.character();
+    if (!current) return;
+
+    const body: CreateItemBody = {
+      name: item.name,
+      characterId: current.id,
+      quantity: item.quantity,
+      ...(item.description !== null && { description: item.description }),
+      ...(item.value !== null && { value: item.value }),
+    };
+
+    this.sheetService.addItem(body).subscribe({
+      next: ({ itemId }) =>
+        this.character.set({
+          ...current,
+          items: [...current.items, { ...item, id: itemId, characterId: current.id }],
+        }),
+      error: () => this.errorMessage.set("Impossibile aggiungere l'oggetto."),
     });
   }
 }

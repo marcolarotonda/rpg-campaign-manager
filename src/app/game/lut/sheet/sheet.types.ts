@@ -100,6 +100,25 @@ export type Item = {
   value: number | null;
 };
 
+export type NewItem = {
+  name: string;
+  description: string | null;
+  quantity: number;
+  value: number | null;
+};
+
+export type CreateItemBody = {
+  name: string;
+  characterId: number;
+  description?: string;
+  quantity?: number;
+  value?: number;
+};
+
+export type InsertedItem = {
+  itemId: number;
+};
+
 export type UpdateCharacterField = Partial<{
   name: string;
   armor: number;

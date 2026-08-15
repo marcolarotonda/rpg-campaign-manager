@@ -4,6 +4,7 @@ import {
   CharacterAbility,
   CharacterResources,
   CharacterStats,
+  NewItem,
   UpdateCharacterField,
 } from '../sheet.types';
 import { Header } from './header/header';
@@ -64,6 +65,7 @@ export class CharacterComponent {
   equipment = computed(() => this.character().items);
 
   fieldUpdate = output<UpdateCharacterField>();
+  itemAdd = output<NewItem>();
 
   onNameChange(name: string) {
     this.fieldUpdate.emit({ name });
@@ -75,6 +77,10 @@ export class CharacterComponent {
 
   onResourceUpdate(update: Partial<CharacterResources>) {
     this.fieldUpdate.emit(update);
+  }
+
+  onItemAdd(item: NewItem) {
+    this.itemAdd.emit(item);
   }
 }
 

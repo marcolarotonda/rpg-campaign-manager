@@ -36,6 +36,66 @@
     </div>
   }
 
+  <div class="mt-4">
+    @if (isAdding()) {
+      <div class="flex flex-col gap-2 border-t border-dotted border-base-300 pt-4">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+          <input
+            type="text"
+            class="input input-sm input-bordered w-full"
+            placeholder="Nome"
+            [(ngModel)]="draftName"
+            (keydown.enter)="confirmAdd()"
+            appAutoFocus
+          />
+          <input
+            type="text"
+            class="input input-sm input-bordered w-full"
+            placeholder="Descrizione"
+            [(ngModel)]="draftDescription"
+            (keydown.enter)="confirmAdd()"
+          />
+          <input
+            type="number"
+            min="1"
+            class="input input-sm input-bordered w-full"
+            placeholder="Quantità"
+            [(ngModel)]="draftQuantity"
+            (keydown.enter)="confirmAdd()"
+          />
+          <input
+            type="number"
+            min="0"
+            class="input input-sm input-bordered w-full"
+            placeholder="Valore in fiorini"
+            [(ngModel)]="draftValue"
+            (keydown.enter)="confirmAdd()"
+          />
+        </div>
+
+        @if (isDuplicateName()) {
+          <p class="text-xs text-error">Esiste già un oggetto con questo nome.</p>
+        }
+
+        <div class="flex gap-2 justify-end">
+          <button type="button" class="btn btn-sm btn-ghost" (click)="cancelAdd()">Annulla</button>
+          <button
+            type="button"
+            class="btn btn-sm btn-primary"
+            [disabled]="!canConfirm()"
+            (click)="confirmAdd()"
+          >
+            Aggiungi
+          </button>
+        </div>
+      </div>
+    } @else {
+      <button type="button" class="btn btn-sm btn-outline btn-primary w-full" (click)="startAdd()">
+        + Aggiungi oggetto
+      </button>
+    }
+  </div>
+
   <span class="ornate-corner text-primary top-0 left-0"></span>
   <span class="ornate-corner text-primary top-0 right-0 rotate-90"></span>
   <span class="ornate-corner text-primary bottom-0 right-0 rotate-180"></span>
