@@ -30,4 +30,8 @@ export class SheetService {
   updateItem(itemId: number, body: UpdateItemBody) {
     return this.http.patch<Message>(`${this.apiUrl}/items/${itemId}`, body);
   }
+
+  deleteItem(itemId: number) {
+    return this.http.delete<void>(`${this.apiUrl}/items/${itemId}`);
+  }
 }

@@ -38,6 +38,7 @@
             <th>Descrizione</th>
             <th class="text-right">Quantità</th>
             <th class="text-right">Valore</th>
+            <th class="text-right"><span class="sr-only">Azioni</span></th>
           </tr>
         </thead>
         <tbody>
@@ -107,6 +108,45 @@
                   <span class="cursor-pointer" (click)="startEditNumber(item, 'value')">
                     {{ item.value !== null ? item.value + ' fiorini' : '—' }}
                   </span>
+                }
+              </td>
+              <td class="text-right whitespace-nowrap">
+                @if (isConfirmingDelete(item.id)) {
+                  <div class="inline-flex items-center gap-1">
+                    <span class="text-xs opacity-70">Eliminare?</span>
+                    <button
+                      type="button"
+                      class="btn btn-xs btn-error"
+                      (click)="confirmDelete(item.id)"
+                      title="Conferma eliminazione"
+                    >
+                      Sì
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-xs btn-ghost"
+                      (click)="cancelDelete()"
+                      title="Annulla"
+                    >
+                      No
+                    </button>
+                  </div>
+                } @else {
+                  <button
+                    type="button"
+                    class="btn btn-xs btn-ghost text-error"
+                    (click)="startDelete(item.id)"
+                    title="Elimina oggetto"
+                  >
+                    <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 fill-none stroke-current">
+                      <path
+                        d="M5 7h14M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2m-9 0 .8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7M10 11v6m4-6v6"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </button>
                 }
               </td>
             </tr>

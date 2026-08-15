@@ -83,4 +83,18 @@ export class Sheet {
       error: () => this.errorMessage.set("Impossibile salvare le modifiche all'oggetto."),
     });
   }
+
+  onItemDelete(id: number) {
+    const current = this.character();
+    if (!current) return;
+
+    this.sheetService.deleteItem(id).subscribe({
+      next: () =>
+        this.character.set({
+          ...current,
+          items: current.items.filter((item) => item.id !== id),
+        }),
+      error: () => this.errorMessage.set("Impossibile eliminare l'oggetto."),
+    });
+  }
 }

@@ -62,6 +62,7 @@ export class CharacterComponent {
   fieldUpdate = output<UpdateCharacterField>();
   itemAdd = output<NewItem>();
   itemUpdate = output<{ id: number; changes: UpdateItemBody }>();
+  itemDelete = output<number>();
 
   onNameChange(name: string) {
     this.fieldUpdate.emit({ name });
@@ -81,6 +82,10 @@ export class CharacterComponent {
 
   onItemUpdate(update: { id: number; changes: UpdateItemBody }) {
     this.itemUpdate.emit(update);
+  }
+
+  onItemDelete(id: number) {
+    this.itemDelete.emit(id);
   }
 }
 

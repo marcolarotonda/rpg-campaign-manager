@@ -33,6 +33,7 @@ export class Equipment {
 
   itemAdd = output<NewItem>();
   itemUpdate = output<{ id: number; changes: UpdateItemBody }>();
+  itemDelete = output<number>();
 
   nameSortDirection = signal<SortState>(null);
 
@@ -108,6 +109,25 @@ export class Equipment {
     if (value !== null && !Number.isNaN(value) && value >= 0 && value !== item.value) {
       this.itemUpdate.emit({ id: item.id, changes: { value } });
     }
+  }
+
+  confirmingDeleteId = signal<number | null>(null);
+
+  isConfirmingDelete(id: number) {
+    return this.confirmingDeleteId() === id;
+  }
+
+  startDelete(id: number) {
+    this.confirmingDeleteId.set(id);
+  }
+
+  cancelDelete() {
+    this.confirmingDeleteId.set(null);
+  }
+
+  confirmDelete(id: number) {
+    this.confirmingDeleteId.set(null);
+    this.itemDelete.emit(id);
   }
 
   isAdding = signal(false);
