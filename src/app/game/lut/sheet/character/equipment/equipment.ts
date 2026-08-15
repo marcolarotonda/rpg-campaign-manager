@@ -3,6 +3,22 @@ import { Item, NewItem } from '../../sheet.types';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '../../auto-focus';
 
+type SortDirection = 'asc' | 'desc';
+type SortState = SortDirection | null;
+
+/** Ciclo: ordine originale -> crescente -> decrescente -> ordine originale. */
+const NEXT_SORT_STATE = new Map<SortState, SortState>([
+  [null, 'asc'],
+  ['asc', 'desc'],
+  ['desc', null],
+]);
+
+const ARIA_SORT = new Map<SortState, string>([
+  [null, 'none'],
+  ['asc', 'ascending'],
+  ['desc', 'descending'],
+]);
+
 @Component({
   selector: 'app-equipment',
   imports: [FormsModule, AutoFocus],
@@ -13,6 +29,27 @@ export class Equipment {
   equipment = input.required<Item[]>();
 
   itemAdd = output<NewItem>();
+
+  nameSortDirection = signal<SortState>(null);
+
+  sortedEquipment = computed(() => {
+    const direction = this.nameSortDirection();
+    const items = this.equipment();
+    if (direction === null) return items;
+
+    const sign = direction === 'asc' ? 1 : -1;
+    return [...items].sort(
+      (a, b) => a.name.localeCompare(b.name, 'it', { sensitivity: 'base' }) * sign,
+    );
+  });
+
+  toggleNameSort() {
+    this.nameSortDirection.set(NEXT_SORT_STATE.get(this.nameSortDirection()) ?? null);
+  }
+
+  nameAriaSort() {
+    return ARIA_SORT.get(this.nameSortDirection()) ?? 'none';
+  }
 
   isAdding = signal(false);
   draftName = signal('');
