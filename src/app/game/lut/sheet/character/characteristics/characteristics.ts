@@ -9,4 +9,12 @@ import { CharacteristicValues } from '../../sheet.types';
 })
 export class Characteristics {
   characteristics = input.required<CharacteristicValues[]>();
+
+  diceCount(cv: CharacteristicValues) {
+    return cv.doubleDice ? 2 : 1;
+  }
+
+  formatModifier(modifier: number) {
+    return modifier > 0 ? `+${modifier}` : `${modifier}`;
+  }
 }

@@ -27,13 +27,7 @@ export class CharacterComponent {
     name: this.character().name,
     raceName: this.character().race.name,
     className: this.character().class.name,
-    merit: this.merit(),
   }));
-  merit = computed(() =>
-    this.character()
-      ?.characteristicValues.filter((cv) => cv.merit === true)
-      .map((cv) => cv.characteristic.name),
-  );
 
   sortedCharacteristics = computed(() =>
     [...(this.character()?.characteristicValues ?? [])].sort(

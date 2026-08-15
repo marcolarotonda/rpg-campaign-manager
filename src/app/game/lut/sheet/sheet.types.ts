@@ -2,7 +2,6 @@ export type CharacterHeader = {
   name: string;
   raceName: string;
   className: string;
-  merit: string[];
 };
 
 export type CharacterStats = {

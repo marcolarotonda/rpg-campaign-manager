@@ -1,25 +1,41 @@
 <div>
   <h3 class="text-lg text-primary mb-3 tracking-wide">Caratteristiche</h3>
 
-  <ul class="flex flex-col gap-1.5">
-    @for (cv of characteristics(); track cv.id) {
-      <li class="grid grid-cols-[1rem_8rem_4rem] items-baseline gap-2">
-        <!-- Pregio -->
-        <span class="text-center text-warning">
-          @if (cv.merit) {
-            <span title="Pregio">✦</span>
-          }
-        </span>
+  <!-- Intestazione colonne -->
+  <div
+    class="grid grid-cols-[1fr_3.5rem_4.5rem_3.5rem] gap-2 text-xs uppercase tracking-wide opacity-60 pb-1 border-b border-base-content/20"
+  >
+    <span>Nome</span>
+    <span class="text-center">Dadi</span>
+    <span class="text-center">Mod.</span>
+    <span class="text-center">Pregio</span>
+  </div>
 
+  <ul class="flex flex-col gap-1.5 mt-2">
+    @for (cv of characteristics(); track cv.id) {
+      <li class="grid grid-cols-[1fr_3.5rem_4.5rem_3.5rem] items-baseline gap-2">
         <!-- Nome caratteristica -->
         <span class="uppercase tracking-wide">
           {{ cv.characteristic.name }}
         </span>
 
-        <!-- Valore: colonna fissa per il "2" cosi la D e' sempre allineata -->
-        <span class="font-semibold grid grid-cols-[0.75rem_auto] items-baseline">
-          <span class="text-right">{{ cv.doubleDice ? '2' : '1' }}</span>
-          <span>D{{ cv.modifier !== 0 ? (cv.modifier > 0 ? '+' : '') + cv.modifier : '' }}</span>
+        <!-- Numero di dadi -->
+        <span class="text-center font-semibold">
+          {{ diceCount(cv) }}<span class="opacity-70">D</span>
+        </span>
+
+        <!-- Modificatore -->
+        <span class="text-center font-semibold">
+          {{ formatModifier(cv.modifier) }}
+        </span>
+
+        <!-- Pregio -->
+        <span class="text-center text-warning">
+          @if (cv.merit) {
+            <span title="Pregio">✦</span>
+          } @else {
+            <span class="opacity-30">—</span>
+          }
         </span>
       </li>
     }
