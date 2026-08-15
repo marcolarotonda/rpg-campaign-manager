@@ -49,11 +49,71 @@
         <tbody>
           @for (item of sortedEquipment(); track item.id) {
             <tr class="border-b border-dotted border-base-300">
-              <td class="font-semibold">{{ item.name }}</td>
-              <td class="opacity-70">{{ item.description ?? '—' }}</td>
-              <td class="text-right">{{ item.quantity }}</td>
+              <td class="font-semibold">
+                @if (isEditingCell(item.id, 'name')) {
+                  <input
+                    type="text"
+                    class="input input-xs input-bordered w-full"
+                    [(ngModel)]="draftText"
+                    (blur)="confirmEditText(item, 'name')"
+                    (keydown.enter)="confirmEditText(item, 'name')"
+                    appAutoFocus
+                  />
+                } @else {
+                  <span class="cursor-pointer" (click)="startEditText(item, 'name')">{{
+                    item.name
+                  }}</span>
+                }
+              </td>
+              <td class="opacity-70">
+                @if (isEditingCell(item.id, 'description')) {
+                  <input
+                    type="text"
+                    class="input input-xs input-bordered w-full"
+                    [(ngModel)]="draftText"
+                    (blur)="confirmEditText(item, 'description')"
+                    (keydown.enter)="confirmEditText(item, 'description')"
+                    appAutoFocus
+                  />
+                } @else {
+                  <span class="cursor-pointer" (click)="startEditText(item, 'description')">{{
+                    item.description ?? '—'
+                  }}</span>
+                }
+              </td>
+              <td class="text-right">
+                @if (isEditingCell(item.id, 'quantity')) {
+                  <input
+                    type="number"
+                    min="1"
+                    class="input input-xs input-bordered w-20 text-right"
+                    [(ngModel)]="draftNumber"
+                    (blur)="confirmEditNumber(item, 'quantity')"
+                    (keydown.enter)="confirmEditNumber(item, 'quantity')"
+                    appAutoFocus
+                  />
+                } @else {
+                  <span class="cursor-pointer" (click)="startEditNumber(item, 'quantity')">{{
+                    item.quantity
+                  }}</span>
+                }
+              </td>
               <td class="text-right whitespace-nowrap">
-                {{ item.value !== null ? item.value + ' fiorini' : '—' }}
+                @if (isEditingCell(item.id, 'value')) {
+                  <input
+                    type="number"
+                    min="0"
+                    class="input input-xs input-bordered w-24 text-right"
+                    [(ngModel)]="draftNumber"
+                    (blur)="confirmEditNumber(item, 'value')"
+                    (keydown.enter)="confirmEditNumber(item, 'value')"
+                    appAutoFocus
+                  />
+                } @else {
+                  <span class="cursor-pointer" (click)="startEditNumber(item, 'value')">
+                    {{ item.value !== null ? item.value + ' fiorini' : '—' }}
+                  </span>
+                }
               </td>
             </tr>
           }

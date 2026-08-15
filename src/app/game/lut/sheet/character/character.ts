@@ -6,6 +6,7 @@ import {
   CharacterStats,
   NewItem,
   UpdateCharacterField,
+  UpdateItemBody,
 } from '../sheet.types';
 import { Header } from './header/header';
 import { Characteristics } from './characteristics/characteristics';
@@ -60,6 +61,7 @@ export class CharacterComponent {
 
   fieldUpdate = output<UpdateCharacterField>();
   itemAdd = output<NewItem>();
+  itemUpdate = output<{ id: number; changes: UpdateItemBody }>();
 
   onNameChange(name: string) {
     this.fieldUpdate.emit({ name });
@@ -75,6 +77,10 @@ export class CharacterComponent {
 
   onItemAdd(item: NewItem) {
     this.itemAdd.emit(item);
+  }
+
+  onItemUpdate(update: { id: number; changes: UpdateItemBody }) {
+    this.itemUpdate.emit(update);
   }
 }
 

@@ -129,6 +129,13 @@ export type UpdateCharacterField = Partial<{
   gold: number;
 }>;
 
+export type UpdateItemBody = Partial<{
+  name: string;
+  description: string;
+  quantity: number;
+  value: number;
+}>;
+
 export type Message = {
   message: string;
 };

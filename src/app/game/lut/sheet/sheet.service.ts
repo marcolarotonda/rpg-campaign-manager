@@ -7,6 +7,7 @@ import {
   InsertedItem,
   Message,
   UpdateCharacterField,
+  UpdateItemBody,
 } from './sheet.types';
 
 @Injectable({ providedIn: 'root' })
@@ -24,5 +25,9 @@ export class SheetService {
 
   addItem(body: CreateItemBody) {
     return this.http.post<InsertedItem>(`${this.apiUrl}/items`, body);
+  }
+
+  updateItem(itemId: number, body: UpdateItemBody) {
+    return this.http.patch<Message>(`${this.apiUrl}/items/${itemId}`, body);
   }
 }

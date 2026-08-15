@@ -20,5 +20,9 @@
 
   <app-resources [resources]="resources()" (resourceUpdate)="onResourceUpdate($event)" />
 
-  <app-equipment [equipment]="equipment()" (itemAdd)="onItemAdd($event)" />
+  <app-equipment
+    [equipment]="equipment()"
+    (itemAdd)="onItemAdd($event)"
+    (itemUpdate)="onItemUpdate($event)"
+  />
 </div>
