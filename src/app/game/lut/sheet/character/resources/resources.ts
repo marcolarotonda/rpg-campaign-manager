@@ -1,13 +1,10 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { CharacterResources } from '../../sheet.types';
-import { FormsModule } from '@angular/forms';
-import { AutoFocus } from '../../auto-focus';
-
-type ResourceField = keyof CharacterResources;
+import { Resource } from './resource/resource';
 
 @Component({
   selector: 'app-resources',
-  imports: [FormsModule, AutoFocus],
+  imports: [Resource],
   templateUrl: './resources.html',
   styleUrl: './resources.css',
 })
@@ -16,27 +13,7 @@ export class Resources {
 
   resourceUpdate = output<Partial<CharacterResources>>();
 
-  editingField = signal<ResourceField | null>(null);
-  draftValue = signal<number | null>(null);
-
-  startEdit(field: ResourceField) {
-    this.editingField.set(field);
-    this.draftValue.set(this.resources()[field]);
-  }
-
-  confirmEdit(field: ResourceField) {
-    if (!this.isEditing(field)) return;
-
-    const value = this.draftValue();
-    this.draftValue.set(null);
-    this.editingField.set(null);
-
-    if (value !== null && !Number.isNaN(value) && value !== this.resources()[field]) {
-      this.resourceUpdate.emit({ [field]: value });
-    }
-  }
-
-  isEditing(field: ResourceField) {
-    return this.editingField() === field;
+  onResourceUpdate(update: Partial<CharacterResources>) {
+    this.resourceUpdate.emit(update);
   }
 }
