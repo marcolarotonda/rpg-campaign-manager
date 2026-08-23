@@ -72,7 +72,7 @@ export type CharacteristicValues = {
   characterId: number;
   characteristicId: number;
   modifier: number;
-  doubleDice: boolean;
+  dices: number;
   merit: boolean;
   characteristic: Characteristic;
 };

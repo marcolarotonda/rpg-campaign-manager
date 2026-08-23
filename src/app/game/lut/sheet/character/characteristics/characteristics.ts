@@ -11,7 +11,7 @@ export class Characteristics {
   characteristics = input.required<CharacteristicValues[]>();
 
   diceCount(cv: CharacteristicValues) {
-    return cv.doubleDice ? 2 : 1;
+    return cv.dices;
   }
 
   formatModifier(modifier: number) {
