@@ -2,12 +2,10 @@ import { Component, computed, input, output, signal } from '@angular/core';
 import { Item, NewItem, UpdateItemBody } from '../../sheet.types';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '../../auto-focus';
+import { EquipmentItem } from './equipment-item/equipment-item';
 
 type SortDirection = 'asc' | 'desc';
 type SortState = SortDirection | null;
-type ItemTextField = 'name' | 'description';
-type ItemNumberField = 'quantity' | 'value';
-type ItemField = ItemTextField | ItemNumberField;
 
 /** Ciclo: ordine originale -> crescente -> decrescente -> ordine originale. */
 const NEXT_SORT_STATE = new Map<SortState, SortState>([
@@ -24,7 +22,7 @@ const ARIA_SORT = new Map<SortState, string>([
 
 @Component({
   selector: 'app-equipment',
-  imports: [FormsModule, AutoFocus],
+  imports: [FormsModule, AutoFocus, EquipmentItem],
   templateUrl: './equipment.html',
   styleUrl: './equipment.css',
 })
@@ -56,77 +54,11 @@ export class Equipment {
     return ARIA_SORT.get(this.nameSortDirection()) ?? 'none';
   }
 
-  editingCell = signal<{ id: number; field: ItemField } | null>(null);
-  draftText = signal('');
-  draftNumber = signal<number | null>(null);
-
-  isEditingCell(id: number, field: ItemField) {
-    const cell = this.editingCell();
-    return cell !== null && cell.id === id && cell.field === field;
+  onItemUpdate(update: { id: number; changes: UpdateItemBody }) {
+    this.itemUpdate.emit(update);
   }
 
-  startEditText(item: Item, field: ItemTextField) {
-    this.editingCell.set({ id: item.id, field });
-    this.draftText.set(field === 'name' ? item.name : (item.description ?? ''));
-  }
-
-  confirmEditText(item: Item, field: ItemTextField) {
-    if (!this.isEditingCell(item.id, field)) return;
-
-    const value = this.draftText().trim();
-    this.editingCell.set(null);
-
-    if (field === 'name') {
-      if (value !== '' && value !== item.name) {
-        this.itemUpdate.emit({ id: item.id, changes: { name: value } });
-      }
-      return;
-    }
-
-    if (value !== (item.description ?? '')) {
-      this.itemUpdate.emit({ id: item.id, changes: { description: value } });
-    }
-  }
-
-  startEditNumber(item: Item, field: ItemNumberField) {
-    this.editingCell.set({ id: item.id, field });
-    this.draftNumber.set(field === 'quantity' ? item.quantity : item.value);
-  }
-
-  confirmEditNumber(item: Item, field: ItemNumberField) {
-    if (!this.isEditingCell(item.id, field)) return;
-
-    const value = this.draftNumber();
-    this.editingCell.set(null);
-
-    if (field === 'quantity') {
-      if (value !== null && !Number.isNaN(value) && value > 0 && value !== item.quantity) {
-        this.itemUpdate.emit({ id: item.id, changes: { quantity: value } });
-      }
-      return;
-    }
-
-    if (value !== null && !Number.isNaN(value) && value >= 0 && value !== item.value) {
-      this.itemUpdate.emit({ id: item.id, changes: { value } });
-    }
-  }
-
-  confirmingDeleteId = signal<number | null>(null);
-
-  isConfirmingDelete(id: number) {
-    return this.confirmingDeleteId() === id;
-  }
-
-  startDelete(id: number) {
-    this.confirmingDeleteId.set(id);
-  }
-
-  cancelDelete() {
-    this.confirmingDeleteId.set(null);
-  }
-
-  confirmDelete(id: number) {
-    this.confirmingDeleteId.set(null);
+  onItemDelete(id: number) {
     this.itemDelete.emit(id);
   }
 

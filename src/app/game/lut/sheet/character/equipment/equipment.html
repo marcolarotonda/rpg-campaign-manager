@@ -43,113 +43,13 @@
         </thead>
         <tbody>
           @for (item of sortedEquipment(); track item.id) {
-            <tr class="border-b border-dotted border-base-300">
-              <td class="font-semibold">
-                @if (isEditingCell(item.id, 'name')) {
-                  <input
-                    type="text"
-                    class="input input-xs input-bordered w-full"
-                    [(ngModel)]="draftText"
-                    (blur)="confirmEditText(item, 'name')"
-                    (keydown.enter)="confirmEditText(item, 'name')"
-                    appAutoFocus
-                  />
-                } @else {
-                  <span class="cursor-pointer" (click)="startEditText(item, 'name')">{{
-                    item.name
-                  }}</span>
-                }
-              </td>
-              <td class="opacity-70">
-                @if (isEditingCell(item.id, 'description')) {
-                  <input
-                    type="text"
-                    class="input input-xs input-bordered w-full"
-                    [(ngModel)]="draftText"
-                    (blur)="confirmEditText(item, 'description')"
-                    (keydown.enter)="confirmEditText(item, 'description')"
-                    appAutoFocus
-                  />
-                } @else {
-                  <span class="cursor-pointer" (click)="startEditText(item, 'description')">{{
-                    item.description ?? '—'
-                  }}</span>
-                }
-              </td>
-              <td class="text-right">
-                @if (isEditingCell(item.id, 'quantity')) {
-                  <input
-                    type="number"
-                    min="1"
-                    class="input input-xs input-bordered w-20 text-right"
-                    [(ngModel)]="draftNumber"
-                    (blur)="confirmEditNumber(item, 'quantity')"
-                    (keydown.enter)="confirmEditNumber(item, 'quantity')"
-                    appAutoFocus
-                  />
-                } @else {
-                  <span class="cursor-pointer" (click)="startEditNumber(item, 'quantity')">{{
-                    item.quantity
-                  }}</span>
-                }
-              </td>
-              <td class="text-right whitespace-nowrap">
-                @if (isEditingCell(item.id, 'value')) {
-                  <input
-                    type="number"
-                    min="0"
-                    class="input input-xs input-bordered w-24 text-right"
-                    [(ngModel)]="draftNumber"
-                    (blur)="confirmEditNumber(item, 'value')"
-                    (keydown.enter)="confirmEditNumber(item, 'value')"
-                    appAutoFocus
-                  />
-                } @else {
-                  <span class="cursor-pointer" (click)="startEditNumber(item, 'value')">
-                    {{ item.value !== null ? item.value + ' fiorini' : '—' }}
-                  </span>
-                }
-              </td>
-              <td class="text-right whitespace-nowrap">
-                @if (isConfirmingDelete(item.id)) {
-                  <div class="inline-flex items-center gap-1">
-                    <span class="text-xs opacity-70">Eliminare?</span>
-                    <button
-                      type="button"
-                      class="btn btn-xs btn-error"
-                      (click)="confirmDelete(item.id)"
-                      title="Conferma eliminazione"
-                    >
-                      Sì
-                    </button>
-                    <button
-                      type="button"
-                      class="btn btn-xs btn-ghost"
-                      (click)="cancelDelete()"
-                      title="Annulla"
-                    >
-                      No
-                    </button>
-                  </div>
-                } @else {
-                  <button
-                    type="button"
-                    class="btn btn-xs btn-ghost text-error"
-                    (click)="startDelete(item.id)"
-                    title="Elimina oggetto"
-                  >
-                    <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 fill-none stroke-current">
-                      <path
-                        d="M5 7h14M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2m-9 0 .8 12.1A2 2 0 0 0 8.8 21h6.4a2 2 0 0 0 2-1.9L18 7M10 11v6m4-6v6"
-                        stroke-width="1.8"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </button>
-                }
-              </td>
-            </tr>
+            <tr
+              app-equipment-item
+              class="border-b border-dotted border-base-300"
+              [item]="item"
+              (itemUpdate)="onItemUpdate($event)"
+              (itemDelete)="onItemDelete($event)"
+            ></tr>
           }
         </tbody>
       </table>
