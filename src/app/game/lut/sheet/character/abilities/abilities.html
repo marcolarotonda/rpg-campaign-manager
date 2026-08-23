@@ -7,10 +7,7 @@
 
   <ul class="flex flex-col gap-2 text-sm">
     @for (ability of abilities(); track ability.name) {
-      <li>
-        <span class="font-semibold">{{ ability.name }}.</span>
-        <span class="opacity-80"> {{ ability.description }}</span>
-      </li>
+      <li app-ability [name]="ability.name" [description]="ability.description"></li>
     }
   </ul>
 
