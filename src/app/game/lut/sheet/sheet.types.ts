@@ -40,7 +40,7 @@ export type Character = {
   exp: number;
   race: Race;
   class: Class;
-  characteristicValues: CharacteristicValues[];
+  characteristicValues: CharacteristicValue[];
   classAbilities: ClassAbilities[];
   items: Item[];
 };
@@ -67,7 +67,7 @@ export type Class = {
   manaModifier: number;
 };
 
-export type CharacteristicValues = {
+export type CharacteristicValue = {
   id: number;
   characterId: number;
   characteristicId: number;

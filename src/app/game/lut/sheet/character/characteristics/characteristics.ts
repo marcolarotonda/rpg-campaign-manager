@@ -1,20 +1,14 @@
 import { Component, input } from '@angular/core';
-import { CharacteristicValues } from '../../sheet.types';
+import { CharacteristicValue } from '../../sheet.types';
+import { Characteristic } from './characteristic/characteristic';
 
 @Component({
   selector: 'app-characteristics',
-  imports: [],
+  imports: [Characteristic],
   templateUrl: './characteristics.html',
   styleUrl: './characteristics.css',
 })
 export class Characteristics {
-  characteristics = input.required<CharacteristicValues[]>();
+  characteristics = input.required<CharacteristicValue[]>();
 
-  diceCount(cv: CharacteristicValues) {
-    return cv.dices;
-  }
-
-  formatModifier(modifier: number) {
-    return modifier > 0 ? `+${modifier}` : `${modifier}`;
-  }
 }
