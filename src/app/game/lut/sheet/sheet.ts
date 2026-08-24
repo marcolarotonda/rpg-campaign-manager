@@ -5,6 +5,7 @@ import {
   CreateItemBody,
   NewItem,
   UpdateCharacterField,
+  UpdateCharacteristicValueBody,
   UpdateItemBody,
 } from './sheet.types';
 import { CharacterComponent } from './character/character';
@@ -95,6 +96,22 @@ export class Sheet {
           items: current.items.filter((item) => item.id !== id),
         }),
       error: () => this.errorMessage.set("Impossibile eliminare l'oggetto."),
+    });
+  }
+
+  onCharacteristicValueUpdate(update: UpdateCharacteristicValueBody) {
+    const current = this.character();
+    if (!current) return;
+
+    this.sheetService.updateCharacteristicValue(update).subscribe({
+      next: () =>
+        this.character.set({
+          ...current,
+          characteristicValues: current.characteristicValues.map((cv) =>
+            cv.characteristicId === update.characteristicId ? { ...cv, ...update } : cv,
+          ),
+        }),
+      error: () => this.errorMessage.set('Impossibile salvare le modifiche alle caratteristiche'),
     });
   }
 }

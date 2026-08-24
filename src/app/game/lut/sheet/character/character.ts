@@ -6,6 +6,7 @@ import {
   CharacterStats,
   NewItem,
   UpdateCharacterField,
+  UpdateCharacteristicValueBody,
   UpdateItemBody,
 } from '../sheet.types';
 import { Header } from './header/header';
@@ -86,6 +87,11 @@ export class CharacterComponent {
 
   onItemDelete(id: number) {
     this.itemDelete.emit(id);
+  }
+
+  characteristicValueUpdate = output<UpdateCharacteristicValueBody>();
+  onCharacteristicValueUpdate(event: UpdateCharacteristicValueBody) {
+    this.characteristicValueUpdate.emit(event);
   }
 }
 

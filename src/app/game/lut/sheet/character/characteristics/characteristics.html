@@ -17,6 +17,7 @@
         app-characteristic
         [characteristicValue]="cv"
         class="grid grid-cols-[1fr_3.5rem_4.5rem_3.5rem] items-baseline gap-2"
+        (characteristicValueUpdate)="onCharacteristicValueUpdate($event)"
       ></li>
     }
   </ul>

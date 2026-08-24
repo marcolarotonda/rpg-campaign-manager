@@ -136,6 +136,14 @@ export type UpdateItemBody = Partial<{
   value: number;
 }>;
 
+export type UpdateCharacteristicValueBody = {
+  characteristicId: number;
+} & Partial<{
+  modifier: number;
+  dices: number;
+  merit: boolean;
+}>;
+
 export type Message = {
   message: string;
 };

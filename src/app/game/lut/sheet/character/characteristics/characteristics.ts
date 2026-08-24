@@ -1,5 +1,5 @@
-import { Component, input } from '@angular/core';
-import { CharacteristicValue } from '../../sheet.types';
+import { Component, input, output } from '@angular/core';
+import { CharacteristicValue, UpdateCharacteristicValueBody } from '../../sheet.types';
 import { Characteristic } from './characteristic/characteristic';
 
 @Component({
@@ -10,5 +10,8 @@ import { Characteristic } from './characteristic/characteristic';
 })
 export class Characteristics {
   characteristics = input.required<CharacteristicValue[]>();
-
+  characteristicValueUpdate = output<UpdateCharacteristicValueBody>();
+  onCharacteristicValueUpdate(event: UpdateCharacteristicValueBody) {
+    this.characteristicValueUpdate.emit(event);
+  }
 }

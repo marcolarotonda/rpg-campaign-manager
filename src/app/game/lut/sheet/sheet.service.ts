@@ -7,6 +7,7 @@ import {
   InsertedItem,
   Message,
   UpdateCharacterField,
+  UpdateCharacteristicValueBody,
   UpdateItemBody,
 } from './sheet.types';
 
@@ -33,5 +34,9 @@ export class SheetService {
 
   deleteItem(itemId: number) {
     return this.http.delete<void>(`${this.apiUrl}/items/${itemId}`);
+  }
+
+  updateCharacteristicValue(body: UpdateCharacteristicValueBody) {
+    return this.http.patch<void>(`${this.apiUrl}/characteristic-values`, body);
   }
 }
