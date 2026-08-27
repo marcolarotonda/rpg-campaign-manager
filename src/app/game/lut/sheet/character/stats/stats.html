@@ -42,11 +42,15 @@
 
     <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0"> Salute </span>
 
-    <progress
-      class="progress progress-error flex-1"
-      [value]="characterStats().actualHealth"
-      [max]="characterStats().maxHealth"
-    ></progress>
+    <input
+      type="range"
+      class="range range-error range-sm flex-1"
+      min="0"
+      [max]="sliderMax('actualHealth')"
+      [value]="displayValue('actualHealth')"
+      (input)="onSliderInput('actualHealth', $event)"
+      (change)="onSliderChange('actualHealth', $event)"
+    />
 
     <!-- Actual Health -->
     @if (isEditing('actualHealth')) {
@@ -63,7 +67,7 @@
         class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
         (click)="startEdit('actualHealth')"
       >
-        {{ characterStats().actualHealth }}
+        {{ displayValue('actualHealth') }}
       </span>
     }
 
@@ -97,11 +101,15 @@
 
     <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0"> Mana </span>
 
-    <progress
-      class="progress progress-info flex-1"
-      [value]="characterStats().actualMana"
-      [max]="characterStats().maxMana"
-    ></progress>
+    <input
+      type="range"
+      class="range range-info range-sm flex-1"
+      min="0"
+      [max]="sliderMax('actualMana')"
+      [value]="displayValue('actualMana')"
+      (input)="onSliderInput('actualMana', $event)"
+      (change)="onSliderChange('actualMana', $event)"
+    />
 
     <!-- Actual Mana -->
     @if (isEditing('actualMana')) {
@@ -118,7 +126,7 @@
         class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
         (click)="startEdit('actualMana')"
       >
-        {{ characterStats().actualMana }}
+        {{ displayValue('actualMana') }}
       </span>
     }
 
