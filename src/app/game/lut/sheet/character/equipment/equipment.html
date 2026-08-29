@@ -58,7 +58,9 @@
 
   <div class="mt-4">
     @if (isAdding()) {
-      <div class="flex flex-col gap-2 border-t border-dotted border-base-300 pt-4">
+      <div
+        class="flex flex-col gap-2 rounded-sm border border-dashed border-success/50 bg-success/5 p-3"
+      >
         <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
           <input
             type="text"
@@ -101,7 +103,7 @@
           <button type="button" class="btn btn-sm btn-ghost" (click)="cancelAdd()">Annulla</button>
           <button
             type="button"
-            class="btn btn-sm btn-primary"
+            class="btn btn-sm btn-success"
             [disabled]="!canConfirm()"
             (click)="confirmAdd()"
           >
