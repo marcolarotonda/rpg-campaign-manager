@@ -222,9 +222,7 @@ export class Sheet {
       next: () =>
         this.character.set({
           ...current,
-          classAbilities: current.classAbilities.filter(
-            (ability) => ability.id !== classAbilityId,
-          ),
+          classAbilities: current.classAbilities.filter((ability) => ability.id !== classAbilityId),
         }),
       error: () => this.errorMessage.set("Impossibile rimuovere l'abilità."),
     });

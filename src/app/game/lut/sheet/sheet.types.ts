@@ -97,7 +97,7 @@ export type AddClassAbilityBody = {
 
 export type DeleteClassAbilityBody = {
   classAbilityId: number;
-}
+};
 
 export type Item = {
   id: number;

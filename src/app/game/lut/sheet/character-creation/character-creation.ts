@@ -1,11 +1,7 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '@game/lut/sheet/auto-focus';
-import {
-  ClassOption,
-  CreateCharacterBody,
-  RaceOption,
-} from '@game/lut/sheet/sheet.types';
+import { ClassOption, CreateCharacterBody, RaceOption } from '@game/lut/sheet/sheet.types';
 import { RaceCard } from './race-card/race-card';
 import { ClassCard } from './class-card/class-card';
 

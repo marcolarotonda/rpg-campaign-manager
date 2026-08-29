@@ -54,7 +54,11 @@
     </svg>
   </app-number-stat>
 
-  <app-number-stat label="Fiorini" [value]="resources().gold" (valueUpdate)="onFieldUpdate('gold', $event)">
+  <app-number-stat
+    label="Fiorini"
+    [value]="resources().gold"
+    (valueUpdate)="onFieldUpdate('gold', $event)"
+  >
     <svg icon viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-warning">
       <circle cx="12" cy="12" r="9" />
       <circle cx="12" cy="12" r="6" class="fill-none stroke-base-100" stroke-width="1.2" />
