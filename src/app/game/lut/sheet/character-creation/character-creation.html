@@ -7,7 +7,7 @@
   <div class="flex items-center justify-center gap-4 text-sm uppercase tracking-wide">
     <span [class]="step() === 'race' ? 'text-primary font-semibold' : 'opacity-50'">1. Razza</span>
     <span class="opacity-30">—</span>
-    <span [class]="step() === 'class' ? 'text-primary font-semibold' : 'opacity-50'">2. Classe</span>
+    <span [class]="step() === 'class' ? 'text-primary font-semibold' : 'opacity-50'">2. Ruolo</span>
     <span class="opacity-30">—</span>
     <span [class]="step() === 'name' ? 'text-primary font-semibold' : 'opacity-50'">3. Nome</span>
   </div>
@@ -81,6 +81,12 @@
           <span class="opacity-70"> · </span>
           <span class="font-semibold">{{ selectedClass()?.name }}</span>
         </p>
+
+        <div class="alert alert-warning text-sm mb-4">
+          <span>
+            Attenzione: dopo la conferma, razza e ruolo non potranno più essere modificati.
+          </span>
+        </div>
 
         <label class="block mb-4">
           <span class="text-sm uppercase tracking-wide opacity-70 block mb-1">
