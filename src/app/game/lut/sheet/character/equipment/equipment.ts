@@ -3,6 +3,7 @@ import { Item, NewItem, UpdateItemBody } from '../../sheet.types';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '../../auto-focus';
 import { EquipmentItem } from './equipment-item/equipment-item';
+import { OrnateBox } from '../../ornate-box/ornate-box';
 
 type SortDirection = 'asc' | 'desc';
 type SortState = SortDirection | null;
@@ -22,7 +23,7 @@ const ARIA_SORT = new Map<SortState, string>([
 
 @Component({
   selector: 'app-equipment',
-  imports: [FormsModule, AutoFocus, EquipmentItem],
+  imports: [FormsModule, AutoFocus, EquipmentItem, OrnateBox],
   templateUrl: './equipment.html',
   styleUrl: './equipment.css',
 })

@@ -71,9 +71,7 @@
     }
 
     @if (step() === 'name') {
-      <div
-        class="ornate-box relative bg-base-100 border-2 border-primary rounded-sm p-6 max-w-md mx-auto w-full"
-      >
+      <app-ornate-box boxClass="p-6 max-w-md mx-auto w-full">
         <h3 class="text-center text-sm uppercase tracking-widest mb-4">Riepilogo</h3>
 
         <p class="text-center mb-4">
@@ -122,12 +120,7 @@
             Crea personaggio
           </button>
         </div>
-
-        <span class="ornate-corner text-primary top-0 left-0"></span>
-        <span class="ornate-corner text-primary top-0 right-0 rotate-90"></span>
-        <span class="ornate-corner text-primary bottom-0 right-0 rotate-180"></span>
-        <span class="ornate-corner text-primary bottom-0 left-0 -rotate-90"></span>
-      </div>
+      </app-ornate-box>
     }
   }
 </div>

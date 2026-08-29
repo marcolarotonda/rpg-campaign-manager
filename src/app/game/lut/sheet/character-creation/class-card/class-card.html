@@ -1,8 +1,8 @@
-<button
-  type="button"
-  class="ornate-box relative text-left bg-base-100 border-2 rounded-sm p-4 pt-6 w-full cursor-pointer transition-colors"
-  [class]="selected() ? 'border-success bg-success/5' : 'border-primary hover:bg-primary/5'"
-  (click)="cardSelect.emit(classOption().id)"
+<app-ornate-box
+  interactive
+  [selected]="selected()"
+  boxClass="p-4 pt-6"
+  (boxClick)="cardSelect.emit(classOption().id)"
 >
   <h3 class="text-center text-sm uppercase tracking-widest mb-3">{{ classOption().name }}</h3>
 
@@ -42,8 +42,4 @@
     }
   </ul>
 
-  <span class="ornate-corner text-primary top-0 left-0"></span>
-  <span class="ornate-corner text-primary top-0 right-0 rotate-90"></span>
-  <span class="ornate-corner text-primary bottom-0 right-0 rotate-180"></span>
-  <span class="ornate-corner text-primary bottom-0 left-0 -rotate-90"></span>
-</button>
+</app-ornate-box>

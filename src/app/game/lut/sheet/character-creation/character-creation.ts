@@ -4,12 +4,13 @@ import { AutoFocus } from '@game/lut/sheet/auto-focus';
 import { ClassOption, CreateCharacterBody, RaceOption } from '@game/lut/sheet/sheet.types';
 import { RaceCard } from './race-card/race-card';
 import { ClassCard } from './class-card/class-card';
+import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
 
 type Step = 'race' | 'class' | 'name';
 
 @Component({
   selector: 'app-character-creation',
-  imports: [FormsModule, AutoFocus, RaceCard, ClassCard],
+  imports: [FormsModule, AutoFocus, RaceCard, ClassCard, OrnateBox],
   templateUrl: './character-creation.html',
   styleUrl: './character-creation.css',
 })
