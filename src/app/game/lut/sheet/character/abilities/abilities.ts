@@ -17,12 +17,17 @@ export class Abilities {
   availableAbilities = input<ClassAbilities[] | null>(null);
 
   abilityAdd = output<number>();
+  abilityDelete = output<number>();
   availableRequest = output<void>();
 
-  canAddAbility = computed(() => this.abilitiesType() === 'Ruolo');
+  canEditAbility = computed(() => this.abilitiesType() === 'Ruolo');
 
   onAbilityAdd(classAbilityId: number) {
     this.abilityAdd.emit(classAbilityId);
+  }
+
+  onAbilityDelete(classAbilityId: number) {
+    this.abilityDelete.emit(classAbilityId);
   }
 
   onToggleSelection() {

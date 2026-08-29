@@ -6,6 +6,7 @@ import {
   Character,
   ClassAbilities,
   CreateItemBody,
+  DeleteClassAbilityBody,
   InsertedItem,
   Message,
   UpdateCharacterField,
@@ -50,5 +51,9 @@ export class SheetService {
 
   addClassAbility(body: AddClassAbilityBody) {
     return this.http.post<void>(`${this.apiUrl}/character-class-abilities`, body);
+  }
+
+  deleteClassAbility(body: DeleteClassAbilityBody) {
+    return this.http.delete<void>(`${this.apiUrl}/character-class-abilities`, { body });
   }
 }

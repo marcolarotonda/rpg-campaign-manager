@@ -99,6 +99,7 @@ export class CharacterComponent {
 
   classAbilitiesRequest = output<void>();
   classAbilityAdd = output<number>();
+  classAbilityDelete = output<number>();
 
   onClassAbilitiesRequest() {
     this.classAbilitiesRequest.emit();
@@ -107,17 +108,23 @@ export class CharacterComponent {
   onClassAbilityAdd(classAbilityId: number) {
     this.classAbilityAdd.emit(classAbilityId);
   }
+
+  onClassAbilityDelete(classAbilityId: number) {
+    this.classAbilityDelete.emit(classAbilityId);
+  }
 }
 
 function mapAbility(ability: CharacterAbility) {
   if ('tag' in ability) {
     return {
+      id: ability.id,
       name: ability.name,
       description: ability.description,
       tag: ability.tag,
     };
   }
   return {
+    id: ability.id,
     name: ability.name,
     description: ability.description,
   };

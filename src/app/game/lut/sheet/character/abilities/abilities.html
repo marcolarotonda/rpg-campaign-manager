@@ -6,12 +6,19 @@
   }
 
   <ul class="flex flex-col gap-2 text-sm">
-    @for (ability of abilities(); track ability.name) {
-      <li app-ability [name]="ability.name" [description]="ability.description"></li>
+    @for (ability of abilities(); track ability.id) {
+      <li
+        app-ability
+        [id]="ability.id"
+        [name]="ability.name"
+        [description]="ability.description"
+        [canDelete]="canEditAbility()"
+        (abilityDelete)="onAbilityDelete($event)"
+      ></li>
     }
   </ul>
 
-  @if (canAddAbility()) {
+  @if (canEditAbility()) {
     <app-ability-add
       [isLoadingAvailableAbilities]="isLoadingAvailableAbilities()"
       [availableAbilities]="availableAbilities()"

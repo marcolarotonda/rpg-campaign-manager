@@ -15,6 +15,7 @@ export type CharacterStats = {
 export type AbilityType = 'Razza' | 'Ruolo';
 
 type BaseAbility = {
+  id: number;
   name: string;
   description: string;
 };
@@ -93,6 +94,10 @@ export type ClassAbilities = {
 export type AddClassAbilityBody = {
   classAbilityId: number;
 };
+
+export type DeleteClassAbilityBody = {
+  classAbilityId: number;
+}
 
 export type Item = {
   id: number;

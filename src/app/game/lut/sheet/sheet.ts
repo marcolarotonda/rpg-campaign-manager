@@ -148,6 +148,22 @@ export class Sheet {
     });
   }
 
+  onClassAbilityDelete(classAbilityId: number) {
+    const current = this.character();
+    if (!current) return;
+
+    this.sheetService.deleteClassAbility({ classAbilityId }).subscribe({
+      next: () =>
+        this.character.set({
+          ...current,
+          classAbilities: current.classAbilities.filter(
+            (ability) => ability.id !== classAbilityId,
+          ),
+        }),
+      error: () => this.errorMessage.set("Impossibile rimuovere l'abilità."),
+    });
+  }
+
   onCharacteristicValueUpdate(update: UpdateCharacteristicValueBody) {
     const current = this.character();
     if (!current) return;
