@@ -5,6 +5,7 @@ import { LoginForm } from './login.types';
 import { LoginService } from './login.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../auth.service';
+import { UsersService } from '@game/users/users.service';
 
 @Component({
   selector: 'app-login',
@@ -15,6 +16,7 @@ import { AuthService } from '../auth.service';
 export class Login {
   private loginService = inject(LoginService);
   private authService = inject(AuthService);
+  private usersService = inject(UsersService);
 
   private router = inject(Router);
 
@@ -52,13 +54,25 @@ export class Login {
 
     this.loginService.login(body).subscribe({
       next: (res) => {
-        this.isLoading.set(false);
         this.authService.setAccessToken(res.body!.accessToken);
-        this.router.navigate(['/game/sheet']);
+        this.ensureUserAndNavigate();
       },
       error: (err) => {
         this.isLoading.set(false);
         this.errorMessage.set(this.getErrorMessage(err));
+      },
+    });
+  }
+
+  private ensureUserAndNavigate() {
+    this.usersService.ensureUser().subscribe({
+      next: () => {
+        this.isLoading.set(false);
+        this.router.navigate(['/game/sheet']);
+      },
+      error: () => {
+        this.isLoading.set(false);
+        this.errorMessage.set('Impossibile verificare i dati utente. Riprova più tardi.');
       },
     });
   }
