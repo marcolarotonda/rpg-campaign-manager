@@ -1,209 +1,63 @@
-<!-- Armatura / Salute / Mana -->
+<!-- Armatura / Salute / Mana / Punti Avventura / Fiorini -->
 <div class="flex flex-col gap-3 w-full">
   <!-- Spacer invisibile, stessa altezza del titolo "Caratteristiche" -->
   <h3 class="text-lg mb-3 tracking-wide invisible" aria-hidden="true">Caratteristiche</h3>
 
-  <!-- ==================== SALUTE ==================== -->
-  <div class="flex items-center gap-3">
-    <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-error">
+  <app-gauge-stat
+    label="Salute"
+    [current]="characterStats().actualHealth"
+    [max]="characterStats().maxHealth"
+    rangeColorClass="range-error"
+    (currentUpdate)="onFieldUpdate('actualHealth', $event)"
+    (maxUpdate)="onFieldUpdate('maxHealth', $event)"
+  >
+    <svg icon viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-error">
       <path d="M12 2c3 4.5 6 8.2 6 12a6 6 0 1 1-12 0c0-3.8 3-7.5 6-12Z" />
     </svg>
+  </app-gauge-stat>
 
-    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0"> Salute </span>
-
-    <input
-      type="range"
-      class="range range-error range-sm flex-1"
-      min="0"
-      [max]="sliderMax('actualHealth')"
-      [value]="displayValue('actualHealth')"
-      (input)="onSliderInput('actualHealth', $event)"
-      (change)="onSliderChange('actualHealth', $event)"
-    />
-
-    <!-- Actual Health -->
-    @if (isEditing('actualHealth')) {
-      <input
-        type="number"
-        class="w-14 border-b border-dotted border-primary text-right bg-transparent focus:outline-none"
-        [(ngModel)]="draftValue"
-        (blur)="confirmEdit('actualHealth')"
-        (keydown.enter)="confirmEdit('actualHealth')"
-        appAutoFocus
-      />
-    } @else {
-      <span
-        class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
-        (click)="startEdit('actualHealth')"
-      >
-        {{ displayValue('actualHealth') }}
-      </span>
-    }
-
-    <span>/</span>
-
-    <!-- Max Health -->
-    @if (isEditing('maxHealth')) {
-      <input
-        type="number"
-        class="w-14 border-b border-dotted border-primary bg-transparent focus:outline-none"
-        [(ngModel)]="draftValue"
-        (blur)="confirmEdit('maxHealth')"
-        (keydown.enter)="confirmEdit('maxHealth')"
-        appAutoFocus
-      />
-    } @else {
-      <span
-        class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
-        (click)="startEdit('maxHealth')"
-      >
-        {{ characterStats().maxHealth }}
-      </span>
-    }
-  </div>
-
-  <!-- ==================== MANA ==================== -->
-  <div class="flex items-center gap-3">
-    <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-info">
+  <app-gauge-stat
+    label="Mana"
+    [current]="characterStats().actualMana"
+    [max]="characterStats().maxMana"
+    rangeColorClass="range-info"
+    (currentUpdate)="onFieldUpdate('actualMana', $event)"
+    (maxUpdate)="onFieldUpdate('maxMana', $event)"
+  >
+    <svg icon viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-info">
       <circle cx="12" cy="12" r="9" />
     </svg>
+  </app-gauge-stat>
 
-    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0"> Mana </span>
-
-    <input
-      type="range"
-      class="range range-info range-sm flex-1"
-      min="0"
-      [max]="sliderMax('actualMana')"
-      [value]="displayValue('actualMana')"
-      (input)="onSliderInput('actualMana', $event)"
-      (change)="onSliderChange('actualMana', $event)"
-    />
-
-    <!-- Actual Mana -->
-    @if (isEditing('actualMana')) {
-      <input
-        type="number"
-        class="w-14 border-b border-dotted border-primary text-right bg-transparent focus:outline-none"
-        [(ngModel)]="draftValue"
-        (blur)="confirmEdit('actualMana')"
-        (keydown.enter)="confirmEdit('actualMana')"
-        appAutoFocus
-      />
-    } @else {
-      <span
-        class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
-        (click)="startEdit('actualMana')"
-      >
-        {{ displayValue('actualMana') }}
-      </span>
-    }
-
-    <span>/</span>
-
-    <!-- Max Mana -->
-    @if (isEditing('maxMana')) {
-      <input
-        type="number"
-        class="w-14 border-b border-dotted border-primary bg-transparent focus:outline-none"
-        [(ngModel)]="draftValue"
-        (blur)="confirmEdit('maxMana')"
-        (keydown.enter)="confirmEdit('maxMana')"
-        appAutoFocus
-      />
-    } @else {
-      <span
-        class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
-        (click)="startEdit('maxMana')"
-      >
-        {{ characterStats().maxMana }}
-      </span>
-    }
-  </div>
-
-  <!-- ==================== ARMATURA ==================== -->
-  <div class="flex items-center gap-3">
+  <app-number-stat
+    label="Armatura"
+    [value]="characterStats().armor"
+    (valueUpdate)="onFieldUpdate('armor', $event)"
+  >
     <svg
+      icon
       viewBox="0 0 24 24"
       class="w-8 h-8 shrink-0 fill-none stroke-base-content"
       stroke-width="1.5"
     >
       <path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z" stroke-linejoin="round" />
     </svg>
+  </app-number-stat>
 
-    <span class="text-sm uppercase tracking-wide opacity-70 w-32 shrink-0"> Armatura </span>
-
-    @if (isEditing('armor')) {
-      <input
-        type="number"
-        class="w-20 border-b border-dotted border-primary px-1 text-xl font-semibold bg-transparent focus:outline-none"
-        [(ngModel)]="draftValue"
-        (blur)="confirmEdit('armor')"
-        (keydown.enter)="confirmEdit('armor')"
-        appAutoFocus
-      />
-    } @else {
-      <span
-        class="font-semibold text-xl cursor-pointer border-b border-dotted border-primary px-1"
-        (click)="startEdit('armor')"
-      >
-        {{ characterStats().armor }}
-      </span>
-    }
-  </div>
-
-  <!-- ==================== PUNTI AVVENTURA ==================== -->
-  <div class="flex items-center gap-3">
-    <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-primary">
+  <app-number-stat
+    label="Punti Avventura"
+    [value]="resources().exp"
+    (valueUpdate)="onFieldUpdate('exp', $event)"
+  >
+    <svg icon viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-primary">
       <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.9-6.2 3.9 1.6-7L2 9.2l7.1-.6L12 2z" />
     </svg>
+  </app-number-stat>
 
-    <span class="text-sm uppercase tracking-wide opacity-70 w-32 shrink-0"> Punti Avventura </span>
-
-    @if (isEditing('exp')) {
-      <input
-        type="number"
-        class="w-20 border-b border-dotted border-primary px-1 text-xl font-semibold bg-transparent focus:outline-none"
-        [(ngModel)]="draftValue"
-        (blur)="confirmEdit('exp')"
-        (keydown.enter)="confirmEdit('exp')"
-        appAutoFocus
-      />
-    } @else {
-      <span
-        class="font-semibold text-xl cursor-pointer border-b border-dotted border-primary px-1"
-        (click)="startEdit('exp')"
-      >
-        {{ resources().exp }}
-      </span>
-    }
-  </div>
-
-  <!-- ==================== FIORINI ==================== -->
-  <div class="flex items-center gap-3">
-    <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-warning">
+  <app-number-stat label="Fiorini" [value]="resources().gold" (valueUpdate)="onFieldUpdate('gold', $event)">
+    <svg icon viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-warning">
       <circle cx="12" cy="12" r="9" />
       <circle cx="12" cy="12" r="6" class="fill-none stroke-base-100" stroke-width="1.2" />
     </svg>
-
-    <span class="text-sm uppercase tracking-wide opacity-70 w-32 shrink-0"> Fiorini </span>
-
-    @if (isEditing('gold')) {
-      <input
-        type="number"
-        class="w-20 border-b border-dotted border-primary px-1 text-xl font-semibold bg-transparent focus:outline-none"
-        [(ngModel)]="draftValue"
-        (blur)="confirmEdit('gold')"
-        (keydown.enter)="confirmEdit('gold')"
-        appAutoFocus
-      />
-    } @else {
-      <span
-        class="font-semibold text-xl cursor-pointer border-b border-dotted border-primary px-1"
-        (click)="startEdit('gold')"
-      >
-        {{ resources().gold }}
-      </span>
-    }
-  </div>
+  </app-number-stat>
 </div>
