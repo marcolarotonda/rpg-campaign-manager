@@ -8,11 +8,11 @@
       </p>
 
       @if (isLoadingAvailableAbilities()) {
-        <p class="text-sm opacity-60 italic text-center">Caricamento abilità...</p>
+        <p class="text-base opacity-60 italic text-center">Caricamento abilità...</p>
       } @else if (!availableAbilities() || availableAbilities()!.length === 0) {
-        <p class="text-sm opacity-60 italic text-center">Nessuna abilità disponibile.</p>
+        <p class="text-base opacity-60 italic text-center">Nessuna abilità disponibile.</p>
       } @else {
-        <ul class="flex flex-col gap-1.5 text-sm max-h-64 overflow-y-auto">
+        <ul class="flex flex-col gap-1.5 text-base max-h-64 overflow-y-auto">
           @for (ability of availableAbilities(); track ability.id) {
             <li>
               <button

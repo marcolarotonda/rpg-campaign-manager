@@ -8,10 +8,10 @@
   </h3>
 
   @if (equipment().length === 0) {
-    <p class="text-sm opacity-60 italic text-center">L'inventario è vuoto.</p>
+    <p class="text-base opacity-60 italic text-center">L'inventario è vuoto.</p>
   } @else {
     <div class="overflow-x-auto">
-      <table class="table table-sm">
+      <table class="table">
         <thead>
           <tr class="text-xs uppercase tracking-wide opacity-70">
             <th [attr.aria-sort]="nameAriaSort()">
@@ -96,7 +96,7 @@
         </div>
 
         @if (isDuplicateName()) {
-          <p class="text-xs text-error">Esiste già un oggetto con questo nome.</p>
+          <p class="text-sm text-error">Esiste già un oggetto con questo nome.</p>
         }
 
         <div class="flex gap-2 justify-end">

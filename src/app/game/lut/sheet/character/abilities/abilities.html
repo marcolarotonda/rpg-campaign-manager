@@ -2,10 +2,10 @@
   <h3 class="text-primary tracking-wide mb-2">Abilità di {{ abilitiesType() }}</h3>
 
   @if (abilities().length === 0) {
-    <p class="text-sm opacity-60 italic">Nessuna abilità.</p>
+    <p class="text-base opacity-60 italic">Nessuna abilità.</p>
   }
 
-  <ul class="flex flex-col gap-2 text-sm">
+  <ul class="flex flex-col gap-2 text-base">
     @for (ability of abilities(); track ability.id) {
       <li
         app-ability
