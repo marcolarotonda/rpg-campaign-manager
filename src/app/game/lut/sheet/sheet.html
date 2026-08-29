@@ -29,6 +29,7 @@
       [character]="character"
       [availableClassAbilities]="availableClassAbilities()"
       [isLoadingClassAbilities]="isLoadingClassAbilities()"
+      [isDeletingCharacter]="isDeletingCharacter()"
       (fieldUpdate)="onFieldUpdate($event)"
       (itemAdd)="onItemAdd($event)"
       (itemUpdate)="onItemUpdate($event)"
@@ -37,6 +38,7 @@
       (classAbilitiesRequest)="onClassAbilitiesRequest()"
       (classAbilityAdd)="onClassAbilityAdd($event)"
       (classAbilityDelete)="onClassAbilityDelete($event)"
+      (characterDelete)="onCharacterDelete()"
     />
   }
 </div>

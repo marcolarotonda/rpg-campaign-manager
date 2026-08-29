@@ -13,10 +13,11 @@ import { Characteristics } from './characteristics/characteristics';
 import { Stats } from './stats/stats';
 import { Abilities } from './abilities/abilities';
 import { Equipment } from './equipment/equipment';
+import { CharacterDelete } from './character-delete/character-delete';
 
 @Component({
   selector: 'app-character',
-  imports: [Header, Characteristics, Stats, Abilities, Equipment],
+  imports: [Header, Characteristics, Stats, Abilities, Equipment, CharacterDelete],
   templateUrl: './character.html',
   styleUrl: './character.css',
 })
@@ -24,6 +25,7 @@ export class CharacterComponent {
   character = input.required<Character>();
   availableClassAbilities = input<ClassAbilities[] | null>(null);
   isLoadingClassAbilities = input(false);
+  isDeletingCharacter = input(false);
 
   characterHeader = computed(() => ({
     name: this.character().name,
@@ -104,6 +106,11 @@ export class CharacterComponent {
 
   onClassAbilityDelete(classAbilityId: number) {
     this.classAbilityDelete.emit(classAbilityId);
+  }
+
+  characterDelete = output<void>();
+  onCharacterDelete() {
+    this.characterDelete.emit();
   }
 }
 

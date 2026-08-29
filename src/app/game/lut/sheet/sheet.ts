@@ -39,6 +39,7 @@ export class Sheet {
   isLoadingCreationData = signal(false);
   isCreatingCharacter = signal(false);
   creationErrorMessage = signal('');
+  isDeletingCharacter = signal(false);
 
   constructor() {
     this.loadSheet();
@@ -226,6 +227,23 @@ export class Sheet {
           ),
         }),
       error: () => this.errorMessage.set("Impossibile rimuovere l'abilità."),
+    });
+  }
+
+  onCharacterDelete() {
+    this.isDeletingCharacter.set(true);
+
+    this.sheetService.deleteCharacter().subscribe({
+      next: () => {
+        this.isDeletingCharacter.set(false);
+        this.character.set(null);
+        this.characterNotFound.set(true);
+        this.loadCreationData();
+      },
+      error: () => {
+        this.isDeletingCharacter.set(false);
+        this.errorMessage.set('Impossibile eliminare il personaggio.');
+      },
     });
   }
 

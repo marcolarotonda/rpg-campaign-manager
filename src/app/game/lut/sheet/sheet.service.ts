@@ -71,4 +71,8 @@ export class SheetService {
   createCharacter(body: CreateCharacterBody) {
     return this.http.post<Message>(`${this.apiUrl}/characters`, body);
   }
+
+  deleteCharacter() {
+    return this.http.delete<void>(`${this.apiUrl}/characters`);
+  }
 }

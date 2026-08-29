@@ -39,4 +39,9 @@
     (itemUpdate)="onItemUpdate($event)"
     (itemDelete)="onItemDelete($event)"
   />
+
+  <app-character-delete
+    [isDeleting]="isDeletingCharacter()"
+    (deleteConfirm)="onCharacterDelete()"
+  />
 </div>
