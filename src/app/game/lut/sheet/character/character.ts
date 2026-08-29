@@ -2,8 +2,6 @@ import { Component, computed, input, output } from '@angular/core';
 import {
   Character,
   CharacterAbility,
-  CharacterResources,
-  CharacterStats,
   ClassAbilities,
   NewItem,
   UpdateCharacterField,
@@ -14,12 +12,11 @@ import { Header } from './header/header';
 import { Characteristics } from './characteristics/characteristics';
 import { Stats } from './stats/stats';
 import { Abilities } from './abilities/abilities';
-import { Resources } from './resources/resources';
 import { Equipment } from './equipment/equipment';
 
 @Component({
   selector: 'app-character',
-  imports: [Header, Characteristics, Stats, Abilities, Resources, Equipment],
+  imports: [Header, Characteristics, Stats, Abilities, Equipment],
   templateUrl: './character.html',
   styleUrl: './character.css',
 })
@@ -72,11 +69,7 @@ export class CharacterComponent {
     this.fieldUpdate.emit({ name });
   }
 
-  onStatUpdate(update: Partial<CharacterStats>) {
-    this.fieldUpdate.emit(update);
-  }
-
-  onResourceUpdate(update: Partial<CharacterResources>) {
+  onStatUpdate(update: UpdateCharacterField) {
     this.fieldUpdate.emit(update);
   }
 

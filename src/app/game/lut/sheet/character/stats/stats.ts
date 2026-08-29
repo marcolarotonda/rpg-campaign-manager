@@ -1,9 +1,9 @@
 import { Component, effect, input, output, signal } from '@angular/core';
-import { CharacterStats } from '../../sheet.types';
+import { CharacterResources, CharacterStats, UpdateCharacterField } from '../../sheet.types';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '../../auto-focus';
 
-type StatField = keyof CharacterStats;
+type StatField = Exclude<keyof UpdateCharacterField, 'name'>;
 type CurrentStatField = 'actualHealth' | 'actualMana';
 type MaxStatField = 'maxHealth' | 'maxMana';
 
@@ -20,8 +20,9 @@ const SLIDER_MAX_FIELD: Record<CurrentStatField, MaxStatField> = {
 })
 export class Stats {
   characterStats = input.required<CharacterStats>();
+  resources = input.required<CharacterResources>();
 
-  statUpdate = output<Partial<CharacterStats>>();
+  statUpdate = output<UpdateCharacterField>();
 
   editingField = signal<StatField | null>(null);
   draftValue = signal<number | null>(null);
@@ -52,9 +53,17 @@ export class Stats {
     });
   }
 
+  fieldValue(field: StatField): number {
+    const stats = this.characterStats();
+    if (field in stats) {
+      return stats[field as keyof CharacterStats];
+    }
+    return this.resources()[field as keyof CharacterResources];
+  }
+
   startEdit(field: StatField) {
     this.editingField.set(field);
-    this.draftValue.set(this.characterStats()[field]);
+    this.draftValue.set(this.fieldValue(field));
   }
 
   confirmEdit(field: StatField) {
@@ -64,7 +73,7 @@ export class Stats {
     this.draftValue.set(null);
     this.editingField.set(null);
 
-    if (value !== null && !Number.isNaN(value) && value !== this.characterStats()[field]) {
+    if (value !== null && !Number.isNaN(value) && value !== this.fieldValue(field)) {
       this.statUpdate.emit({ [field]: value });
     }
   }
