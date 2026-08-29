@@ -16,7 +16,7 @@
     <app-stats [characterStats]="characterStats()" (statUpdate)="onStatUpdate($event)" />
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+  <div class="flex flex-col gap-6">
     <app-abilities abilitiesType="Razza" [abilities]="raceAbilities()" />
     <app-abilities
       abilitiesType="Ruolo"
