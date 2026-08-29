@@ -6,7 +6,9 @@
 
   @if (canDelete()) {
     @if (isConfirmingDelete()) {
-      <div class="inline-flex items-center gap-1 shrink-0">
+      <div
+        class="inline-flex items-center gap-1 shrink-0 rounded-sm border border-dashed border-error/50 bg-error/10 px-2 py-1"
+      >
         <span class="text-xs opacity-70">Eliminare?</span>
         <button
           type="button"
