@@ -3,37 +3,6 @@
   <!-- Spacer invisibile, stessa altezza del titolo "Caratteristiche" -->
   <h3 class="text-lg mb-3 tracking-wide invisible" aria-hidden="true">Caratteristiche</h3>
 
-  <!-- ==================== ARMATURA ==================== -->
-  <div class="flex items-center gap-3">
-    <svg
-      viewBox="0 0 24 24"
-      class="w-8 h-8 shrink-0 fill-none stroke-base-content"
-      stroke-width="1.5"
-    >
-      <path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z" stroke-linejoin="round" />
-    </svg>
-
-    <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0"> Armatura </span>
-
-    @if (isEditing('armor')) {
-      <input
-        type="number"
-        class="w-20 border-b border-dotted border-primary px-1 text-xl font-semibold bg-transparent focus:outline-none"
-        [(ngModel)]="draftValue"
-        (blur)="confirmEdit('armor')"
-        (keydown.enter)="confirmEdit('armor')"
-        appAutoFocus
-      />
-    } @else {
-      <span
-        class="font-semibold text-xl cursor-pointer border-b border-dotted border-primary px-1"
-        (click)="startEdit('armor')"
-      >
-        {{ characterStats().armor }}
-      </span>
-    }
-  </div>
-
   <!-- ==================== SALUTE ==================== -->
   <div class="flex items-center gap-3">
     <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-error">
@@ -148,6 +117,37 @@
         (click)="startEdit('maxMana')"
       >
         {{ characterStats().maxMana }}
+      </span>
+    }
+  </div>
+
+  <!-- ==================== ARMATURA ==================== -->
+  <div class="flex items-center gap-3">
+    <svg
+      viewBox="0 0 24 24"
+      class="w-8 h-8 shrink-0 fill-none stroke-base-content"
+      stroke-width="1.5"
+    >
+      <path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z" stroke-linejoin="round" />
+    </svg>
+
+    <span class="text-sm uppercase tracking-wide opacity-70 w-32 shrink-0"> Armatura </span>
+
+    @if (isEditing('armor')) {
+      <input
+        type="number"
+        class="w-20 border-b border-dotted border-primary px-1 text-xl font-semibold bg-transparent focus:outline-none"
+        [(ngModel)]="draftValue"
+        (blur)="confirmEdit('armor')"
+        (keydown.enter)="confirmEdit('armor')"
+        appAutoFocus
+      />
+    } @else {
+      <span
+        class="font-semibold text-xl cursor-pointer border-b border-dotted border-primary px-1"
+        (click)="startEdit('armor')"
+      >
+        {{ characterStats().armor }}
       </span>
     }
   </div>
