@@ -8,7 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "format": "prettier . --write",
-    "lint": "eslint . --fix"
+    "lint": "eslint src --fix"
   },
   "private": true,
   "packageManager": "npm@11.12.1",
