@@ -16,11 +16,15 @@
   @if (character(); as character) {
     <app-character
       [character]="character"
+      [availableClassAbilities]="availableClassAbilities()"
+      [isLoadingClassAbilities]="isLoadingClassAbilities()"
       (fieldUpdate)="onFieldUpdate($event)"
       (itemAdd)="onItemAdd($event)"
       (itemUpdate)="onItemUpdate($event)"
       (itemDelete)="onItemDelete($event)"
       (characteristicValueUpdate)="onCharacteristicValueUpdate($event)"
+      (classAbilitiesRequest)="onClassAbilitiesRequest()"
+      (classAbilityAdd)="onClassAbilityAdd($event)"
     />
   }
 </div>

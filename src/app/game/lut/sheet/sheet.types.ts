@@ -90,6 +90,10 @@ export type ClassAbilities = {
   tag: string | null;
 };
 
+export type AddClassAbilityBody = {
+  classAbilityId: number;
+};
+
 export type Item = {
   id: number;
   name: string;

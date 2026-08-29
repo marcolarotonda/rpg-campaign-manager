@@ -11,6 +11,15 @@
     }
   </ul>
 
+  @if (canAddAbility()) {
+    <app-ability-add
+      [isLoadingAvailableAbilities]="isLoadingAvailableAbilities()"
+      [availableAbilities]="availableAbilities()"
+      (abilityAdd)="onAbilityAdd($event)"
+      (availableRequest)="onToggleSelection()"
+    />
+  }
+
   <span class="ornate-corner text-primary top-0 left-0"></span>
   <span class="ornate-corner text-primary top-0 right-0 rotate-90"></span>
   <span class="ornate-corner text-primary bottom-0 right-0 rotate-180"></span>

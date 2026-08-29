@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { SheetService } from './sheet.service';
 import {
   Character,
+  ClassAbilities,
   CreateItemBody,
   NewItem,
   UpdateCharacterField,
@@ -22,6 +23,9 @@ export class Sheet {
   isLoading = signal(false);
   errorMessage = signal('');
   character = signal<Character | null>(null);
+
+  availableClassAbilities = signal<ClassAbilities[] | null>(null);
+  isLoadingClassAbilities = signal(false);
 
   constructor() {
     this.isLoading.set(true);
@@ -96,6 +100,51 @@ export class Sheet {
           items: current.items.filter((item) => item.id !== id),
         }),
       error: () => this.errorMessage.set("Impossibile eliminare l'oggetto."),
+    });
+  }
+
+  onClassAbilitiesRequest() {
+    const current = this.character();
+    if (!current) return;
+
+    this.isLoadingClassAbilities.set(true);
+    this.sheetService.getClassAbilities(current.class.id).subscribe({
+      next: (abilities) => {
+        const existingIds = new Set(current.classAbilities.map((ability) => ability.id));
+        this.availableClassAbilities.set(
+          abilities.filter((ability) => !existingIds.has(ability.id)),
+        );
+        this.isLoadingClassAbilities.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('Impossibile caricare le abilità disponibili.');
+        this.isLoadingClassAbilities.set(false);
+      },
+    });
+  }
+
+  onClassAbilityAdd(classAbilityId: number) {
+    const current = this.character();
+    if (!current) return;
+
+    const ability = this.availableClassAbilities()?.find(
+      (candidate) => candidate.id === classAbilityId,
+    );
+    if (!ability) return;
+
+    this.sheetService.addClassAbility({ classAbilityId }).subscribe({
+      next: () => {
+        this.character.set({
+          ...current,
+          classAbilities: [...current.classAbilities, ability],
+        });
+        this.availableClassAbilities.set(
+          (this.availableClassAbilities() ?? []).filter(
+            (candidate) => candidate.id !== classAbilityId,
+          ),
+        );
+      },
+      error: () => this.errorMessage.set("Impossibile aggiungere l'abilità."),
     });
   }
 

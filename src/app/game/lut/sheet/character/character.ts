@@ -4,6 +4,7 @@ import {
   CharacterAbility,
   CharacterResources,
   CharacterStats,
+  ClassAbilities,
   NewItem,
   UpdateCharacterField,
   UpdateCharacteristicValueBody,
@@ -24,6 +25,8 @@ import { Equipment } from './equipment/equipment';
 })
 export class CharacterComponent {
   character = input.required<Character>();
+  availableClassAbilities = input<ClassAbilities[] | null>(null);
+  isLoadingClassAbilities = input(false);
 
   characterHeader = computed(() => ({
     name: this.character().name,
@@ -92,6 +95,17 @@ export class CharacterComponent {
   characteristicValueUpdate = output<UpdateCharacteristicValueBody>();
   onCharacteristicValueUpdate(event: UpdateCharacteristicValueBody) {
     this.characteristicValueUpdate.emit(event);
+  }
+
+  classAbilitiesRequest = output<void>();
+  classAbilityAdd = output<number>();
+
+  onClassAbilitiesRequest() {
+    this.classAbilitiesRequest.emit();
+  }
+
+  onClassAbilityAdd(classAbilityId: number) {
+    this.classAbilityAdd.emit(classAbilityId);
   }
 }
 

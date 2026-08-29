@@ -2,7 +2,9 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
 import {
+  AddClassAbilityBody,
   Character,
+  ClassAbilities,
   CreateItemBody,
   InsertedItem,
   Message,
@@ -38,5 +40,15 @@ export class SheetService {
 
   updateCharacteristicValue(body: UpdateCharacteristicValueBody) {
     return this.http.patch<void>(`${this.apiUrl}/characteristic-values`, body);
+  }
+
+  getClassAbilities(classId: number) {
+    return this.http.get<ClassAbilities[]>(`${this.apiUrl}/class-abilities`, {
+      params: { classId },
+    });
+  }
+
+  addClassAbility(body: AddClassAbilityBody) {
+    return this.http.post<void>(`${this.apiUrl}/character-class-abilities`, body);
   }
 }
