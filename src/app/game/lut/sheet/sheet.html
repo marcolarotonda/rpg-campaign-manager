@@ -13,6 +13,17 @@
     </div>
   }
 
+  @if (characterNotFound()) {
+    <app-character-creation
+      [races]="races()"
+      [classes]="classes()"
+      [isLoadingData]="isLoadingCreationData()"
+      [isCreating]="isCreatingCharacter()"
+      [errorMessage]="creationErrorMessage()"
+      (characterCreate)="onCharacterCreate($event)"
+    />
+  }
+
   @if (character(); as character) {
     <app-character
       [character]="character"

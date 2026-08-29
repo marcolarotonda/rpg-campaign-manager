@@ -5,10 +5,13 @@ import {
   AddClassAbilityBody,
   Character,
   ClassAbilities,
+  ClassOption,
+  CreateCharacterBody,
   CreateItemBody,
   DeleteClassAbilityBody,
   InsertedItem,
   Message,
+  RaceOption,
   UpdateCharacterField,
   UpdateCharacteristicValueBody,
   UpdateItemBody,
@@ -55,5 +58,17 @@ export class SheetService {
 
   deleteClassAbility(body: DeleteClassAbilityBody) {
     return this.http.delete<void>(`${this.apiUrl}/character-class-abilities`, { body });
+  }
+
+  getRaces() {
+    return this.http.get<RaceOption[]>(`${this.apiUrl}/races`);
+  }
+
+  getClasses() {
+    return this.http.get<ClassOption[]>(`${this.apiUrl}/classes`);
+  }
+
+  createCharacter(body: CreateCharacterBody) {
+    return this.http.post<Message>(`${this.apiUrl}/characters`, body);
   }
 }

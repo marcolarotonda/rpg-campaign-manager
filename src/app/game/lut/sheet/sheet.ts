@@ -1,19 +1,25 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
+import { forkJoin } from 'rxjs';
 import { SheetService } from './sheet.service';
 import {
   Character,
   ClassAbilities,
+  ClassOption,
+  CreateCharacterBody,
   CreateItemBody,
   NewItem,
+  RaceOption,
   UpdateCharacterField,
   UpdateCharacteristicValueBody,
   UpdateItemBody,
 } from './sheet.types';
 import { CharacterComponent } from './character/character';
+import { CharacterCreation } from './character-creation/character-creation';
 
 @Component({
   selector: 'app-sheet',
-  imports: [CharacterComponent],
+  imports: [CharacterComponent, CharacterCreation],
   templateUrl: './sheet.html',
   styleUrl: './sheet.css',
 })
@@ -27,16 +33,75 @@ export class Sheet {
   availableClassAbilities = signal<ClassAbilities[] | null>(null);
   isLoadingClassAbilities = signal(false);
 
+  characterNotFound = signal(false);
+  races = signal<RaceOption[] | null>(null);
+  classes = signal<ClassOption[] | null>(null);
+  isLoadingCreationData = signal(false);
+  isCreatingCharacter = signal(false);
+  creationErrorMessage = signal('');
+
   constructor() {
+    this.loadSheet();
+  }
+
+  private loadSheet() {
     this.isLoading.set(true);
+    this.errorMessage.set('');
+    this.characterNotFound.set(false);
+
     this.sheetService.getSheet().subscribe({
       next: (character) => {
         this.character.set(character);
         this.isLoading.set(false);
       },
-      error: () => {
-        this.errorMessage.set('Impossibile caricare la scheda del personaggio.');
+      error: (err: HttpErrorResponse) => {
         this.isLoading.set(false);
+
+        if (err.status === 404) {
+          this.characterNotFound.set(true);
+          this.loadCreationData();
+        } else {
+          this.errorMessage.set('Impossibile caricare la scheda del personaggio.');
+        }
+      },
+    });
+  }
+
+  private loadCreationData() {
+    this.isLoadingCreationData.set(true);
+
+    forkJoin({
+      races: this.sheetService.getRaces(),
+      classes: this.sheetService.getClasses(),
+    }).subscribe({
+      next: ({ races, classes }) => {
+        this.races.set(races);
+        this.classes.set(classes);
+        this.isLoadingCreationData.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('Impossibile caricare razze e classi disponibili.');
+        this.isLoadingCreationData.set(false);
+      },
+    });
+  }
+
+  onCharacterCreate(body: CreateCharacterBody) {
+    this.isCreatingCharacter.set(true);
+    this.creationErrorMessage.set('');
+
+    this.sheetService.createCharacter(body).subscribe({
+      next: () => {
+        this.isCreatingCharacter.set(false);
+        this.loadSheet();
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isCreatingCharacter.set(false);
+        this.creationErrorMessage.set(
+          err.status === 409
+            ? 'Esiste già un personaggio con questo nome.'
+            : 'Impossibile creare il personaggio.',
+        );
       },
     });
   }

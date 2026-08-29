@@ -1,0 +1,127 @@
+<div class="max-w-5xl mx-auto flex flex-col gap-6">
+  <div class="text-center">
+    <h1 class="text-3xl md:text-4xl text-primary tracking-wide">L'Ultima Torcia</h1>
+    <h2 class="text-xl tracking-[0.15em] uppercase mt-1">Crea il tuo Personaggio</h2>
+  </div>
+
+  <div class="flex items-center justify-center gap-4 text-sm uppercase tracking-wide">
+    <span [class]="step() === 'race' ? 'text-primary font-semibold' : 'opacity-50'">1. Razza</span>
+    <span class="opacity-30">—</span>
+    <span [class]="step() === 'class' ? 'text-primary font-semibold' : 'opacity-50'">2. Classe</span>
+    <span class="opacity-30">—</span>
+    <span [class]="step() === 'name' ? 'text-primary font-semibold' : 'opacity-50'">3. Nome</span>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error text-base">
+      <span>{{ errorMessage() }}</span>
+    </div>
+  }
+
+  @if (isLoadingData()) {
+    <div class="flex items-center justify-center py-12">
+      <span class="loading loading-spinner loading-lg"></span>
+    </div>
+  } @else {
+    @if (step() === 'race') {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        @for (race of races() ?? []; track race.id) {
+          <app-race-card
+            [race]="race"
+            [selected]="selectedRaceId() === race.id"
+            (cardSelect)="selectRace($event)"
+          />
+        }
+      </div>
+
+      <div class="flex justify-end">
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="selectedRaceId() === null"
+          (click)="confirmRace()"
+        >
+          Continua
+        </button>
+      </div>
+    }
+
+    @if (step() === 'class') {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        @for (cls of classes() ?? []; track cls.id) {
+          <app-class-card
+            [classOption]="cls"
+            [selected]="selectedClassId() === cls.id"
+            (cardSelect)="selectClass($event)"
+          />
+        }
+      </div>
+
+      <div class="flex justify-between">
+        <button type="button" class="btn btn-outline" (click)="goToStep('race')">Indietro</button>
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="selectedClassId() === null"
+          (click)="confirmClass()"
+        >
+          Continua
+        </button>
+      </div>
+    }
+
+    @if (step() === 'name') {
+      <div
+        class="ornate-box relative bg-base-100 border-2 border-primary rounded-sm p-6 max-w-md mx-auto w-full"
+      >
+        <h3 class="text-center text-sm uppercase tracking-widest mb-4">Riepilogo</h3>
+
+        <p class="text-center mb-4">
+          <span class="font-semibold">{{ selectedRace()?.name }}</span>
+          <span class="opacity-70"> · </span>
+          <span class="font-semibold">{{ selectedClass()?.name }}</span>
+        </p>
+
+        <label class="block mb-4">
+          <span class="text-sm uppercase tracking-wide opacity-70 block mb-1">
+            Nome del personaggio
+          </span>
+          <input
+            type="text"
+            class="input input-bordered w-full"
+            [(ngModel)]="name"
+            (keydown.enter)="submit()"
+            appAutoFocus
+          />
+        </label>
+
+        <div class="flex justify-between">
+          <button
+            type="button"
+            class="btn btn-outline"
+            [disabled]="isCreating()"
+            (click)="goToStep('class')"
+          >
+            Indietro
+          </button>
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="!canSubmit() || isCreating()"
+            (click)="submit()"
+          >
+            @if (isCreating()) {
+              <span class="loading loading-spinner loading-sm"></span>
+            }
+            Crea personaggio
+          </button>
+        </div>
+
+        <span class="ornate-corner text-primary top-0 left-0"></span>
+        <span class="ornate-corner text-primary top-0 right-0 rotate-90"></span>
+        <span class="ornate-corner text-primary bottom-0 right-0 rotate-180"></span>
+        <span class="ornate-corner text-primary bottom-0 left-0 -rotate-90"></span>
+      </div>
+    }
+  }
+</div>

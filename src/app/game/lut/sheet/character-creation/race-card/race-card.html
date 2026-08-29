@@ -1,0 +1,47 @@
+<button
+  type="button"
+  class="ornate-box relative text-left bg-base-100 border-2 rounded-sm p-4 pt-6 w-full cursor-pointer transition-colors"
+  [class]="selected() ? 'border-success bg-success/5' : 'border-primary hover:bg-primary/5'"
+  (click)="cardSelect.emit(race().id)"
+>
+  <h3 class="text-center text-sm uppercase tracking-widest mb-3">{{ race().name }}</h3>
+
+  <div class="flex items-center justify-center gap-6 mb-3">
+    <span class="flex items-center gap-1.5">
+      <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 fill-error">
+        <path d="M12 2c3 4.5 6 8.2 6 12a6 6 0 1 1-12 0c0-3.8 3-7.5 6-12Z" />
+      </svg>
+      <span class="font-semibold">{{ race().health }}</span>
+    </span>
+    <span class="flex items-center gap-1.5">
+      <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 fill-info">
+        <circle cx="12" cy="12" r="9" />
+      </svg>
+      <span class="font-semibold">{{ race().mana }}</span>
+    </span>
+  </div>
+
+  @if (race().modifiers.length > 0) {
+    <ul class="flex flex-wrap gap-1.5 justify-center mb-3">
+      @for (mod of race().modifiers; track mod.characteristic.id) {
+        <li class="badge badge-sm badge-outline">
+          {{ mod.characteristic.name }} {{ mod.modifier >= 0 ? '+' : '' }}{{ mod.modifier }}
+        </li>
+      }
+    </ul>
+  }
+
+  <ul class="flex flex-col gap-1.5 text-sm border-t border-dotted border-base-300 pt-3">
+    @for (ability of race().abilities; track ability.id) {
+      <li>
+        <span class="font-semibold">{{ ability.name }}.</span>
+        <span class="opacity-80"> {{ ability.description }}</span>
+      </li>
+    }
+  </ul>
+
+  <span class="ornate-corner text-primary top-0 left-0"></span>
+  <span class="ornate-corner text-primary top-0 right-0 rotate-90"></span>
+  <span class="ornate-corner text-primary bottom-0 right-0 rotate-180"></span>
+  <span class="ornate-corner text-primary bottom-0 left-0 -rotate-90"></span>
+</button>
