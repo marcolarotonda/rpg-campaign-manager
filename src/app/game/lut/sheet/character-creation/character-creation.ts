@@ -5,12 +5,13 @@ import { ClassOption, CreateCharacterBody, RaceOption } from '@game/lut/sheet/sh
 import { RaceCard } from './race-card/race-card';
 import { ClassCard } from './class-card/class-card';
 import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
+import { StepFooter } from './step-footer/step-footer';
 
 type Step = 'race' | 'class' | 'name';
 
 @Component({
   selector: 'app-character-creation',
-  imports: [FormsModule, AutoFocus, RaceCard, ClassCard, OrnateBox],
+  imports: [FormsModule, AutoFocus, RaceCard, ClassCard, OrnateBox, StepFooter],
   templateUrl: './character-creation.html',
   styleUrl: './character-creation.css',
 })

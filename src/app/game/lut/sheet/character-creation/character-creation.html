@@ -34,16 +34,11 @@
         }
       </div>
 
-      <div class="flex justify-end">
-        <button
-          type="button"
-          class="btn btn-primary"
-          [disabled]="selectedRaceId() === null"
-          (click)="confirmRace()"
-        >
-          Continua
-        </button>
-      </div>
+      <app-step-footer
+        continueLabel="Continua"
+        [continueDisabled]="selectedRaceId() === null"
+        (continue)="confirmRace()"
+      />
     }
 
     @if (step() === 'class') {
@@ -57,17 +52,13 @@
         }
       </div>
 
-      <div class="flex justify-between">
-        <button type="button" class="btn btn-outline" (click)="goToStep('race')">Indietro</button>
-        <button
-          type="button"
-          class="btn btn-primary"
-          [disabled]="selectedClassId() === null"
-          (click)="confirmClass()"
-        >
-          Continua
-        </button>
-      </div>
+      <app-step-footer
+        backLabel="Indietro"
+        continueLabel="Continua"
+        [continueDisabled]="selectedClassId() === null"
+        (back)="goToStep('race')"
+        (continue)="confirmClass()"
+      />
     }
 
     @if (step() === 'name') {
@@ -99,27 +90,15 @@
           />
         </label>
 
-        <div class="flex justify-between">
-          <button
-            type="button"
-            class="btn btn-outline"
-            [disabled]="isCreating()"
-            (click)="goToStep('class')"
-          >
-            Indietro
-          </button>
-          <button
-            type="button"
-            class="btn btn-primary"
-            [disabled]="!canSubmit() || isCreating()"
-            (click)="submit()"
-          >
-            @if (isCreating()) {
-              <span class="loading loading-spinner loading-sm"></span>
-            }
-            Crea personaggio
-          </button>
-        </div>
+        <app-step-footer
+          backLabel="Indietro"
+          [backDisabled]="isCreating()"
+          continueLabel="Crea personaggio"
+          [continueDisabled]="!canSubmit() || isCreating()"
+          [continueLoading]="isCreating()"
+          (back)="goToStep('class')"
+          (continue)="submit()"
+        />
       </app-ornate-box>
     }
   }
