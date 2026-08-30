@@ -1,8 +1,9 @@
-import { Component, input, output, signal } from '@angular/core';
+import { Component, input, output } from '@angular/core';
+import { ConfirmDelete } from '../../../confirm-delete/confirm-delete';
 
 @Component({
   selector: 'li[app-ability]',
-  imports: [],
+  imports: [ConfirmDelete],
   templateUrl: './ability.html',
   styleUrl: './ability.css',
 })
@@ -13,19 +14,4 @@ export class Ability {
   canDelete = input(false);
 
   abilityDelete = output<number>();
-
-  isConfirmingDelete = signal(false);
-
-  startDelete() {
-    this.isConfirmingDelete.set(true);
-  }
-
-  cancelDelete() {
-    this.isConfirmingDelete.set(false);
-  }
-
-  confirmDelete() {
-    this.isConfirmingDelete.set(false);
-    this.abilityDelete.emit(this.id());
-  }
 }

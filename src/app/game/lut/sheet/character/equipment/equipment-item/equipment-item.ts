@@ -2,6 +2,7 @@ import { Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '@game/lut/sheet/auto-focus';
 import { Item, UpdateItemBody } from '@game/lut/sheet/sheet.types';
+import { ConfirmDelete } from '../../../confirm-delete/confirm-delete';
 
 type ItemTextField = 'name' | 'description';
 type ItemNumberField = 'quantity' | 'value';
@@ -9,7 +10,7 @@ type ItemField = ItemTextField | ItemNumberField;
 
 @Component({
   selector: 'tr[app-equipment-item]',
-  imports: [FormsModule, AutoFocus],
+  imports: [FormsModule, AutoFocus, ConfirmDelete],
   templateUrl: './equipment-item.html',
   styleUrl: './equipment-item.css',
 })
@@ -18,7 +19,6 @@ export class EquipmentItem {
 
   draftText = signal('');
   draftNumber = signal<number | null>(null);
-  confirmingDeleteId = signal<number | null>(null);
 
   itemUpdate = output<{ id: number; changes: UpdateItemBody }>();
   itemDelete = output<number>();
@@ -73,22 +73,5 @@ export class EquipmentItem {
     if (value !== null && !Number.isNaN(value) && value >= 0 && value !== item.value) {
       this.itemUpdate.emit({ id: item.id, changes: { value } });
     }
-  }
-
-  isConfirmingDelete(id: number) {
-    return this.confirmingDeleteId() === id;
-  }
-
-  startDelete(id: number) {
-    this.confirmingDeleteId.set(id);
-  }
-
-  cancelDelete() {
-    this.confirmingDeleteId.set(null);
-  }
-
-  confirmDelete(id: number) {
-    this.confirmingDeleteId.set(null);
-    this.itemDelete.emit(id);
   }
 }
