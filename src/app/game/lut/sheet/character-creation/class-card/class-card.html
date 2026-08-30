@@ -32,8 +32,7 @@
   <ul class="flex flex-col gap-1.5 text-sm border-t border-dotted border-base-300 pt-3">
     @for (ability of classOption().abilities; track ability.id) {
       <li>
-        <span class="font-semibold">{{ ability.name }}.</span>
-        <span class="opacity-80"> {{ ability.description }}</span>
+        <app-ability-text [name]="ability.name" [description]="ability.description" />
       </li>
     }
   </ul>

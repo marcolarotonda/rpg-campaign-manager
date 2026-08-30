@@ -1,7 +1,6 @@
 <div class="flex items-start justify-between gap-2">
   <p>
-    <span class="font-semibold">{{ name() }}.</span>
-    <span class="opacity-80"> {{ description() }}</span>
+    <app-ability-text [name]="name()" [description]="description()" />
   </p>
 
   @if (canDelete()) {

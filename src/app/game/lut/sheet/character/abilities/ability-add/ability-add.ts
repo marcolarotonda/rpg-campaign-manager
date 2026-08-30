@@ -1,10 +1,11 @@
 import { Component, input, output } from '@angular/core';
 import { ClassAbilities } from '@game/lut/sheet/sheet.types';
 import { InlineAddPanel } from '@game/lut/sheet/inline-add-panel/inline-add-panel';
+import { AbilityText } from '@game/lut/sheet/ability-text/ability-text';
 
 @Component({
   selector: 'app-ability-add',
-  imports: [InlineAddPanel],
+  imports: [InlineAddPanel, AbilityText],
   templateUrl: './ability-add.html',
   styleUrl: './ability-add.css',
 })

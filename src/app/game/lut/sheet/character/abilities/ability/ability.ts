@@ -1,9 +1,10 @@
 import { Component, input, output } from '@angular/core';
 import { ConfirmDelete } from '../../../confirm-delete/confirm-delete';
+import { AbilityText } from '@game/lut/sheet/ability-text/ability-text';
 
 @Component({
   selector: 'li[app-ability]',
-  imports: [ConfirmDelete],
+  imports: [ConfirmDelete, AbilityText],
   templateUrl: './ability.html',
   styleUrl: './ability.css',
 })

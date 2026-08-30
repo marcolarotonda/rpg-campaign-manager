@@ -19,8 +19,7 @@
           >
             <span class="text-success font-bold leading-5">+</span>
             <span>
-              <span class="font-semibold">{{ ability.name }}.</span>
-              <span class="opacity-80"> {{ ability.description }}</span>
+              <app-ability-text [name]="ability.name" [description]="ability.description" />
             </span>
           </button>
         </li>
