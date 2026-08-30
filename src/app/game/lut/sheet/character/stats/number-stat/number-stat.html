@@ -3,21 +3,9 @@
 
   <span class="text-sm uppercase tracking-wide opacity-70 w-32 shrink-0"> {{ label() }} </span>
 
-  @if (isEditing()) {
-    <input
-      type="number"
-      class="w-20 border-b border-dotted border-primary px-1 text-xl font-semibold bg-transparent focus:outline-none"
-      [(ngModel)]="draftValue"
-      (blur)="confirmEdit()"
-      (keydown.enter)="confirmEdit()"
-      appAutoFocus
-    />
-  } @else {
-    <span
-      class="font-semibold text-xl cursor-pointer border-b border-dotted border-primary px-1"
-      (click)="startEdit()"
-    >
-      {{ value() }}
-    </span>
-  }
+  <app-editable-number
+    [value]="value()"
+    valueClass="w-20 px-1 text-xl font-semibold"
+    (valueUpdate)="valueUpdate.emit($event)"
+  />
 </div>

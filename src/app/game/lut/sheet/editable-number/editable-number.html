@@ -1,0 +1,17 @@
+@if (isEditing()) {
+  <input
+    type="number"
+    [class]="'border-b border-dotted border-primary bg-transparent focus:outline-none ' + valueClass()"
+    [(ngModel)]="draftValue"
+    (blur)="confirmEdit()"
+    (keydown.enter)="confirmEdit()"
+    appAutoFocus
+  />
+} @else {
+  <span
+    [class]="'cursor-pointer border-b border-dotted border-primary ' + valueClass()"
+    (click)="startEdit()"
+  >
+    {{ value() }}
+  </span>
+}

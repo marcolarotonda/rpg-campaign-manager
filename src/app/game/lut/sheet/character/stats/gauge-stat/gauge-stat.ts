@@ -1,12 +1,9 @@
 import { Component, effect, input, output, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { AutoFocus } from '@game/lut/sheet/auto-focus';
-
-type GaugeField = 'current' | 'max';
+import { EditableNumber } from '@game/lut/sheet/editable-number/editable-number';
 
 @Component({
   selector: 'app-gauge-stat',
-  imports: [FormsModule, AutoFocus],
+  imports: [EditableNumber],
   templateUrl: './gauge-stat.html',
   styleUrl: './gauge-stat.css',
 })
@@ -19,8 +16,6 @@ export class GaugeStat {
   currentUpdate = output<number>();
   maxUpdate = output<number>();
 
-  editingField = signal<GaugeField | null>(null);
-  draftValue = signal<number | null>(null);
   sliderDraft = signal<number | null>(null);
 
   constructor() {
@@ -54,32 +49,6 @@ export class GaugeStat {
 
     if (value !== this.current()) {
       this.currentUpdate.emit(value);
-    }
-  }
-
-  isEditing(field: GaugeField) {
-    return this.editingField() === field;
-  }
-
-  startEdit(field: GaugeField) {
-    this.editingField.set(field);
-    this.draftValue.set(field === 'current' ? this.current() : this.max());
-  }
-
-  confirmEdit(field: GaugeField) {
-    if (!this.isEditing(field)) return;
-
-    const value = this.draftValue();
-    this.draftValue.set(null);
-    this.editingField.set(null);
-
-    const previousValue = field === 'current' ? this.current() : this.max();
-    if (value !== null && !Number.isNaN(value) && value !== previousValue) {
-      if (field === 'current') {
-        this.currentUpdate.emit(value);
-      } else {
-        this.maxUpdate.emit(value);
-      }
     }
   }
 }

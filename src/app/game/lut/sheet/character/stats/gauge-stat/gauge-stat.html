@@ -13,41 +13,18 @@
     (change)="onSliderChange($event)"
   />
 
-  @if (isEditing('current')) {
-    <input
-      type="number"
-      class="w-14 border-b border-dotted border-primary text-right bg-transparent focus:outline-none"
-      [(ngModel)]="draftValue"
-      (blur)="confirmEdit('current')"
-      (keydown.enter)="confirmEdit('current')"
-      appAutoFocus
-    />
-  } @else {
-    <span
-      class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
-      (click)="startEdit('current')"
-    >
-      {{ displayValue() }}
-    </span>
-  }
+  <app-editable-number
+    [value]="displayValue()"
+    [editSeed]="current()"
+    valueClass="w-14 text-right font-semibold text-base"
+    (valueUpdate)="currentUpdate.emit($event)"
+  />
 
   <span>/</span>
 
-  @if (isEditing('max')) {
-    <input
-      type="number"
-      class="w-14 border-b border-dotted border-primary bg-transparent focus:outline-none"
-      [(ngModel)]="draftValue"
-      (blur)="confirmEdit('max')"
-      (keydown.enter)="confirmEdit('max')"
-      appAutoFocus
-    />
-  } @else {
-    <span
-      class="font-semibold text-base cursor-pointer border-b border-dotted border-primary"
-      (click)="startEdit('max')"
-    >
-      {{ max() }}
-    </span>
-  }
+  <app-editable-number
+    [value]="max()"
+    valueClass="w-14 font-semibold text-base"
+    (valueUpdate)="maxUpdate.emit($event)"
+  />
 </div>
