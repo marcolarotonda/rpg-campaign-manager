@@ -1,0 +1,35 @@
+<app-ornate-box
+  interactive
+  [selected]="selected()"
+  boxClass="p-4 pt-6"
+  (boxClick)="cardSelect.emit(id())"
+>
+  <h3 class="text-center text-sm uppercase tracking-widest mb-3">{{ title() }}</h3>
+
+  <div class="flex items-center justify-center gap-6 mb-3 text-sm">
+    <span class="flex items-center gap-1.5">
+      <app-health-icon sizeClass="w-5 h-5 shrink-0" />
+      <span class="font-semibold">{{ healthText() }}</span>
+    </span>
+    <span class="flex items-center gap-1.5">
+      <app-mana-icon sizeClass="w-5 h-5 shrink-0" />
+      <span class="font-semibold">{{ manaText() }}</span>
+    </span>
+  </div>
+
+  @if (badges().length > 0) {
+    <ul class="flex flex-wrap gap-1.5 justify-center mb-3">
+      @for (badge of badges(); track badge) {
+        <li class="badge badge-sm badge-outline">{{ badge }}</li>
+      }
+    </ul>
+  }
+
+  <ul class="flex flex-col gap-1.5 text-sm border-t border-dotted border-base-300 pt-3">
+    @for (ability of abilities(); track ability.id) {
+      <li>
+        <app-ability-text [name]="ability.name" [description]="ability.description" />
+      </li>
+    }
+  </ul>
+</app-ornate-box>

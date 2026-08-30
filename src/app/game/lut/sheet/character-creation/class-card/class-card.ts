@@ -1,13 +1,14 @@
-import { Component, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { ClassOption } from '@game/lut/sheet/sheet.types';
-import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
-import { HealthIcon } from '@game/lut/sheet/icons/health-icon/health-icon';
-import { ManaIcon } from '@game/lut/sheet/icons/mana-icon/mana-icon';
-import { AbilityText } from '@game/lut/sheet/ability-text/ability-text';
+import { SelectableCard } from '@game/lut/sheet/character-creation/selectable-card/selectable-card';
+
+function formatModifier(value: number): string {
+  return value >= 0 ? `+${value}` : `${value}`;
+}
 
 @Component({
   selector: 'app-class-card',
-  imports: [OrnateBox, HealthIcon, ManaIcon, AbilityText],
+  imports: [SelectableCard],
   templateUrl: './class-card.html',
   styleUrl: './class-card.css',
 })
@@ -16,4 +17,8 @@ export class ClassCard {
   selected = input(false);
 
   cardSelect = output<number>();
+
+  healthText = computed(() => formatModifier(this.classOption().healthModifier));
+  manaText = computed(() => formatModifier(this.classOption().manaModifier));
+  badges = computed(() => this.classOption().doubleDices.map((dd) => `${dd.name} 2D`));
 }
