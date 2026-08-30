@@ -13,6 +13,7 @@ import { ResetPasswordForm, ResetPasswordStatus } from './reset-password.types';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthCard } from '../auth-card/auth-card';
 import { FormField } from '../form-field/form-field';
+import { StatusAlert } from '../status-alert/status-alert';
 
 const passwordMatches: ValidatorFn = (control: AbstractControl) => {
   const password = control.get('password');
@@ -24,7 +25,7 @@ const passwordMatches: ValidatorFn = (control: AbstractControl) => {
 
 @Component({
   selector: 'app-reset-password',
-  imports: [ReactiveFormsModule, RouterLink, AuthCard, FormField],
+  imports: [ReactiveFormsModule, RouterLink, AuthCard, FormField, StatusAlert],
   templateUrl: './reset-password.html',
   styleUrl: './reset-password.css',
 })

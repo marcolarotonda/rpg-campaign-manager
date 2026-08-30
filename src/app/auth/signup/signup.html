@@ -32,14 +32,10 @@
     }
   </form>
   @if (submitStatus() === 'success') {
-    <div role="alert" class="alert alert-success mt-3">
-      <span>{{ signupMessage() }}</span>
-    </div>
+    <app-status-alert type="success" [message]="signupMessage()" alertClass="mt-3" />
   }
   @if (submitStatus() === 'error') {
-    <div role="alert" class="alert alert-error mt-3">
-      <span>{{ signupMessage() }}</span>
-    </div>
+    <app-status-alert type="error" [message]="signupMessage()" alertClass="mt-3" />
   }
 
   <!-- Footer -->

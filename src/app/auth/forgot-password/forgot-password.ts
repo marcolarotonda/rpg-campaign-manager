@@ -6,10 +6,11 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { AuthCard } from '../auth-card/auth-card';
 import { FormField } from '../form-field/form-field';
+import { StatusAlert } from '../status-alert/status-alert';
 
 @Component({
   selector: 'app-forgot-password',
-  imports: [ReactiveFormsModule, RouterLink, AuthCard, FormField],
+  imports: [ReactiveFormsModule, RouterLink, AuthCard, FormField, StatusAlert],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.css',
 })

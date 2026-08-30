@@ -8,10 +8,11 @@ import { AuthService } from '../auth.service';
 import { UsersService } from '@game/users/users.service';
 import { AuthCard } from '../auth-card/auth-card';
 import { FormField } from '../form-field/form-field';
+import { StatusAlert } from '../status-alert/status-alert';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink, AuthCard, FormField],
+  imports: [ReactiveFormsModule, RouterLink, AuthCard, FormField, StatusAlert],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

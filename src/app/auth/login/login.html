@@ -24,9 +24,7 @@
 
     <!-- Errore login -->
     @if (errorMessage()) {
-      <div class="alert alert-error text-sm mb-4 py-2">
-        <span>{{ errorMessage() }}</span>
-      </div>
+      <app-status-alert type="error" [message]="errorMessage()" alertClass="text-sm mb-4 py-2" />
     }
 
     <!-- Button -->
