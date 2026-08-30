@@ -3,14 +3,13 @@ import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '@game/lut/sheet/auto-focus';
 import { Item, UpdateItemBody } from '@game/lut/sheet/sheet.types';
 import { ConfirmDelete } from '../../../confirm-delete/confirm-delete';
+import { EditableNumber } from '@game/lut/sheet/editable-number/editable-number';
 
 type ItemTextField = 'name' | 'description';
-type ItemNumberField = 'quantity' | 'value';
-type ItemField = ItemTextField | ItemNumberField;
 
 @Component({
   selector: 'tr[app-equipment-item]',
-  imports: [FormsModule, AutoFocus, ConfirmDelete],
+  imports: [FormsModule, AutoFocus, ConfirmDelete, EditableNumber],
   templateUrl: './equipment-item.html',
   styleUrl: './equipment-item.css',
 })
@@ -18,27 +17,25 @@ export class EquipmentItem {
   item = input.required<Item>();
 
   draftText = signal('');
-  draftNumber = signal<number | null>(null);
 
   itemUpdate = output<{ id: number; changes: UpdateItemBody }>();
   itemDelete = output<number>();
 
-  editingCell = signal<{ id: number; field: ItemField } | null>(null);
-  isEditingCell(id: number, field: ItemField) {
-    const cell = this.editingCell();
-    return cell !== null && cell.id === id && cell.field === field;
+  editingTextField = signal<ItemTextField | null>(null);
+  isEditingText(field: ItemTextField) {
+    return this.editingTextField() === field;
   }
 
   startEditText(item: Item, field: ItemTextField) {
-    this.editingCell.set({ id: item.id, field });
+    this.editingTextField.set(field);
     this.draftText.set(field === 'name' ? item.name : (item.description ?? ''));
   }
 
   confirmEditText(item: Item, field: ItemTextField) {
-    if (!this.isEditingCell(item.id, field)) return;
+    if (!this.isEditingText(field)) return;
 
     const value = this.draftText().trim();
-    this.editingCell.set(null);
+    this.editingTextField.set(null);
 
     if (field === 'name') {
       if (value !== '' && value !== item.name) {
@@ -52,26 +49,11 @@ export class EquipmentItem {
     }
   }
 
-  startEditNumber(item: Item, field: ItemNumberField) {
-    this.editingCell.set({ id: item.id, field });
-    this.draftNumber.set(field === 'quantity' ? item.quantity : item.value);
+  onQuantityUpdate(quantity: number) {
+    this.itemUpdate.emit({ id: this.item().id, changes: { quantity } });
   }
 
-  confirmEditNumber(item: Item, field: ItemNumberField) {
-    if (!this.isEditingCell(item.id, field)) return;
-
-    const value = this.draftNumber();
-    this.editingCell.set(null);
-
-    if (field === 'quantity') {
-      if (value !== null && !Number.isNaN(value) && value > 0 && value !== item.quantity) {
-        this.itemUpdate.emit({ id: item.id, changes: { quantity: value } });
-      }
-      return;
-    }
-
-    if (value !== null && !Number.isNaN(value) && value >= 0 && value !== item.value) {
-      this.itemUpdate.emit({ id: item.id, changes: { value } });
-    }
+  onValueUpdate(value: number) {
+    this.itemUpdate.emit({ id: this.item().id, changes: { value } });
   }
 }

@@ -9,7 +9,7 @@ import { AutoFocus } from '../auto-focus';
   styleUrl: './editable-number.css',
 })
 export class EditableNumber {
-  value = input.required<number>();
+  value = input.required<number | null>();
   /**
    * Value the draft is seeded from and compared against on confirm, for when it differs from the
    * displayed `value` (e.g. a slider-dragged value shown locally before the server confirms it).
@@ -18,6 +18,14 @@ export class EditableNumber {
   editSeed = input<number | null>(null);
   /** Utility classes for size/weight, applied to both the input and the span so toggling edit mode doesn't shift the layout. */
   valueClass = input('');
+  /** Extra utility classes applied only to the input, for a skin that differs from the plain span (e.g. a boxed daisyUI input). */
+  inputClass = input('');
+  /** Text shown instead of the raw `value` when not editing, e.g. a formatted "+3". */
+  displayValue = input<string | number | null>(null);
+  /** Bare dotted-underline input skin; some tables use their own input styling instead (see `inputClass`). */
+  showAffordance = input(true);
+  /** Rejects a confirmed edit below this value, e.g. a quantity that must stay positive. */
+  min = input<number | null>(null);
 
   valueUpdate = output<number>();
 
@@ -37,7 +45,13 @@ export class EditableNumber {
     this.draftValue.set(null);
     this.isEditing.set(false);
 
-    if (value !== null && !Number.isNaN(value) && value !== previousValue) {
+    const min = this.min();
+    if (
+      value !== null &&
+      !Number.isNaN(value) &&
+      value !== previousValue &&
+      (min === null || value >= min)
+    ) {
       this.valueUpdate.emit(value);
     }
   }

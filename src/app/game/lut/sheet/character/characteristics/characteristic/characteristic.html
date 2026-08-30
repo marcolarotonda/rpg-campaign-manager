@@ -4,36 +4,23 @@
 </span>
 
 <!-- Numero di dadi -->
-@if (isEditing('dices')) {
-  <input
-    type="number"
-    class="text-center font-semibold"
-    [(ngModel)]="draftValue"
-    appAutoFocus
-    (blur)="confirmEdit('dices')"
-    (keydown.enter)="confirmEdit('dices')"
-  />
-} @else {
-  <span class="text-center font-semibold" (click)="startEdit('dices')">
-    {{ diceCount(characteristicValue()) }}<span class="opacity-70">D</span>
-  </span>
-}
+<app-editable-number
+  [value]="characteristicValue().dices"
+  valueClass="text-center font-semibold"
+  [showAffordance]="false"
+  (valueUpdate)="onFieldUpdate('dices', $event)"
+>
+  <span suffix class="opacity-70">D</span>
+</app-editable-number>
 
 <!-- Modificatore -->
-@if (isEditing('modifier')) {
-  <input
-    type="number"
-    class="text-center font-semibold"
-    [(ngModel)]="draftValue"
-    appAutoFocus
-    (blur)="confirmEdit('modifier')"
-    (keydown.enter)="confirmEdit('modifier')"
-  />
-} @else {
-  <span class="text-center font-semibold" (click)="startEdit('modifier')">
-    {{ formatModifier(characteristicValue().modifier) }}
-  </span>
-}
+<app-editable-number
+  [value]="characteristicValue().modifier"
+  [displayValue]="modifierText()"
+  valueClass="text-center font-semibold"
+  [showAffordance]="false"
+  (valueUpdate)="onFieldUpdate('modifier', $event)"
+/>
 
 <!-- Pregio -->
 <span class="text-center text-warning" (click)="toggleMerit()">

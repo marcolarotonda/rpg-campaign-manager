@@ -1,7 +1,13 @@
 @if (isEditing()) {
   <input
     type="number"
-    [class]="'border-b border-dotted border-primary bg-transparent focus:outline-none ' + valueClass()"
+    [attr.min]="min()"
+    [class]="
+      (showAffordance() ? 'border-b border-dotted border-primary bg-transparent focus:outline-none ' : '') +
+      valueClass() +
+      ' ' +
+      inputClass()
+    "
     [(ngModel)]="draftValue"
     (blur)="confirmEdit()"
     (keydown.enter)="confirmEdit()"
@@ -9,9 +15,10 @@
   />
 } @else {
   <span
-    [class]="'cursor-pointer border-b border-dotted border-primary ' + valueClass()"
+    class="cursor-pointer"
+    [class]="(showAffordance() ? 'border-b border-dotted border-primary ' : '') + valueClass()"
     (click)="startEdit()"
   >
-    {{ value() }}
+    {{ displayValue() ?? value() }}<ng-content select="[suffix]" />
   </span>
 }
