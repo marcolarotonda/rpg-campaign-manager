@@ -4,10 +4,12 @@ import { ForgotPasswordService } from './forgot-password.service';
 import { ForgotPasswordForm, ForgotPasswordStatus } from './forgot-password.types';
 import { HttpErrorResponse } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
+import { AuthCard } from '../auth-card/auth-card';
+import { FormField } from '../form-field/form-field';
 
 @Component({
   selector: 'app-forgot-password',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, AuthCard, FormField],
   templateUrl: './forgot-password.html',
   styleUrl: './forgot-password.css',
 })
@@ -22,11 +24,6 @@ export class ForgotPassword {
       validators: [Validators.required, Validators.email],
     }),
   });
-
-  isInvalid() {
-    const control = this.forgotPasswordForm.controls['email'];
-    return control.invalid && control.dirty && control.touched;
-  }
 
   onSubmit() {
     if (this.forgotPasswordForm.invalid) {

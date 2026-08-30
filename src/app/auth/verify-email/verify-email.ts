@@ -3,10 +3,11 @@ import { VerifyEmailStatus } from './verify-email.types';
 import { VerifyEmailService } from './verify-email.service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
+import { AuthCard } from '../auth-card/auth-card';
 
 @Component({
   selector: 'app-verify-email',
-  imports: [RouterLink],
+  imports: [RouterLink, AuthCard],
   templateUrl: './verify-email.html',
   styleUrl: './verify-email.css',
 })

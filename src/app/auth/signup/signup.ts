@@ -11,6 +11,8 @@ import { RouterLink } from '@angular/router';
 import { SignupForm, SignupStatus } from './signup.types';
 import { SignupService } from './signup.service';
 import { HttpErrorResponse } from '@angular/common/http';
+import { AuthCard } from '../auth-card/auth-card';
+import { FormField } from '../form-field/form-field';
 
 const passwordMatches: ValidatorFn = (control: AbstractControl) => {
   const password = control.get('password');
@@ -22,7 +24,7 @@ const passwordMatches: ValidatorFn = (control: AbstractControl) => {
 
 @Component({
   selector: 'app-signup',
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule, AuthCard, FormField],
   templateUrl: './signup.html',
   styleUrl: './signup.css',
 })
@@ -49,11 +51,6 @@ export class Signup {
       validators: passwordMatches,
     },
   );
-
-  isInvalid(formName: keyof SignupForm) {
-    const control = this.signupForm.controls[formName];
-    return control.invalid && control.dirty && control.touched;
-  }
 
   passwordMismatch() {
     const mismatch = this.signupForm.hasError('passwordNotMatches');

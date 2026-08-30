@@ -1,0 +1,15 @@
+<div class="form-control" [class]="fieldClass()">
+  <label class="label">
+    <span class="label-text">{{ label() }}</span>
+  </label>
+  <input
+    [type]="type()"
+    [formControl]="control()"
+    [placeholder]="placeholder()"
+    class="input input-bordered w-full"
+    required
+  />
+  @if (isInvalid()) {
+    <p class="text-error text-sm mt-1">{{ errorText() }}</p>
+  }
+</div>

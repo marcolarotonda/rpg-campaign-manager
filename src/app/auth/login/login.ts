@@ -6,10 +6,12 @@ import { LoginService } from './login.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../auth.service';
 import { UsersService } from '@game/users/users.service';
+import { AuthCard } from '../auth-card/auth-card';
+import { FormField } from '../form-field/form-field';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, AuthCard, FormField],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -33,11 +35,6 @@ export class Login {
       validators: [Validators.required, Validators.minLength(8)],
     }),
   });
-
-  isInvalid(formName: keyof LoginForm) {
-    const control = this.loginForm.controls[formName];
-    return control.invalid && control.dirty && control.touched;
-  }
 
   onSubmit() {
     if (this.loginForm.invalid) {

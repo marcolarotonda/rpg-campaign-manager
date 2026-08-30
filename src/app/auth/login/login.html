@@ -1,70 +1,46 @@
-<div class="min-h-screen flex items-center justify-center bg-base-200">
-  <div class="card w-full max-w-sm shadow-2xl bg-base-100">
-    <div class="card-body">
-      <h2 class="text-2xl font-bold text-center">Login</h2>
-      <p class="text-sm text-center opacity-70 mb-4">Accedi al tuo account</p>
+<app-auth-card title="Login" subtitle="Accedi al tuo account">
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <app-form-field
+      label="Email"
+      type="email"
+      placeholder="nome@email.com"
+      [control]="loginForm.controls.email"
+      errorText="Email invalida"
+    />
 
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-        <!-- Email -->
-        <div class="form-control mb-3">
-          <label class="label">
-            <span class="label-text">Email</span>
-          </label>
-          <input
-            type="email"
-            formControlName="email"
-            placeholder="nome@email.com"
-            class="input input-bordered w-full"
-            required
-          />
-          @if (isInvalid('email')) {
-            <p class="text-error text-sm mt-1">Email invalida</p>
-          }
-        </div>
+    <app-form-field
+      label="Password"
+      type="password"
+      placeholder="••••••••"
+      [control]="loginForm.controls.password"
+      errorText="La password deve avere almeno 8 caratteri"
+      fieldClass="mb-2"
+    />
 
-        <!-- Password -->
-        <div class="form-control mb-2">
-          <label class="label">
-            <span class="label-text">Password</span>
-          </label>
-          <input
-            type="password"
-            formControlName="password"
-            placeholder="••••••••"
-            class="input input-bordered w-full"
-            required
-          />
-          @if (isInvalid('password')) {
-            <p class="text-error text-sm mt-1">La password deve avere almeno 8 caratteri</p>
-          }
-        </div>
-
-        <!-- Forgot -->
-        <div class="text-right mb-4">
-          <a routerLink="/forgot-password" class="link link-hover text-sm">Password dimenticata?</a>
-        </div>
-
-        <!-- Errore login -->
-        @if (errorMessage()) {
-          <div class="alert alert-error text-sm mb-4 py-2">
-            <span>{{ errorMessage() }}</span>
-          </div>
-        }
-
-        <!-- Button -->
-        <button class="btn btn-primary w-full" [disabled]="isLoading()">
-          @if (isLoading()) {
-            <span class="loading loading-spinner loading-sm"></span>
-          }
-          Accedi
-        </button>
-      </form>
-
-      <!-- Footer -->
-      <p class="text-center text-sm mt-4 opacity-70">
-        Non hai un account?
-        <a routerLink="/signup" class="link link-primary">Registrati</a>
-      </p>
+    <!-- Forgot -->
+    <div class="text-right mb-4">
+      <a routerLink="/forgot-password" class="link link-hover text-sm">Password dimenticata?</a>
     </div>
-  </div>
-</div>
+
+    <!-- Errore login -->
+    @if (errorMessage()) {
+      <div class="alert alert-error text-sm mb-4 py-2">
+        <span>{{ errorMessage() }}</span>
+      </div>
+    }
+
+    <!-- Button -->
+    <button class="btn btn-primary w-full" [disabled]="isLoading()">
+      @if (isLoading()) {
+        <span class="loading loading-spinner loading-sm"></span>
+      }
+      Accedi
+    </button>
+  </form>
+
+  <!-- Footer -->
+  <p class="text-center text-sm mt-4 opacity-70">
+    Non hai un account?
+    <a routerLink="/signup" class="link link-primary">Registrati</a>
+  </p>
+</app-auth-card>

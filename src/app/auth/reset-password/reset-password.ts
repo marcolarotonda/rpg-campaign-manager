@@ -11,6 +11,8 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ResetPasswordService } from './reset-password.service';
 import { ResetPasswordForm, ResetPasswordStatus } from './reset-password.types';
 import { HttpErrorResponse } from '@angular/common/http';
+import { AuthCard } from '../auth-card/auth-card';
+import { FormField } from '../form-field/form-field';
 
 const passwordMatches: ValidatorFn = (control: AbstractControl) => {
   const password = control.get('password');
@@ -22,7 +24,7 @@ const passwordMatches: ValidatorFn = (control: AbstractControl) => {
 
 @Component({
   selector: 'app-reset-password',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, AuthCard, FormField],
   templateUrl: './reset-password.html',
   styleUrl: './reset-password.css',
 })
@@ -54,11 +56,6 @@ export class ResetPassword {
       return;
     }
     this.token.set(token);
-  }
-
-  isInvalid(formName: keyof ResetPasswordForm) {
-    const control = this.resetPasswordForm.controls[formName];
-    return control.invalid && control.dirty && control.touched;
   }
 
   passwordMismatch() {
