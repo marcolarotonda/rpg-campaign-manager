@@ -21,16 +21,7 @@
                 title="Ordina per nome"
               >
                 Nome
-                <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0 fill-current" aria-hidden="true">
-                  @if (nameSortDirection() === null) {
-                    <path d="M12 4.5 17.5 11H6.5z" class="opacity-50" />
-                    <path d="M12 19.5 6.5 13h11z" class="opacity-50" />
-                  } @else if (nameSortDirection() === 'asc') {
-                    <path d="M12 4.5 18.5 12h-13z" />
-                  } @else {
-                    <path d="M12 19.5 5.5 12h13z" />
-                  }
-                </svg>
+                <app-sort-icon [direction]="nameSortDirection()" sizeClass="w-4 h-4 shrink-0" />
               </button>
             </th>
             <th>Descrizione</th>

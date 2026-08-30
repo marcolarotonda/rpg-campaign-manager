@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '../../auto-focus';
 import { EquipmentItem } from './equipment-item/equipment-item';
 import { OrnateBox } from '../../ornate-box/ornate-box';
+import { SortIcon } from '@game/lut/sheet/icons/sort-icon/sort-icon';
 
 type SortDirection = 'asc' | 'desc';
 type SortState = SortDirection | null;
@@ -23,7 +24,7 @@ const ARIA_SORT = new Map<SortState, string>([
 
 @Component({
   selector: 'app-equipment',
-  imports: [FormsModule, AutoFocus, EquipmentItem, OrnateBox],
+  imports: [FormsModule, AutoFocus, EquipmentItem, OrnateBox, SortIcon],
   templateUrl: './equipment.html',
   styleUrl: './equipment.css',
 })

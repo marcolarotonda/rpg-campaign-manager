@@ -1,10 +1,12 @@
 import { Component, input, output } from '@angular/core';
 import { RaceOption } from '@game/lut/sheet/sheet.types';
 import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
+import { HealthIcon } from '@game/lut/sheet/icons/health-icon/health-icon';
+import { ManaIcon } from '@game/lut/sheet/icons/mana-icon/mana-icon';
 
 @Component({
   selector: 'app-race-card',
-  imports: [OrnateBox],
+  imports: [OrnateBox, HealthIcon, ManaIcon],
   templateUrl: './race-card.html',
   styleUrl: './race-card.css',
 })

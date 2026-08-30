@@ -11,9 +11,7 @@
     (currentUpdate)="onFieldUpdate('actualHealth', $event)"
     (maxUpdate)="onFieldUpdate('maxHealth', $event)"
   >
-    <svg icon viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-error">
-      <path d="M12 2c3 4.5 6 8.2 6 12a6 6 0 1 1-12 0c0-3.8 3-7.5 6-12Z" />
-    </svg>
+    <app-health-icon icon sizeClass="w-8 h-8 shrink-0" />
   </app-gauge-stat>
 
   <app-gauge-stat
@@ -24,9 +22,7 @@
     (currentUpdate)="onFieldUpdate('actualMana', $event)"
     (maxUpdate)="onFieldUpdate('maxMana', $event)"
   >
-    <svg icon viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-info">
-      <circle cx="12" cy="12" r="9" />
-    </svg>
+    <app-mana-icon icon sizeClass="w-8 h-8 shrink-0" />
   </app-gauge-stat>
 
   <app-number-stat
@@ -34,14 +30,7 @@
     [value]="characterStats().armor"
     (valueUpdate)="onFieldUpdate('armor', $event)"
   >
-    <svg
-      icon
-      viewBox="0 0 24 24"
-      class="w-8 h-8 shrink-0 fill-none stroke-base-content"
-      stroke-width="1.5"
-    >
-      <path d="M12 2 4 5v6c0 5 3.4 8.7 8 9 4.6-.3 8-4 8-9V5l-8-3Z" stroke-linejoin="round" />
-    </svg>
+    <app-armor-icon icon sizeClass="w-8 h-8 shrink-0" />
   </app-number-stat>
 
   <app-number-stat
@@ -49,9 +38,7 @@
     [value]="resources().exp"
     (valueUpdate)="onFieldUpdate('exp', $event)"
   >
-    <svg icon viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-primary">
-      <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.9-6.2 3.9 1.6-7L2 9.2l7.1-.6L12 2z" />
-    </svg>
+    <app-exp-icon icon sizeClass="w-8 h-8 shrink-0" />
   </app-number-stat>
 
   <app-number-stat
@@ -59,9 +46,6 @@
     [value]="resources().gold"
     (valueUpdate)="onFieldUpdate('gold', $event)"
   >
-    <svg icon viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-warning">
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="6" class="fill-none stroke-base-100" stroke-width="1.2" />
-    </svg>
+    <app-gold-icon icon sizeClass="w-8 h-8 shrink-0" />
   </app-number-stat>
 </div>

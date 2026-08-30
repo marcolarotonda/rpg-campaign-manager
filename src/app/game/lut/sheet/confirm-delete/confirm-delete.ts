@@ -1,8 +1,9 @@
 import { Component, input, output, signal } from '@angular/core';
+import { TrashIcon } from '@game/lut/sheet/icons/trash-icon/trash-icon';
 
 @Component({
   selector: 'app-confirm-delete',
-  imports: [],
+  imports: [TrashIcon],
   templateUrl: './confirm-delete.html',
   styleUrl: './confirm-delete.css',
 })

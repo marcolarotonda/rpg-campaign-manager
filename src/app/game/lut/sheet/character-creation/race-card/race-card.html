@@ -8,15 +8,11 @@
 
   <div class="flex items-center justify-center gap-6 mb-3">
     <span class="flex items-center gap-1.5">
-      <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 fill-error">
-        <path d="M12 2c3 4.5 6 8.2 6 12a6 6 0 1 1-12 0c0-3.8 3-7.5 6-12Z" />
-      </svg>
+      <app-health-icon sizeClass="w-5 h-5 shrink-0" />
       <span class="font-semibold">{{ race().health }}</span>
     </span>
     <span class="flex items-center gap-1.5">
-      <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 fill-info">
-        <circle cx="12" cy="12" r="9" />
-      </svg>
+      <app-mana-icon sizeClass="w-5 h-5 shrink-0" />
       <span class="font-semibold">{{ race().mana }}</span>
     </span>
   </div>
