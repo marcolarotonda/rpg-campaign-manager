@@ -5,6 +5,7 @@ import { AutoFocus } from '../../auto-focus';
 import { EquipmentItem } from './equipment-item/equipment-item';
 import { OrnateBox } from '../../ornate-box/ornate-box';
 import { SortIcon } from '@game/lut/sheet/icons/sort-icon/sort-icon';
+import { InlineAddPanel } from '@game/lut/sheet/inline-add-panel/inline-add-panel';
 
 type SortDirection = 'asc' | 'desc';
 type SortState = SortDirection | null;
@@ -24,7 +25,7 @@ const ARIA_SORT = new Map<SortState, string>([
 
 @Component({
   selector: 'app-equipment',
-  imports: [FormsModule, AutoFocus, EquipmentItem, OrnateBox, SortIcon],
+  imports: [FormsModule, AutoFocus, EquipmentItem, OrnateBox, SortIcon, InlineAddPanel],
   templateUrl: './equipment.html',
   styleUrl: './equipment.css',
 })
@@ -64,7 +65,6 @@ export class Equipment {
     this.itemDelete.emit(id);
   }
 
-  isAdding = signal(false);
   draftName = signal('');
   draftDescription = signal('');
   draftQuantity = signal<number | null>(1);
@@ -77,20 +77,16 @@ export class Equipment {
 
   canConfirm = computed(() => this.draftName().trim() !== '' && !this.isDuplicateName());
 
-  startAdd() {
+  resetDraft() {
     this.draftName.set('');
     this.draftDescription.set('');
     this.draftQuantity.set(1);
     this.draftValue.set(null);
-    this.isAdding.set(true);
   }
 
-  cancelAdd() {
-    this.isAdding.set(false);
-  }
-
-  confirmAdd() {
-    if (!this.canConfirm()) return;
+  /** Returns whether the item was added, so callers can decide to close the panel. */
+  confirmAdd(): boolean {
+    if (!this.canConfirm()) return false;
 
     const description = this.draftDescription().trim();
     const quantity = this.draftQuantity();
@@ -103,6 +99,6 @@ export class Equipment {
       value: value !== null && !Number.isNaN(value) && value >= 0 ? value : null,
     });
 
-    this.isAdding.set(false);
+    return true;
   }
 }

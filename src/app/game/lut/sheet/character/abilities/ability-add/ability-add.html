@@ -1,49 +1,30 @@
-<div class="mt-4">
-  @if (isSelecting()) {
-    <div
-      class="flex flex-col gap-2 rounded-sm border border-dashed border-success/50 bg-success/5 p-3"
-    >
-      <p class="text-xs uppercase tracking-wide text-success font-semibold">
-        Scegli un'abilità da aggiungere
-      </p>
-
-      @if (isLoadingAvailableAbilities()) {
-        <p class="text-base opacity-60 italic text-center">Caricamento abilità...</p>
-      } @else if (!availableAbilities() || availableAbilities()!.length === 0) {
-        <p class="text-base opacity-60 italic text-center">Nessuna abilità disponibile.</p>
-      } @else {
-        <ul class="flex flex-col gap-1.5 text-base max-h-64 overflow-y-auto">
-          @for (ability of availableAbilities(); track ability.id) {
-            <li>
-              <button
-                type="button"
-                class="w-full flex items-start gap-2 text-left rounded-sm border border-base-300 bg-base-100 px-2 py-1.5 cursor-pointer transition-colors hover:border-success hover:bg-success/10"
-                (click)="selectAbility(ability.id)"
-              >
-                <span class="text-success font-bold leading-5">+</span>
-                <span>
-                  <span class="font-semibold">{{ ability.name }}.</span>
-                  <span class="opacity-80"> {{ ability.description }}</span>
-                </span>
-              </button>
-            </li>
-          }
-        </ul>
-      }
-
-      <div class="flex gap-2 justify-end">
-        <button type="button" class="btn btn-sm btn-ghost" (click)="cancelSelecting()">
-          Annulla
-        </button>
-      </div>
-    </div>
+<app-inline-add-panel
+  #panel
+  toggleLabel="+ Aggiungi abilità"
+  panelTitle="Scegli un'abilità da aggiungere"
+  (opened)="availableRequest.emit()"
+>
+  @if (isLoadingAvailableAbilities()) {
+    <p class="text-base opacity-60 italic text-center">Caricamento abilità...</p>
+  } @else if (!availableAbilities() || availableAbilities()!.length === 0) {
+    <p class="text-base opacity-60 italic text-center">Nessuna abilità disponibile.</p>
   } @else {
-    <button
-      type="button"
-      class="btn btn-sm btn-outline btn-success w-full"
-      (click)="toggleSelecting()"
-    >
-      + Aggiungi abilità
-    </button>
+    <ul class="flex flex-col gap-1.5 text-base max-h-64 overflow-y-auto">
+      @for (ability of availableAbilities(); track ability.id) {
+        <li>
+          <button
+            type="button"
+            class="w-full flex items-start gap-2 text-left rounded-sm border border-base-300 bg-base-100 px-2 py-1.5 cursor-pointer transition-colors hover:border-success hover:bg-success/10"
+            (click)="selectAbility(ability.id, panel)"
+          >
+            <span class="text-success font-bold leading-5">+</span>
+            <span>
+              <span class="font-semibold">{{ ability.name }}.</span>
+              <span class="opacity-80"> {{ ability.description }}</span>
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
   }
-</div>
+</app-inline-add-panel>
