@@ -1,21 +1,24 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
+import { Character, UpdateCharacterField } from './character/character.types';
 import {
   AddClassAbilityBody,
-  Character,
   ClassAbilities,
+  DeleteClassAbilityBody,
+} from './character/abilities/abilities.types';
+import {
+  CreateItemBody,
+  InsertedItem,
+  UpdateItemBody,
+} from './character/equipment/equipment.types';
+import { UpdateCharacteristicValueBody } from './character/characteristics/characteristics.types';
+import {
   ClassOption,
   CreateCharacterBody,
-  CreateItemBody,
-  DeleteClassAbilityBody,
-  InsertedItem,
-  Message,
   RaceOption,
-  UpdateCharacterField,
-  UpdateCharacteristicValueBody,
-  UpdateItemBody,
-} from './sheet.types';
+} from './character-creation/character-creation.types';
+import { Message } from './sheet.service.types';
 
 @Injectable({ providedIn: 'root' })
 export class SheetService {

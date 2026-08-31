@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { CharacteristicValue, UpdateCharacteristicValueBody } from '../../sheet.types';
+import { CharacteristicValue, UpdateCharacteristicValueBody } from './characteristics.types';
 import { Characteristic } from './characteristic/characteristic';
 
 @Component({

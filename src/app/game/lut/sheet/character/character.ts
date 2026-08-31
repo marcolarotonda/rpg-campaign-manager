@@ -1,13 +1,8 @@
 import { Component, computed, input, output } from '@angular/core';
-import {
-  Character,
-  CharacterAbility,
-  ClassAbilities,
-  NewItem,
-  UpdateCharacterField,
-  UpdateCharacteristicValueBody,
-  UpdateItemBody,
-} from '../sheet.types';
+import { Character, UpdateCharacterField } from './character.types';
+import { CharacterAbility, ClassAbilities } from './abilities/abilities.types';
+import { NewItem, UpdateItemBody } from './equipment/equipment.types';
+import { UpdateCharacteristicValueBody } from './characteristics/characteristics.types';
 import { Header } from './header/header';
 import { Characteristics } from './characteristics/characteristics';
 import { Stats } from './stats/stats';

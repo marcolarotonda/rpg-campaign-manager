@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { RaceOption } from '@game/lut/sheet/sheet.types';
+import { RaceOption } from '@game/lut/sheet/character-creation/character-creation.types';
 import { SelectableCard } from '@game/lut/sheet/character-creation/selectable-card/selectable-card';
 
 @Component({

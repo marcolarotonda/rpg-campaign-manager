@@ -1,5 +1,5 @@
 import { Component, input, output, signal } from '@angular/core';
-import { CharacterHeader } from '../../sheet.types';
+import { CharacterHeader } from './header.types';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '../../auto-focus';
 

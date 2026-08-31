@@ -1,14 +1,11 @@
 import { Component, computed, input, output, signal } from '@angular/core';
-import { Item, NewItem, UpdateItemBody } from '../../sheet.types';
+import { Item, NewItem, SortState, UpdateItemBody } from './equipment.types';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '../../auto-focus';
 import { EquipmentItem } from './equipment-item/equipment-item';
 import { OrnateBox } from '../../ornate-box/ornate-box';
 import { SortIcon } from '@game/lut/sheet/icons/sort-icon/sort-icon';
 import { InlineAddPanel } from '@game/lut/sheet/inline-add-panel/inline-add-panel';
-
-type SortDirection = 'asc' | 'desc';
-type SortState = SortDirection | null;
 
 /** Ciclo: ordine originale -> crescente -> decrescente -> ordine originale. */
 const NEXT_SORT_STATE = new Map<SortState, SortState>([

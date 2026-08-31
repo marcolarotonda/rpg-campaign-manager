@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { ClassOption } from '@game/lut/sheet/sheet.types';
+import { ClassOption } from '@game/lut/sheet/character-creation/character-creation.types';
 import { SelectableCard } from '@game/lut/sheet/character-creation/selectable-card/selectable-card';
 
 function formatModifier(value: number): string {

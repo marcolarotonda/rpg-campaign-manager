@@ -1,6 +1,5 @@
 import { Component, input } from '@angular/core';
-
-export type SortIconDirection = 'asc' | 'desc' | null;
+import { SortIconDirection } from './sort-icon.types';
 
 @Component({
   selector: 'app-sort-icon',

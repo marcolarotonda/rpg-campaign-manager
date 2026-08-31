@@ -1,13 +1,16 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '@game/lut/sheet/auto-focus';
-import { ClassOption, CreateCharacterBody, RaceOption } from '@game/lut/sheet/sheet.types';
+import {
+  ClassOption,
+  CreateCharacterBody,
+  RaceOption,
+  Step,
+} from '@game/lut/sheet/character-creation/character-creation.types';
 import { RaceCard } from './race-card/race-card';
 import { ClassCard } from './class-card/class-card';
 import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
 import { StepFooter } from './step-footer/step-footer';
-
-type Step = 'race' | 'class' | 'name';
 
 @Component({
   selector: 'app-character-creation',

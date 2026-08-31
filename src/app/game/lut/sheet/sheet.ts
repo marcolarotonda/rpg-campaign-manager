@@ -2,18 +2,15 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { SheetService } from './sheet.service';
+import { Character, UpdateCharacterField } from './character/character.types';
+import { ClassAbilities } from './character/abilities/abilities.types';
+import { CreateItemBody, NewItem, UpdateItemBody } from './character/equipment/equipment.types';
+import { UpdateCharacteristicValueBody } from './character/characteristics/characteristics.types';
 import {
-  Character,
-  ClassAbilities,
   ClassOption,
   CreateCharacterBody,
-  CreateItemBody,
-  NewItem,
   RaceOption,
-  UpdateCharacterField,
-  UpdateCharacteristicValueBody,
-  UpdateItemBody,
-} from './sheet.types';
+} from './character-creation/character-creation.types';
 import { CharacterComponent } from './character/character';
 import { CharacterCreation } from './character-creation/character-creation';
 

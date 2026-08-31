@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { ClassAbilities } from '@game/lut/sheet/sheet.types';
+import { ClassAbilities } from '@game/lut/sheet/character/abilities/abilities.types';
 import { InlineAddPanel } from '@game/lut/sheet/inline-add-panel/inline-add-panel';
 import { AbilityText } from '@game/lut/sheet/ability-text/ability-text';
 

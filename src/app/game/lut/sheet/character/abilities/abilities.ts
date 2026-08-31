@@ -1,5 +1,5 @@
 import { Component, computed, input, output } from '@angular/core';
-import { AbilityType, CharacterAbility, ClassAbilities } from '../../sheet.types';
+import { AbilityType, CharacterAbility, ClassAbilities } from './abilities.types';
 import { Ability } from './ability/ability';
 import { AbilityAdd } from './ability-add/ability-add';
 import { OrnateBox } from '../../ornate-box/ornate-box';

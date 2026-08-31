@@ -1,8 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
 import { EditableNumber } from '@game/lut/sheet/editable-number/editable-number';
-import { CharacteristicValue, UpdateCharacteristicValueBody } from '@game/lut/sheet/sheet.types';
-
-type NumericCharacteristicValueField = keyof Pick<CharacteristicValue, 'dices' | 'modifier'>;
+import {
+  CharacteristicValue,
+  UpdateCharacteristicValueBody,
+} from '@game/lut/sheet/character/characteristics/characteristics.types';
+import { NumericCharacteristicValueField } from './characteristic.types';
 
 @Component({
   selector: 'li[app-characteristic]',
