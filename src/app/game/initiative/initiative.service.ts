@@ -15,4 +15,8 @@ export class InitiativeService {
   calculate() {
     return this.http.post<InitiativeItem[]>(`${this.apiUrl}/initiative`, null);
   }
+
+  delete() {
+    return this.http.delete<void>(`${this.apiUrl}/initiative`);
+  }
 }
