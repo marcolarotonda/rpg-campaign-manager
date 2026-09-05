@@ -38,6 +38,10 @@
                 {
                   "replace": "src/app/game/sheet/sheet.ts",
                   "with": "src/app/game/lut/sheet/sheet.ts"
+                },
+                {
+                  "replace": "src/app/game/initiative/initiative-add/initiative-add.ts",
+                  "with": "src/app/game/lut/initiative-add/initiative-add.ts"
                 }
               ]
             },

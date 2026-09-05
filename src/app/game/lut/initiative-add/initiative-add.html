@@ -1,0 +1,63 @@
+<app-inline-add-panel
+  #panel
+  toggleLabel="+ Aggiungi combattente"
+  confirmLabel="Aggiungi"
+  [confirmDisabled]="!canConfirm() || isSubmitting()"
+  (opened)="resetDraft()"
+  (confirmed)="confirmAdd(panel)"
+>
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-2 items-end">
+    <app-labeled-field label="Nome" class="col-span-2 md:col-span-1">
+      <input
+        type="text"
+        class="input input-sm input-bordered w-full"
+        [(ngModel)]="draftName"
+        (keydown.enter)="confirmAdd(panel)"
+        appAutoFocus
+      />
+    </app-labeled-field>
+
+    <app-labeled-field label="Quantità">
+      <input
+        type="number"
+        min="1"
+        class="input input-sm input-bordered w-full"
+        [(ngModel)]="draftQuantity"
+        (keydown.enter)="confirmAdd(panel)"
+      />
+    </app-labeled-field>
+
+    <app-labeled-field label="Dadi">
+      <input
+        type="number"
+        min="1"
+        class="input input-sm input-bordered w-full"
+        [(ngModel)]="draftDices"
+        (keydown.enter)="confirmAdd(panel)"
+      />
+    </app-labeled-field>
+
+    <app-labeled-field label="Modificatore">
+      <input
+        type="number"
+        class="input input-sm input-bordered w-full"
+        [(ngModel)]="draftModifier"
+        (keydown.enter)="confirmAdd(panel)"
+      />
+    </app-labeled-field>
+
+    <app-labeled-field label="Pregio">
+      <button
+        type="button"
+        class="btn btn-sm btn-outline w-full"
+        (click)="draftMerit.set(!draftMerit())"
+      >
+        {{ draftMerit() ? 'Sì' : 'No' }}
+      </button>
+    </app-labeled-field>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="text-sm text-error">{{ errorMessage() }}</p>
+  }
+</app-inline-add-panel>

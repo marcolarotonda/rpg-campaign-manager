@@ -1,12 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
+import { InitiativeAdd } from './initiative-add/initiative-add';
 import { InitiativeService } from './initiative.service';
 import { InitiativeItem } from './initiative.types';
 
 @Component({
   selector: 'app-initiative',
-  imports: [OrnateBox],
+  imports: [OrnateBox, InitiativeAdd],
   templateUrl: './initiative.html',
   styleUrl: './initiative.css',
 })
@@ -81,6 +82,10 @@ export class Initiative {
         );
       },
     });
+  }
+
+  onAdded(initiativeOrder: InitiativeItem[]) {
+    this.initiativeOrder.set(initiativeOrder);
   }
 
   startConfirmingDelete() {

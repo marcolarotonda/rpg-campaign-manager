@@ -83,6 +83,8 @@
         }
       }
 
+      <app-initiative-add (added)="onAdded($event)" />
+
       @if (hasInitiative()) {
         <div class="mt-4 pt-4 border-t border-base-content/20">
           @if (isConfirmingDelete()) {
