@@ -1,1 +1,58 @@
-<p>initiative works!</p>
+<div class="min-h-screen bg-base-200 p-4 md:p-8 font-['EB_Garamond'] text-base-content">
+  <div class="max-w-2xl mx-auto">
+    <app-ornate-box boxClass="p-4 pt-6 min-h-[200px]">
+      <h3 class="text-center text-sm uppercase tracking-widest mb-4">
+        <span class="opacity-60"></span>
+        Iniziativa
+        <span class="opacity-60"></span>
+      </h3>
+
+      <div class="flex justify-center mb-4">
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          [disabled]="isLoading()"
+          (click)="onCalculate()"
+        >
+          @if (isLoading()) {
+            <span class="loading loading-spinner loading-xs"></span>
+          }
+          Tira iniziativa
+        </button>
+      </div>
+
+      @if (errorMessage()) {
+        <div class="alert alert-error text-base">
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      @if (initiativeOrder(); as initiativeOrder) {
+        @if (initiativeOrder.length === 0) {
+          <p class="text-base opacity-60 italic text-center">Nessuna iniziativa calcolata.</p>
+        } @else {
+          <div class="overflow-x-auto">
+            <table class="table">
+              <thead>
+                <tr class="text-xs uppercase tracking-wide opacity-70">
+                  <th class="w-10 text-right">#</th>
+                  <th>Combattente</th>
+                  <th class="text-right">Iniziativa</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (item of sortedInitiativeOrder(); track item.order) {
+                  <tr class="border-b border-dotted border-base-300">
+                    <td class="text-right opacity-70">{{ item.order + 1 }}</td>
+                    <td>{{ item.combatant }}</td>
+                    <td class="text-right font-semibold">{{ item.value }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      }
+    </app-ornate-box>
+  </div>
+</div>
