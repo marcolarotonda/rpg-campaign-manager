@@ -1,9 +1,12 @@
 @if (isEditing()) {
   <input
     type="number"
+    draggable="false"
     [attr.min]="min()"
     [class]="
-      (showAffordance() ? 'border-b border-dotted border-primary bg-transparent focus:outline-none ' : '') +
+      (showAffordance()
+        ? 'border-b border-dotted border-primary bg-transparent focus:outline-none '
+        : '') +
       valueClass() +
       ' ' +
       inputClass()

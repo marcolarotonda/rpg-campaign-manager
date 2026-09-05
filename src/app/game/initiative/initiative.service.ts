@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from 'src/environments/environment';
-import { InitiativeItem } from './initiative.types';
+import { InitiativeItem, InitiativeItemUpdate } from './initiative.types';
 
 @Injectable({ providedIn: 'root' })
 export class InitiativeService {
@@ -18,5 +18,13 @@ export class InitiativeService {
 
   delete() {
     return this.http.delete<void>(`${this.apiUrl}/initiative`);
+  }
+
+  updateOrder(id: number, order: number) {
+    return this.http.patch<void>(`${this.apiUrl}/initiative/${id}`, { order });
+  }
+
+  update(id: number, changes: InitiativeItemUpdate) {
+    return this.http.patch<void>(`${this.apiUrl}/initiative/${id}`, changes);
   }
 }

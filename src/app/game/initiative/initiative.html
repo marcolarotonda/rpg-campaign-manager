@@ -70,11 +70,42 @@
                 </tr>
               </thead>
               <tbody>
-                @for (item of sortedInitiativeOrder(); track item.order) {
-                  <tr class="border-b border-dotted border-base-300">
+                @for (item of sortedInitiativeOrder(); track item.id) {
+                  <tr
+                    class="border-b border-dotted border-base-300 cursor-move"
+                    [class.opacity-40]="draggedItemId() === item.id"
+                    draggable="true"
+                    (dragstart)="onDragStart($event, item)"
+                    (dragover)="onDragOver($event)"
+                    (drop)="onDrop($event, item)"
+                    (dragend)="onDragEnd()"
+                  >
                     <td class="text-right opacity-70">{{ item.order + 1 }}</td>
-                    <td>{{ item.combatant }}</td>
-                    <td class="text-right font-semibold">{{ item.value }}</td>
+                    <td>
+                      @if (isEditingCombatant(item)) {
+                        <input
+                          type="text"
+                          class="input input-xs input-bordered w-full"
+                          draggable="false"
+                          [(ngModel)]="draftCombatant"
+                          (blur)="confirmEditCombatant(item)"
+                          (keydown.enter)="confirmEditCombatant(item)"
+                          appAutoFocus
+                        />
+                      } @else {
+                        <span class="cursor-pointer" (click)="startEditCombatant(item)">{{
+                          item.combatant
+                        }}</span>
+                      }
+                    </td>
+                    <td class="text-right font-semibold">
+                      <app-editable-number
+                        [value]="item.value"
+                        inputClass="input input-xs input-bordered w-20 text-right"
+                        [showAffordance]="false"
+                        (valueUpdate)="onValueUpdate(item, $event)"
+                      />
+                    </td>
                   </tr>
                 }
               </tbody>
