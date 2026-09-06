@@ -64,6 +64,7 @@
             <table class="table">
               <thead>
                 <tr class="text-xs uppercase tracking-wide opacity-70">
+                  <th class="w-6"></th>
                   <th class="w-10 text-right">#</th>
                   <th>Combattente</th>
                   <th class="text-right">Iniziativa</th>
@@ -72,14 +73,34 @@
               <tbody>
                 @for (item of sortedInitiativeOrder(); track item.id) {
                   <tr
-                    class="border-b border-dotted border-base-300 cursor-move"
+                    class="border-b border-dotted border-base-300"
                     [class.opacity-40]="draggedItemId() === item.id"
-                    draggable="true"
-                    (dragstart)="onDragStart($event, item)"
                     (dragover)="onDragOver($event)"
                     (drop)="onDrop($event, item)"
-                    (dragend)="onDragEnd()"
                   >
+                    <td class="w-6 px-0 text-center">
+                      <span
+                        class="cursor-grab active:cursor-grabbing opacity-50 hover:opacity-90 select-none inline-flex"
+                        draggable="true"
+                        title="Trascina per riordinare"
+                        (dragstart)="onDragStart($event, item)"
+                        (dragend)="onDragEnd()"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          class="w-3.5 h-3.5"
+                        >
+                          <path d="m7 9 5-5 5 5" />
+                          <path d="m7 15 5 5 5-5" />
+                        </svg>
+                      </span>
+                    </td>
                     <td class="text-right opacity-70">{{ item.order + 1 }}</td>
                     <td>
                       @if (isEditingCombatant(item)) {
