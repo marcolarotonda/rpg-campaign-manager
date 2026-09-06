@@ -1,37 +1,33 @@
 <aside
-  class="shrink-0 h-full bg-base-100 border-r-2 border-primary flex flex-col font-['EB_Garamond'] text-base-content overflow-y-auto transition-[width] duration-200"
-  [class]="collapsed() ? 'w-16' : 'w-64'"
+  class="shrink-0 h-full bg-base-100 border-r-2 border-primary flex flex-col font-['EB_Garamond'] text-base-content transition-[width] duration-200"
+  [class]="collapsed() ? 'w-20' : 'w-64'"
 >
-  <div
-    class="p-5 border-b border-primary/30 flex items-center gap-2"
+  <button
+    type="button"
+    class="p-5 border-b border-primary/30 flex items-center gap-2 w-full text-left cursor-pointer hover:bg-base-200/50 transition-colors"
     [class.justify-center]="collapsed()"
     [class.justify-between]="!collapsed()"
+    [attr.aria-label]="collapsed() ? 'Espandi menu' : 'Riduci menu'"
+    (click)="collapsed.set(!collapsed())"
   >
     @if (!collapsed()) {
       <h1 class="text-xl text-primary tracking-wide truncate">
         {{ gameConfig.title }}
       </h1>
     }
-    <button
-      type="button"
-      class="btn btn-ghost btn-sm btn-square shrink-0"
-      [attr.aria-label]="collapsed() ? 'Espandi menu' : 'Riduci menu'"
-      (click)="collapsed.set(!collapsed())"
+    <svg
+      viewBox="0 0 24 24"
+      class="w-6 h-6 shrink-0 fill-none stroke-primary transition-transform"
+      [class.rotate-180]="collapsed()"
     >
-      <svg
-        viewBox="0 0 24 24"
-        class="w-6 h-6 shrink-0 fill-none stroke-primary transition-transform"
-        [class.rotate-180]="collapsed()"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2.5"
-          d="M15 19l-7-7 7-7"
-        />
-      </svg>
-    </button>
-  </div>
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.5"
+        d="M15 19l-7-7 7-7"
+      />
+    </svg>
+  </button>
 
   <nav class="flex-1 p-3">
     <ul class="menu w-full gap-2 p-0">
@@ -42,7 +38,7 @@
           aria-label="Scheda personaggio"
           class="flex justify-center p-0"
         >
-          <span class="tooltip tooltip-right p-3" data-tip="Scheda personaggio">
+          <span class="tooltip tooltip-right p-2" data-tip="Scheda personaggio">
             <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-none stroke-current">
               <path
                 stroke-linecap="round"
@@ -61,7 +57,7 @@
           aria-label="Iniziativa"
           class="flex justify-center p-0"
         >
-          <span class="tooltip tooltip-right p-3" data-tip="Iniziativa">
+          <span class="tooltip tooltip-right p-2" data-tip="Iniziativa">
             <svg viewBox="0 0 24 24" class="w-8 h-8 shrink-0 fill-current">
               <g transform="rotate(45 12 12)">
                 <path
@@ -82,13 +78,17 @@
     </ul>
   </nav>
 
-  <div class="p-3 border-t border-primary/30">
+  <div
+    class="p-3 border-t border-primary/30 flex"
+    [class.justify-center]="collapsed()"
+  >
     <button
       type="button"
       (click)="onLogout()"
-      class="btn btn-ghost w-full gap-3"
+      class="btn btn-ghost gap-3"
+      [class.w-full]="!collapsed()"
       [class.justify-start]="!collapsed()"
-      [class.justify-center]="collapsed()"
+      [class.btn-square]="collapsed()"
       [attr.aria-label]="collapsed() ? 'Logout' : null"
     >
       <svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0 fill-none stroke-current">

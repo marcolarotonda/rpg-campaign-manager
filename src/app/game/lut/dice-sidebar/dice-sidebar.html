@@ -1,35 +1,31 @@
 <aside
-  class="shrink-0 h-full bg-base-100 border-l-2 border-primary flex flex-col font-['EB_Garamond'] text-base-content overflow-y-auto transition-[width] duration-200"
+  class="shrink-0 h-full bg-base-100 border-l-2 border-primary flex flex-col font-['EB_Garamond'] text-base-content transition-[width] duration-200"
   [class]="collapsed() ? 'w-16' : 'w-64'"
 >
-  <div
-    class="p-5 border-b border-primary/30 flex items-center gap-2"
+  <button
+    type="button"
+    class="p-5 border-b border-primary/30 flex items-center gap-2 w-full text-left cursor-pointer hover:bg-base-200/50 transition-colors"
     [class.justify-center]="collapsed()"
     [class.justify-between]="!collapsed()"
+    [attr.aria-label]="collapsed() ? 'Espandi dadi' : 'Riduci dadi'"
+    (click)="collapsed.set(!collapsed())"
   >
     @if (!collapsed()) {
       <h1 class="text-xl text-primary tracking-wide">Dadi</h1>
     }
-    <button
-      type="button"
-      class="btn btn-ghost btn-sm btn-square shrink-0"
-      [attr.aria-label]="collapsed() ? 'Espandi dadi' : 'Riduci dadi'"
-      (click)="collapsed.set(!collapsed())"
+    <svg
+      viewBox="0 0 24 24"
+      class="w-6 h-6 shrink-0 fill-none stroke-primary transition-transform"
+      [class.rotate-180]="collapsed()"
     >
-      <svg
-        viewBox="0 0 24 24"
-        class="w-6 h-6 shrink-0 fill-none stroke-primary transition-transform"
-        [class.rotate-180]="collapsed()"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2.5"
-          d="M9 5l7 7-7 7"
-        />
-      </svg>
-    </button>
-  </div>
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2.5"
+        d="M9 5l7 7-7 7"
+      />
+    </svg>
+  </button>
 
   @if (!collapsed()) {
     <div class="p-3 flex flex-col gap-3 border-b border-primary/30">
