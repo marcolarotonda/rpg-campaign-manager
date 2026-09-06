@@ -22,6 +22,8 @@ export class DiceSidebar {
   draftModifier = signal<number | null>(0);
   draftPregio = signal(false);
 
+  collapsed = signal(false);
+
   lastRoll = signal<DiceRollResult | null>(null);
   history = signal<DiceRollResult[]>([]);
 

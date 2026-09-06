@@ -1,11 +1,38 @@
 <aside
-  class="w-64 shrink-0 h-full bg-base-100 border-l-2 border-primary flex flex-col font-['EB_Garamond'] text-base-content overflow-y-auto"
+  class="shrink-0 h-full bg-base-100 border-l-2 border-primary flex flex-col font-['EB_Garamond'] text-base-content overflow-y-auto transition-[width] duration-200"
+  [class]="collapsed() ? 'w-16' : 'w-64'"
 >
-  <div class="p-5 border-b border-primary/30">
-    <h1 class="text-xl text-primary tracking-wide">Dadi</h1>
+  <div
+    class="p-5 border-b border-primary/30 flex items-center gap-2"
+    [class.justify-center]="collapsed()"
+    [class.justify-between]="!collapsed()"
+  >
+    @if (!collapsed()) {
+      <h1 class="text-xl text-primary tracking-wide">Dadi</h1>
+    }
+    <button
+      type="button"
+      class="btn btn-ghost btn-sm btn-square shrink-0"
+      [attr.aria-label]="collapsed() ? 'Espandi dadi' : 'Riduci dadi'"
+      (click)="collapsed.set(!collapsed())"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        class="w-6 h-6 shrink-0 fill-none stroke-primary transition-transform"
+        [class.rotate-180]="collapsed()"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2.5"
+          d="M9 5l7 7-7 7"
+        />
+      </svg>
+    </button>
   </div>
 
-  <div class="p-3 flex flex-col gap-3 border-b border-primary/30">
+  @if (!collapsed()) {
+    <div class="p-3 flex flex-col gap-3 border-b border-primary/30">
     <app-labeled-field label="Dado">
       <div class="join w-full">
         @for (sides of diceSides; track sides) {
@@ -69,8 +96,9 @@
 
     <button type="button" class="btn btn-accent btn-sm w-full" (click)="roll()">Tira</button>
   </div>
+  }
 
-  @if (lastRoll(); as last) {
+  @if (!collapsed() && lastRoll(); as last) {
     <div class="p-3 border-b border-primary/30 flex flex-col gap-2">
       <div class="flex flex-wrap gap-1">
         @for (die of last.dice; track $index) {
@@ -99,7 +127,7 @@
     </div>
   }
 
-  @if (history().length > 0) {
+  @if (!collapsed() && history().length > 0) {
     <div class="flex-1 min-h-0 overflow-y-auto p-3">
       <p class="text-xs uppercase tracking-wide opacity-70 mb-2">Storico</p>
       <ul class="flex flex-col gap-1 text-sm">
