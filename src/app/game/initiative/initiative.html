@@ -119,8 +119,12 @@
                         }}</span>
                       }
                     </td>
-                    <td class="text-right font-semibold">
+                    <td
+                      class="text-right font-semibold cursor-pointer"
+                      (click)="en.isEditing() || en.startEdit()"
+                    >
                       <app-editable-number
+                        #en
                         [value]="item.value"
                         inputClass="input input-xs input-bordered w-20 text-right"
                         [showAffordance]="false"
