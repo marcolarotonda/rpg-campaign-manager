@@ -42,6 +42,10 @@
                 {
                   "replace": "src/app/game/initiative/initiative-add/initiative-add.ts",
                   "with": "src/app/game/lut/initiative-add/initiative-add.ts"
+                },
+                {
+                  "replace": "src/app/game/game-layout/dice-sidebar/dice-sidebar.ts",
+                  "with": "src/app/game/lut/dice-sidebar/dice-sidebar.ts"
                 }
               ]
             },

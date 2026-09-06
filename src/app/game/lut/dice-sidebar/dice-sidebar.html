@@ -1,0 +1,121 @@
+<aside
+  class="w-64 shrink-0 min-h-screen bg-base-100 border-l-2 border-primary flex flex-col font-['EB_Garamond'] text-base-content"
+>
+  <div class="p-5 border-b border-primary/30">
+    <h1 class="text-xl text-primary tracking-wide">Dadi</h1>
+  </div>
+
+  <div class="p-3 flex flex-col gap-3 border-b border-primary/30">
+    <app-labeled-field label="Dado">
+      <div class="join w-full">
+        @for (sides of diceSides; track sides) {
+          <button
+            type="button"
+            class="btn btn-sm join-item flex-1 px-0"
+            [class]="draftDiceType() === sides ? 'btn-primary' : 'btn-outline'"
+            (click)="draftDiceType.set(sides)"
+          >
+            d{{ sides }}
+          </button>
+        }
+      </div>
+    </app-labeled-field>
+
+    <app-labeled-field label="Numero di dadi">
+      <div class="flex items-center gap-1.5">
+        <button type="button" class="btn btn-sm btn-outline" (click)="decrementDiceCount()">
+          -
+        </button>
+        <input
+          type="number"
+          min="1"
+          class="input input-sm input-bordered w-14 text-center no-spinner"
+          [(ngModel)]="draftDiceCount"
+          (keydown.enter)="roll()"
+        />
+        <button type="button" class="btn btn-sm btn-outline" (click)="incrementDiceCount()">
+          +
+        </button>
+      </div>
+    </app-labeled-field>
+
+    <app-labeled-field label="Modificatore">
+      <div class="flex items-center gap-1.5">
+        <button type="button" class="btn btn-sm btn-outline" (click)="decrementModifier()">
+          -
+        </button>
+        <input
+          type="number"
+          class="input input-sm input-bordered w-14 text-center no-spinner"
+          [(ngModel)]="draftModifier"
+          (keydown.enter)="roll()"
+        />
+        <button type="button" class="btn btn-sm btn-outline" (click)="incrementModifier()">
+          +
+        </button>
+      </div>
+    </app-labeled-field>
+
+    <app-labeled-field label="Pregio">
+      <button
+        type="button"
+        class="btn btn-sm w-full"
+        [class]="draftPregio() ? 'btn-primary' : 'btn-outline'"
+        (click)="draftPregio.set(!draftPregio())"
+      >
+        {{ draftPregio() ? 'Sì' : 'No' }}
+      </button>
+    </app-labeled-field>
+
+    <button type="button" class="btn btn-accent btn-sm w-full" (click)="roll()">Tira</button>
+  </div>
+
+  @if (lastRoll(); as last) {
+    <div class="p-3 border-b border-primary/30 flex flex-col gap-2">
+      <div class="flex flex-wrap gap-1">
+        @for (die of last.dice; track $index) {
+          <span
+            class="inline-flex items-center justify-center min-w-7 h-7 px-1 rounded-sm border text-sm"
+            [class]="
+              die.final === last.kept
+                ? 'border-primary bg-primary/10 font-semibold'
+                : 'border-base-300 opacity-60'
+            "
+          >
+            @if (die.rerolled) {
+              <span class="line-through opacity-50 text-xs mr-0.5">{{ die.initial }}</span>
+            }
+            {{ die.final }}
+          </span>
+        }
+      </div>
+      <p class="text-sm opacity-70">
+        Migliore: {{ last.kept }}
+        @if (last.modifier !== 0) {
+          {{ last.modifier > 0 ? '+' : '-' }} {{ math.abs(last.modifier) }}
+        }
+      </p>
+      <p class="text-lg font-semibold text-primary">Totale: {{ last.total }}</p>
+    </div>
+  }
+
+  @if (history().length > 0) {
+    <div class="flex-1 min-h-0 overflow-y-auto p-3">
+      <p class="text-xs uppercase tracking-wide opacity-70 mb-2">Storico</p>
+      <ul class="flex flex-col gap-1 text-sm">
+        @for (entry of history(); track entry.timestamp) {
+          <li class="opacity-80">
+            {{ entry.dice.length }}d{{ entry.diceType }}
+            @if (entry.dice.length > 1) {
+              (migliore {{ entry.kept }})
+            }
+            @if (entry.modifier !== 0) {
+              {{ entry.modifier > 0 ? '+' : '-' }} {{ math.abs(entry.modifier) }}
+            }
+            = <span class="font-semibold">{{ entry.total }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</aside>
