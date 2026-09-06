@@ -11,6 +11,7 @@ import { RaceCard } from './race-card/race-card';
 import { ClassCard } from './class-card/class-card';
 import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
 import { StepFooter } from './step-footer/step-footer';
+import { gameConfig } from '@game/game.config';
 
 @Component({
   selector: 'app-character-creation',
@@ -19,6 +20,7 @@ import { StepFooter } from './step-footer/step-footer';
   styleUrl: './character-creation.css',
 })
 export class CharacterCreation {
+  readonly gameConfig = gameConfig
   races = input.required<RaceOption[] | null>();
   classes = input.required<ClassOption[] | null>();
   isLoadingData = input(false);

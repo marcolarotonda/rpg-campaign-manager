@@ -1,7 +1,7 @@
 <div class="max-w-4xl mx-auto flex flex-col gap-6">
   <div class="flex flex-col md:flex-row gap-6 items-start">
     <div class="flex-1">
-      <h1 class="text-3xl md:text-4xl text-primary tracking-wide">L'Ultima Torcia</h1>
+      <h1 class="text-3xl md:text-4xl text-primary tracking-wide">{{ gameConfig.title }}</h1>
       <h2 class="text-xl tracking-[0.15em] uppercase mt-1 mb-4">Scheda del Personaggio</h2>
 
       <app-header [characterHeader]="characterHeader()" (nameChange)="onNameChange($event)" />

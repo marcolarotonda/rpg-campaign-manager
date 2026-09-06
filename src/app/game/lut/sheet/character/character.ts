@@ -9,6 +9,7 @@ import { Stats } from './stats/stats';
 import { Abilities } from './abilities/abilities';
 import { Equipment } from './equipment/equipment';
 import { CharacterDelete } from './character-delete/character-delete';
+import { gameConfig } from '@game/game.config';
 
 @Component({
   selector: 'app-character',
@@ -17,6 +18,7 @@ import { CharacterDelete } from './character-delete/character-delete';
   styleUrl: './character.css',
 })
 export class CharacterComponent {
+  readonly gameConfig = gameConfig;
   character = input.required<Character>();
   availableClassAbilities = input<ClassAbilities[] | null>(null);
   isLoadingClassAbilities = input(false);
