@@ -8,10 +8,6 @@ export class InitiativeService {
   private apiUrl = environment.beApiUrl;
   private http = inject(HttpClient);
 
-  getCurrent() {
-    return this.http.get<InitiativeItem[]>(`${this.apiUrl}/initiative`);
-  }
-
   calculate() {
     return this.http.post<InitiativeItem[]>(`${this.apiUrl}/initiative`, null);
   }

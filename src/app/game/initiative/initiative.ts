@@ -1,10 +1,12 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { AutoFocus } from '@game/lut/sheet/auto-focus';
 import { EditableNumber } from '@game/lut/sheet/editable-number/editable-number';
 import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
 import { InitiativeAdd } from './initiative-add/initiative-add';
+import { InitiativeStreamService } from './initiative-stream.service';
 import { InitiativeService } from './initiative.service';
 import { InitiativeItem, InitiativeItemUpdate } from './initiative.types';
 
@@ -16,6 +18,7 @@ import { InitiativeItem, InitiativeItemUpdate } from './initiative.types';
 })
 export class Initiative {
   private initiativeService = inject(InitiativeService);
+  private initiativeStreamService = inject(InitiativeStreamService);
 
   isLoading = signal(false);
   errorMessage = signal('');
@@ -33,23 +36,18 @@ export class Initiative {
   draggedItemId = signal<number | null>(null);
 
   constructor() {
-    this.loadCurrent();
-  }
-
-  private loadCurrent() {
     this.isLoading.set(true);
-    this.errorMessage.set('');
 
-    this.initiativeService.getCurrent().subscribe({
-      next: (initiativeOrder) => {
-        this.initiativeOrder.set(initiativeOrder);
-        this.isLoading.set(false);
-      },
-      error: () => {
-        this.isLoading.set(false);
-        this.errorMessage.set("Impossibile caricare l'iniziativa.");
-      },
-    });
+    this.initiativeStreamService
+      .connect()
+      .pipe(takeUntilDestroyed())
+      .subscribe({
+        next: (initiativeOrder) => {
+          this.initiativeOrder.set(initiativeOrder);
+          this.isLoading.set(false);
+          this.errorMessage.set('');
+        },
+      });
   }
 
   onCalculateClick() {
@@ -161,7 +159,6 @@ export class Initiative {
 
   private updateItem(id: number, changes: InitiativeItemUpdate) {
     this.initiativeService.update(id, changes).subscribe({
-      next: () => this.loadCurrent(),
       error: () => this.errorMessage.set("Impossibile salvare le modifiche all'iniziativa."),
     });
   }
