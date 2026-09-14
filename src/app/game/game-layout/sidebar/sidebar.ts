@@ -1,7 +1,8 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../auth/auth.service';
 import { gameConfig } from '@game/game.config';
+import { UsersService } from '@game/users/users.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -11,10 +12,12 @@ import { gameConfig } from '@game/game.config';
 })
 export class Sidebar {
   private authService = inject(AuthService);
+  private usersService = inject(UsersService);
   private router = inject(Router);
   readonly gameConfig = gameConfig;
 
   collapsed = signal(false);
+  isPlayer = computed(() => this.usersService.hasRole('player'));
 
   onLogout() {
     this.authService.logout().subscribe(() => this.router.navigate(['/login']));
