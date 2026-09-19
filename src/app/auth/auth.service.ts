@@ -27,7 +27,7 @@ export class AuthService {
 
   logout(): Observable<void> {
     return this.http
-      .post<void>(`${this.apiUrl}/logout`, {}, { withCredentials: true })
+      .patch<void>(`${this.apiUrl}/logout`, {}, { withCredentials: true })
       .pipe(tap(() => this.setAccessToken(null)));
   }
 }
