@@ -1,8 +1,0 @@
-/* youtube-player sizes its iframe and placeholder in fixed pixels: stretch them to the container. */
-.music-player ::ng-deep iframe,
-.music-player ::ng-deep .youtube-player-placeholder {
-  display: block;
-  width: 100% !important;
-  height: auto !important;
-  aspect-ratio: 16 / 9;
-}

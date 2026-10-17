@@ -1,0 +1,24 @@
+@if (musicPlayerService.videoId(); as videoId) {
+  <!--
+    Outside the music page the player is moved off-screen instead of destroyed, so playback
+    continues.
+  -->
+  <div
+    [class]="
+      isVisible() ? 'music-player-visible px-4 pb-4 md:px-8 md:pb-8' : 'fixed top-0 -left-[9999px]'
+    "
+    [attr.aria-hidden]="isVisible() ? null : 'true'"
+    [attr.inert]="isVisible() ? null : ''"
+  >
+    <div class="max-w-3xl mx-auto border-2 border-primary rounded-box overflow-hidden">
+      <youtube-player
+        [videoId]="videoId"
+        [width]="356"
+        [height]="200"
+        [disableCookies]="true"
+        placeholderButtonLabel="Riproduci"
+        (error)="musicPlayerService.onPlayerError($event)"
+      />
+    </div>
+  </div>
+}
