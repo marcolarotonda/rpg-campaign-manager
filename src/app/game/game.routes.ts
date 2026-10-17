@@ -17,6 +17,10 @@ export const gameRoutes: Routes = [
         path: 'initiative',
         loadComponent: () => import('./initiative/initiative').then((m) => m.Initiative),
       },
+      {
+        path: 'music',
+        loadComponent: () => import('./music/music').then((m) => m.Music),
+      },
     ],
   },
 ];
