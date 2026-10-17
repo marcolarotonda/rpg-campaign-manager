@@ -1,1 +1,49 @@
-<span>Musica</span>
+<div class="min-h-screen bg-base-200 p-4 md:p-8 font-['EB_Garamond'] text-base-content">
+  <div class="max-w-3xl mx-auto">
+    <app-ornate-box boxClass="p-4 pt-6">
+      <h3 class="text-center text-sm uppercase tracking-widest mb-4">
+        <span class="opacity-60"></span>
+        Musica
+        <span class="opacity-60"></span>
+      </h3>
+
+      <div class="flex gap-2 mb-4">
+        <input
+          type="url"
+          class="input input-sm input-bordered flex-1"
+          placeholder="Incolla un link YouTube"
+          aria-label="Link YouTube"
+          [(ngModel)]="draftUrl"
+          (keydown.enter)="onLoad()"
+        />
+        <button
+          type="button"
+          class="btn btn-primary btn-sm"
+          [disabled]="!draftUrl().trim()"
+          (click)="onLoad()"
+        >
+          Carica
+        </button>
+      </div>
+
+      @if (errorMessage()) {
+        <div class="alert alert-error text-base mb-4">
+          <span>{{ errorMessage() }}</span>
+        </div>
+      }
+
+      @if (videoId(); as videoId) {
+        <div class="music-player">
+          <youtube-player
+            [videoId]="videoId"
+            [disableCookies]="true"
+            placeholderButtonLabel="Riproduci"
+            (error)="onPlayerError($event)"
+          />
+        </div>
+      } @else {
+        <p class="text-center text-sm opacity-60">Nessun brano caricato.</p>
+      }
+    </app-ornate-box>
+  </div>
+</div>
