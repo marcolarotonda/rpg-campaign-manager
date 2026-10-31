@@ -10,9 +10,14 @@ export class AuthService {
   private accessToken = signal<string | null>(null);
 
   isAuthenticated = computed(() => !!this.accessToken());
+  private roles = computed(() => readRoles(this.accessToken()));
 
   getAccessToken() {
     return this.accessToken();
+  }
+
+  hasRole(role: string): boolean {
+    return this.roles().includes(role);
   }
 
   setAccessToken(token: string | null) {
@@ -29,5 +34,19 @@ export class AuthService {
     return this.http
       .patch<void>(`${this.apiUrl}/logout`, {}, { withCredentials: true })
       .pipe(tap(() => this.setAccessToken(null)));
+  }
+}
+
+/** Reads the `roles` claim without verifying the signature: only used to adapt the UI. */
+function readRoles(token: string | null): string[] {
+  const payload = token?.split('.')[1];
+  if (!payload) return [];
+
+  try {
+    const json = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
+    const roles: unknown = JSON.parse(json).roles;
+    return Array.isArray(roles) ? roles : [];
+  } catch {
+    return [];
   }
 }

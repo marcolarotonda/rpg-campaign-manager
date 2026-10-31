@@ -7,24 +7,28 @@
         <span class="opacity-60"></span>
       </h3>
 
-      <div class="flex gap-2 mb-4">
-        <input
-          type="url"
-          class="input input-sm input-bordered flex-1"
-          placeholder="Incolla un link YouTube"
-          aria-label="Link YouTube"
-          [(ngModel)]="draftUrl"
-          (keydown.enter)="onLoad()"
-        />
-        <button
-          type="button"
-          class="btn btn-primary btn-sm"
-          [disabled]="!draftUrl().trim()"
-          (click)="onLoad()"
-        >
-          Carica
-        </button>
-      </div>
+      @if (musicPlayerService.canControl()) {
+        <div class="flex gap-2 mb-4">
+          <input
+            type="url"
+            class="input input-sm input-bordered flex-1"
+            placeholder="Incolla un link YouTube"
+            aria-label="Link YouTube"
+            [(ngModel)]="draftUrl"
+            (keydown.enter)="onLoad()"
+          />
+          <button
+            type="button"
+            class="btn btn-primary btn-sm"
+            [disabled]="!draftUrl().trim()"
+            (click)="onLoad()"
+          >
+            Carica
+          </button>
+        </div>
+      } @else {
+        <p class="text-center text-sm opacity-60 mb-4">La musica è scelta dal master.</p>
+      }
 
       @if (musicPlayerService.errorMessage()) {
         <div class="alert alert-error text-base mb-4">
@@ -32,14 +36,14 @@
         </div>
       }
 
-      @if (musicPlayerService.videoId()) {
+      @if (!musicPlayerService.videoId()) {
+        <p class="text-center text-sm opacity-60">Nessun brano in riproduzione.</p>
+      } @else if (musicPlayerService.canControl()) {
         <div class="flex justify-center">
           <button type="button" class="btn btn-outline btn-sm" (click)="musicPlayerService.stop()">
             Ferma
           </button>
         </div>
-      } @else {
-        <p class="text-center text-sm opacity-60">Nessun brano caricato.</p>
       }
     </app-ornate-box>
   </div>

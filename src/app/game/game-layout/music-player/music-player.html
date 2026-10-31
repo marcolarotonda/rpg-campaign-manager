@@ -11,12 +11,15 @@
     [attr.inert]="isVisible() ? null : ''"
   >
     <div class="max-w-3xl mx-auto border-2 border-primary rounded-box overflow-hidden">
+      <!-- no placeholder: the player must load as soon as a track is shared to follow it -->
       <youtube-player
         [videoId]="videoId"
         [width]="356"
         [height]="200"
         [disableCookies]="true"
-        placeholderButtonLabel="Riproduci"
+        [disablePlaceholder]="true"
+        (ready)="onReady()"
+        (stateChange)="onStateChange($event)"
         (error)="musicPlayerService.onPlayerError($event)"
       />
     </div>
