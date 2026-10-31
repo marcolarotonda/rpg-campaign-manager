@@ -18,80 +18,75 @@
       class="w-6 h-6 shrink-0 fill-none stroke-primary transition-transform"
       [class.rotate-180]="collapsed()"
     >
-      <path
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        stroke-width="2.5"
-        d="M9 5l7 7-7 7"
-      />
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
     </svg>
   </button>
 
   @if (!collapsed()) {
     <div class="p-3 flex flex-col gap-3 border-b border-primary/30">
-    <app-labeled-field label="Dado">
-      <div class="join w-full">
-        @for (sides of diceSides; track sides) {
-          <button
-            type="button"
-            class="btn btn-sm join-item flex-1 px-0"
-            [class]="draftDiceType() === sides ? 'btn-primary' : 'btn-outline'"
-            (click)="draftDiceType.set(sides)"
-          >
-            d{{ sides }}
+      <app-labeled-field label="Dado">
+        <div class="join w-full">
+          @for (sides of diceSides; track sides) {
+            <button
+              type="button"
+              class="btn btn-sm join-item flex-1 px-0"
+              [class]="draftDiceType() === sides ? 'btn-primary' : 'btn-outline'"
+              (click)="draftDiceType.set(sides)"
+            >
+              d{{ sides }}
+            </button>
+          }
+        </div>
+      </app-labeled-field>
+
+      <app-labeled-field label="Numero di dadi">
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="btn btn-sm btn-outline" (click)="decrementDiceCount()">
+            -
           </button>
-        }
-      </div>
-    </app-labeled-field>
+          <input
+            type="number"
+            min="1"
+            class="input input-sm input-bordered w-14 text-center no-spinner"
+            [(ngModel)]="draftDiceCount"
+            (keydown.enter)="roll()"
+          />
+          <button type="button" class="btn btn-sm btn-outline" (click)="incrementDiceCount()">
+            +
+          </button>
+        </div>
+      </app-labeled-field>
 
-    <app-labeled-field label="Numero di dadi">
-      <div class="flex items-center gap-1.5">
-        <button type="button" class="btn btn-sm btn-outline" (click)="decrementDiceCount()">
-          -
-        </button>
-        <input
-          type="number"
-          min="1"
-          class="input input-sm input-bordered w-14 text-center no-spinner"
-          [(ngModel)]="draftDiceCount"
-          (keydown.enter)="roll()"
-        />
-        <button type="button" class="btn btn-sm btn-outline" (click)="incrementDiceCount()">
-          +
-        </button>
-      </div>
-    </app-labeled-field>
+      <app-labeled-field label="Modificatore">
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="btn btn-sm btn-outline" (click)="decrementModifier()">
+            -
+          </button>
+          <input
+            type="number"
+            class="input input-sm input-bordered w-14 text-center no-spinner"
+            [(ngModel)]="draftModifier"
+            (keydown.enter)="roll()"
+          />
+          <button type="button" class="btn btn-sm btn-outline" (click)="incrementModifier()">
+            +
+          </button>
+        </div>
+      </app-labeled-field>
 
-    <app-labeled-field label="Modificatore">
-      <div class="flex items-center gap-1.5">
-        <button type="button" class="btn btn-sm btn-outline" (click)="decrementModifier()">
-          -
+      <app-labeled-field label="Pregio">
+        <button
+          type="button"
+          class="btn btn-sm w-full"
+          [class]="draftPregio() ? 'btn-primary' : 'btn-outline'"
+          (click)="draftPregio.set(!draftPregio())"
+        >
+          {{ draftPregio() ? 'Sì' : 'No' }}
         </button>
-        <input
-          type="number"
-          class="input input-sm input-bordered w-14 text-center no-spinner"
-          [(ngModel)]="draftModifier"
-          (keydown.enter)="roll()"
-        />
-        <button type="button" class="btn btn-sm btn-outline" (click)="incrementModifier()">
-          +
-        </button>
-      </div>
-    </app-labeled-field>
+      </app-labeled-field>
 
-    <app-labeled-field label="Pregio">
-      <button
-        type="button"
-        class="btn btn-sm w-full"
-        [class]="draftPregio() ? 'btn-primary' : 'btn-outline'"
-        (click)="draftPregio.set(!draftPregio())"
-      >
-        {{ draftPregio() ? 'Sì' : 'No' }}
-      </button>
-    </app-labeled-field>
-
-    <button type="button" class="btn btn-accent btn-sm w-full" (click)="roll()">Tira</button>
-  </div>
+      <button type="button" class="btn btn-accent btn-sm w-full" (click)="roll()">Tira</button>
+    </div>
   }
 
   @if (!collapsed() && lastRoll(); as last) {

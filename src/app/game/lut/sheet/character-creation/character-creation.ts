@@ -20,7 +20,7 @@ import { gameConfig } from '@game/game.config';
   styleUrl: './character-creation.css',
 })
 export class CharacterCreation {
-  readonly gameConfig = gameConfig
+  readonly gameConfig = gameConfig;
   races = input.required<RaceOption[] | null>();
   classes = input.required<ClassOption[] | null>();
   isLoadingData = input(false);
