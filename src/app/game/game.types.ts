@@ -1,4 +1,4 @@
-export type GameName = 'game-name-placeholder' | 'lut';
+export type GameName = 'game-name-placeholder' | 'lut' | 'warhammer';
 
 export type GameConfig = {
   name: GameName;

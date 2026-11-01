@@ -49,6 +49,14 @@
                 }
               ]
             },
+            "game-warhammer": {
+              "fileReplacements": [
+                {
+                  "replace": "src/app/game/game.config.ts",
+                  "with": "src/app/game/warhammer/warhammer.config.ts"
+                }
+              ]
+            },
             "production": {
               "fileReplacements": [
                 {
@@ -89,6 +97,9 @@
             },
             "game-lut-dev": {
               "buildTarget": "campaign-manager:build:development,game-lut"
+            },
+            "game-warhammer-dev": {
+              "buildTarget": "campaign-manager:build:development,game-warhammer"
             }
           },
           "defaultConfiguration": "development"
