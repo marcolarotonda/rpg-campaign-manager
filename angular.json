@@ -54,6 +54,10 @@
                 {
                   "replace": "src/app/game/game.config.ts",
                   "with": "src/app/game/warhammer/warhammer.config.ts"
+                },
+                {
+                  "replace": "src/app/game/sheet/sheet.ts",
+                  "with": "src/app/game/warhammer/sheet/sheet.ts"
                 }
               ]
             },
