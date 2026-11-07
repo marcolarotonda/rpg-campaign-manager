@@ -1,0 +1,12 @@
+<app-ornate-box
+  interactive
+  [selected]="selected()"
+  boxClass="p-4 pt-6"
+  (boxClick)="cardSelect.emit(classOption().id)"
+>
+  <h3 class="text-center text-sm uppercase tracking-widest mb-3">{{ classOption().name }}</h3>
+  <p class="text-sm border-t border-dotted border-base-300 pt-3">
+    <span class="font-semibold">Carriere.</span>
+    <span class="opacity-80"> {{ careers() }}</span>
+  </p>
+</app-ornate-box>

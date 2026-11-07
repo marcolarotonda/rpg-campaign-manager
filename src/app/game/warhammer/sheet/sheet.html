@@ -1,0 +1,40 @@
+<div class="min-h-screen bg-base-200 p-4 md:p-8 font-['EB_Garamond'] text-base-content">
+  @if (isLoading()) {
+    <div class="min-h-screen flex items-center justify-center">
+      <span class="loading loading-spinner loading-lg"></span>
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <div class="max-w-4xl mx-auto">
+      <div class="alert alert-error text-base">
+        <span>{{ errorMessage() }}</span>
+      </div>
+    </div>
+  }
+
+  @if (characterNotFound()) {
+    <app-character-creation
+      [races]="races()"
+      [classes]="classes()"
+      [career]="career()"
+      [isLoadingData]="isLoadingCreationData()"
+      [isLoadingCareer]="isLoadingCareer()"
+      [isCreating]="isCreatingCharacter()"
+      [errorMessage]="creationErrorMessage()"
+      (careerRequest)="onCareerRequest($event)"
+      (characterCreate)="onCharacterCreate($event)"
+    />
+  }
+
+  @if (character(); as character) {
+    <!-- placeholder until the character sheet is built -->
+    <app-ornate-box boxClass="p-6 max-w-md mx-auto w-full text-center">
+      <h1 class="text-3xl text-primary tracking-wide">{{ character.name }}</h1>
+      <p class="mt-2">
+        {{ character.race.name }} · {{ character.career.levelName }} ({{ character.career.name }})
+      </p>
+      <p class="text-sm opacity-70 mt-1">{{ character.tier.name }} {{ character.standing }}</p>
+    </app-ornate-box>
+  }
+</div>

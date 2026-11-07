@@ -1,0 +1,144 @@
+<div class="max-w-5xl mx-auto flex flex-col gap-6">
+  <div class="text-center">
+    <h1 class="text-3xl md:text-4xl text-primary tracking-wide">{{ gameConfig.title }}</h1>
+    <h2 class="text-xl tracking-[0.15em] uppercase mt-1">Crea il tuo Personaggio</h2>
+  </div>
+
+  <div
+    class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm uppercase tracking-wide"
+  >
+    @for (item of steps; track item.id; let last = $last) {
+      <span [class]="step() === item.id ? 'text-primary font-semibold' : 'opacity-50'">
+        {{ item.label }}
+      </span>
+      @if (!last) {
+        <span class="opacity-30">—</span>
+      }
+    }
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert alert-error text-base">
+      <span>{{ errorMessage() }}</span>
+    </div>
+  }
+
+  @if (isLoadingData()) {
+    <div class="flex items-center justify-center py-12">
+      <span class="loading loading-spinner loading-lg"></span>
+    </div>
+  } @else {
+    @if (step() === 'race') {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        @for (race of races() ?? []; track race.id) {
+          <app-race-card
+            [race]="race"
+            [selected]="selectedRaceId() === race.id"
+            (cardSelect)="selectRace($event)"
+          />
+        }
+      </div>
+
+      <app-step-footer
+        continueLabel="Continua"
+        [continueDisabled]="selectedRaceId() === null"
+        (continue)="confirmRace()"
+      />
+    }
+
+    @if (step() === 'class') {
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        @for (cls of classes() ?? []; track cls.id) {
+          <app-class-card
+            [classOption]="cls"
+            [selected]="selectedClassId() === cls.id"
+            (cardSelect)="selectClass($event)"
+          />
+        }
+      </div>
+
+      <app-step-footer
+        backLabel="Indietro"
+        continueLabel="Continua"
+        [continueDisabled]="selectedClassId() === null"
+        (back)="goToStep('race')"
+        (continue)="confirmClass()"
+      />
+    }
+
+    @if (step() === 'career') {
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        @for (career of selectedClass()?.careers ?? []; track career.id) {
+          <app-ornate-box
+            interactive
+            [selected]="selectedCareerId() === career.id"
+            boxClass="p-3 pt-4 text-center"
+            (boxClick)="selectCareer(career.id)"
+          >
+            <span class="text-sm uppercase tracking-widest">{{ career.name }}</span>
+          </app-ornate-box>
+        }
+      </div>
+
+      @if (isLoadingCareer()) {
+        <div class="flex items-center justify-center py-6">
+          <span class="loading loading-spinner loading-md"></span>
+        </div>
+      } @else if (selectedCareer(); as career) {
+        <app-career-details [career]="career" />
+      }
+
+      <app-step-footer
+        backLabel="Indietro"
+        continueLabel="Continua"
+        [continueDisabled]="selectedCareer() === null"
+        (back)="goToStep('class')"
+        (continue)="confirmCareer()"
+      />
+    }
+
+    @if (step() === 'name') {
+      <app-ornate-box boxClass="p-6 max-w-md mx-auto w-full">
+        <h3 class="text-center text-sm uppercase tracking-widest mb-4">Riepilogo</h3>
+
+        <p class="text-center mb-4">
+          <span class="font-semibold">{{ selectedRace()?.name }}</span>
+          <span class="opacity-70"> · </span>
+          <span class="font-semibold">{{ selectedClass()?.name }}</span>
+          <span class="opacity-70"> · </span>
+          <span class="font-semibold">{{ selectedCareer()?.name }}</span>
+        </p>
+
+        <div class="alert alert-warning text-sm mb-4">
+          <span>
+            Attenzione: dopo la conferma, razza e carriera non potranno più essere modificate.
+          </span>
+        </div>
+
+        <label class="block mb-4">
+          <span class="text-sm uppercase tracking-wide opacity-70 block mb-1">
+            Nome del personaggio
+          </span>
+          <input
+            type="text"
+            class="input input-bordered w-full"
+            maxlength="256"
+            [(ngModel)]="name"
+            (keydown.enter)="submit()"
+            appAutoFocus
+          />
+        </label>
+
+        <app-step-footer
+          backLabel="Indietro"
+          [backDisabled]="isCreating()"
+          continueLabel="Crea personaggio"
+          [continueDisabled]="!canSubmit() || isCreating()"
+          [continueLoading]="isCreating()"
+          (back)="goToStep('career')"
+          (continue)="submit()"
+        />
+      </app-ornate-box>
+    }
+  }
+</div>

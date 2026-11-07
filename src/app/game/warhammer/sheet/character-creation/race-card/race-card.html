@@ -1,0 +1,35 @@
+<app-ornate-box
+  interactive
+  [selected]="selected()"
+  boxClass="p-4 pt-6"
+  (boxClick)="cardSelect.emit(race().id)"
+>
+  <h3 class="text-center text-sm uppercase tracking-widest mb-3">{{ race().name }}</h3>
+
+  <ul class="grid grid-cols-4 gap-1 text-center mb-3">
+    @for (stat of stats(); track stat.label) {
+      <li class="flex flex-col">
+        <span class="font-semibold">{{ stat.value }}</span>
+        <span class="text-xs opacity-70 leading-tight">{{ stat.label }}</span>
+      </li>
+    }
+  </ul>
+
+  <ul class="grid grid-cols-2 gap-x-4 text-sm mb-3 border-t border-dotted border-base-300 pt-3">
+    @for (characteristic of race().characteristics; track characteristic.id) {
+      <li class="flex justify-between">
+        <span class="opacity-80">{{ characteristic.name }}</span>
+        <span class="font-semibold">{{ characteristic.modifier }}</span>
+      </li>
+    }
+  </ul>
+
+  <div class="flex flex-col gap-1.5 text-sm border-t border-dotted border-base-300 pt-3">
+    <p>
+      <span class="font-semibold">Abilità.</span> <span class="opacity-80">{{ abilities() }}</span>
+    </p>
+    <p>
+      <span class="font-semibold">Talenti.</span> <span class="opacity-80">{{ talents() }}</span>
+    </p>
+  </div>
+</app-ornate-box>
