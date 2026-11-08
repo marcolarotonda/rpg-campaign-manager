@@ -4,6 +4,49 @@
   display: contents;
 }
 
+.box-header {
+  display: contents;
+}
+
+.box-header--collapsible {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* the spacing below the title moves from the title to the header, so the chevron stays
+   vertically centred on the title text and a folded box shrinks to just its title */
+.box-header--collapsible:not(.box-header--collapsed) {
+  margin-bottom: 0.75rem;
+}
+
+/* projected title: not encapsulated, hence ::ng-deep (scoped by :host) */
+:host ::ng-deep .box-header--collapsible > [boxTitle] {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.box-chevron {
+  transition:
+    transform 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+/* hovering anywhere on the title row fills the toggle, hinting the whole row is clickable */
+.box-header--collapsible:hover .box-chevron,
+.box-header--collapsible:focus-visible .box-chevron {
+  background-color: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+.box-header--collapsed .box-chevron {
+  transform: rotate(-90deg);
+}
+
 .ornate-corner {
   position: absolute;
   width: 0.9rem;

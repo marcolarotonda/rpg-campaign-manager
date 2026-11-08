@@ -7,7 +7,43 @@
   (keydown.enter)="onActivate($event)"
   (keydown.space)="onActivate($event)"
 >
-  <ng-content />
+  <!-- a transparent wrapper (display: contents) unless the box is collapsible -->
+  <div
+    class="box-header"
+    [class.box-header--collapsible]="collapsible()"
+    [class.box-header--collapsed]="isCollapsed()"
+    [attr.role]="collapsible() ? 'button' : null"
+    [attr.tabindex]="collapsible() ? 0 : null"
+    [attr.aria-expanded]="collapsible() ? !collapsed() : null"
+    (click)="toggle()"
+    (keydown.enter)="toggle($event)"
+    (keydown.space)="toggle($event)"
+  >
+    <ng-content select="[boxTitle]" />
+    @if (collapsible()) {
+      <span
+        class="box-chevron flex items-center justify-center w-7 h-7 shrink-0 rounded-full border-2 border-primary text-primary"
+        aria-hidden="true"
+      >
+        <svg
+          class="w-4 h-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </span>
+    }
+  </div>
+
+  <div [class]="isCollapsed() ? 'hidden' : 'contents'">
+    <ng-content />
+  </div>
+
   <span class="ornate-corner text-primary top-0 left-0"></span>
   <span class="ornate-corner text-primary top-0 right-0 rotate-90"></span>
   <span class="ornate-corner text-primary bottom-0 right-0 rotate-180"></span>
