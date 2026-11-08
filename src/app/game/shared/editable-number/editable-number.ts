@@ -26,6 +26,8 @@ export class EditableNumber {
   showAffordance = input(true);
   /** Rejects a confirmed edit below this value, e.g. a quantity that must stay positive. */
   min = input<number | null>(null);
+  /** Rejects a confirmed edit above this value. */
+  max = input<number | null>(null);
 
   valueUpdate = output<number>();
 
@@ -46,11 +48,13 @@ export class EditableNumber {
     this.isEditing.set(false);
 
     const min = this.min();
+    const max = this.max();
     if (
       value !== null &&
       !Number.isNaN(value) &&
       value !== previousValue &&
-      (min === null || value >= min)
+      (min === null || value >= min) &&
+      (max === null || value <= max)
     ) {
       this.valueUpdate.emit(value);
     }
