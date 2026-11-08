@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { ConfirmDelete } from '../../../confirm-delete/confirm-delete';
+import { ConfirmDelete } from '@game/shared/confirm-delete/confirm-delete';
 import { AbilityText } from '@game/lut/sheet/ability-text/ability-text';
 
 @Component({

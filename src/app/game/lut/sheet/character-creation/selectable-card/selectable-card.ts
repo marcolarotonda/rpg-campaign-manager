@@ -1,6 +1,6 @@
 import { Component, input, output } from '@angular/core';
-import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
-import { HealthIcon } from '@game/lut/sheet/icons/health-icon/health-icon';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
+import { HealthIcon } from '@game/shared/icons/health-icon/health-icon';
 import { ManaIcon } from '@game/lut/sheet/icons/mana-icon/mana-icon';
 import { AbilityText } from '@game/lut/sheet/ability-text/ability-text';
 import { SelectableCardAbility } from './selectable-card.types';

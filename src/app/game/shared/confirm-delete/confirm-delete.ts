@@ -1,5 +1,5 @@
 import { Component, input, output, signal } from '@angular/core';
-import { TrashIcon } from '@game/lut/sheet/icons/trash-icon/trash-icon';
+import { TrashIcon } from '@game/shared/icons/trash-icon/trash-icon';
 
 @Component({
   selector: 'app-confirm-delete',

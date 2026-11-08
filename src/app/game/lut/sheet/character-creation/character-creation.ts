@@ -1,6 +1,6 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AutoFocus } from '@game/lut/sheet/auto-focus';
+import { AutoFocus } from '@game/shared/auto-focus';
 import {
   ClassOption,
   CreateCharacterBody,
@@ -9,8 +9,8 @@ import {
 } from '@game/lut/sheet/character-creation/character-creation.types';
 import { RaceCard } from './race-card/race-card';
 import { ClassCard } from './class-card/class-card';
-import { OrnateBox } from '@game/lut/sheet/ornate-box/ornate-box';
-import { StepFooter } from './step-footer/step-footer';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
+import { StepFooter } from '@game/shared/step-footer/step-footer';
 import { gameConfig } from '@game/game.config';
 
 @Component({

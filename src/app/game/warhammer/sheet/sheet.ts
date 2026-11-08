@@ -8,7 +8,7 @@ import {
   CreateCharacterBody,
   RaceOption,
 } from './character-creation/character-creation.types';
-import { OrnateBox } from './ornate-box/ornate-box';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { SheetService } from './sheet.service';
 import { Character } from './sheet.types';
 

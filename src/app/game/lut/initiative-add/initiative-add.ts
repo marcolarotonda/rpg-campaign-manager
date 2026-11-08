@@ -2,8 +2,8 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InitiativeItem } from '@game/initiative/initiative.types';
-import { AutoFocus } from '@game/lut/sheet/auto-focus';
-import { InlineAddPanel } from '@game/lut/sheet/inline-add-panel/inline-add-panel';
+import { AutoFocus } from '@game/shared/auto-focus';
+import { InlineAddPanel } from '@game/shared/inline-add-panel/inline-add-panel';
 import { InitiativeAddService } from './initiative-add.service';
 import { LabeledField } from './labeled-field/labeled-field';
 

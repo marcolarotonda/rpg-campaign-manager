@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { RaceOption } from '@game/warhammer/sheet/character-creation/character-creation.types';
 import { displayName, displayNames } from '@game/warhammer/sheet/character-creation/display-name';
-import { OrnateBox } from '@game/warhammer/sheet/ornate-box/ornate-box';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 
 @Component({
   selector: 'app-race-card',

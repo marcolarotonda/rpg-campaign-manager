@@ -1,10 +1,10 @@
 import { Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AutoFocus } from '@game/lut/sheet/auto-focus';
+import { AutoFocus } from '@game/shared/auto-focus';
 import { Item, UpdateItemBody } from '@game/lut/sheet/character/equipment/equipment.types';
 import { ItemTextField } from './equipment-item.types';
-import { ConfirmDelete } from '../../../confirm-delete/confirm-delete';
-import { EditableNumber } from '@game/lut/sheet/editable-number/editable-number';
+import { ConfirmDelete } from '@game/shared/confirm-delete/confirm-delete';
+import { EditableNumber } from '@game/shared/editable-number/editable-number';
 
 @Component({
   selector: 'tr[app-equipment-item]',

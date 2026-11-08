@@ -1,6 +1,6 @@
 import { Component, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { AutoFocus } from '../auto-focus';
+import { AutoFocus } from '@game/shared/auto-focus';
 
 @Component({
   selector: 'app-editable-number',

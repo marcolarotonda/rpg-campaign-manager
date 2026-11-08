@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { CareerOption } from '@game/warhammer/sheet/character-creation/character-creation.types';
 import { displayNames } from '@game/warhammer/sheet/character-creation/display-name';
-import { OrnateBox } from '@game/warhammer/sheet/ornate-box/ornate-box';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 
 /** The career path and the details of its first level, the one the character starts at. */
 @Component({

@@ -1,6 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { ClassOption } from '@game/warhammer/sheet/character-creation/character-creation.types';
-import { OrnateBox } from '@game/warhammer/sheet/ornate-box/ornate-box';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 
 @Component({
   selector: 'app-class-card',

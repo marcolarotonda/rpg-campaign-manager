@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { EditableNumber } from '@game/lut/sheet/editable-number/editable-number';
+import { EditableNumber } from '@game/shared/editable-number/editable-number';
 
 @Component({
   selector: 'app-number-stat',

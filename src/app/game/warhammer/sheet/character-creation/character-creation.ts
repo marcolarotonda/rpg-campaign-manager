@@ -1,7 +1,7 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { gameConfig } from '@game/game.config';
-import { AutoFocus } from '@game/warhammer/sheet/auto-focus';
+import { AutoFocus } from '@game/shared/auto-focus';
 import {
   CareerOption,
   ClassOption,
@@ -9,11 +9,11 @@ import {
   RaceOption,
   Step,
 } from '@game/warhammer/sheet/character-creation/character-creation.types';
-import { OrnateBox } from '@game/warhammer/sheet/ornate-box/ornate-box';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { CareerDetails } from './career-details/career-details';
 import { ClassCard } from './class-card/class-card';
 import { RaceCard } from './race-card/race-card';
-import { StepFooter } from './step-footer/step-footer';
+import { StepFooter } from '@game/shared/step-footer/step-footer';
 
 @Component({
   selector: 'app-character-creation',

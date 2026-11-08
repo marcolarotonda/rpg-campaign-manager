@@ -2,7 +2,7 @@ import { Component, computed, input, output } from '@angular/core';
 import { AbilityType, CharacterAbility, ClassAbilities } from './abilities.types';
 import { Ability } from './ability/ability';
 import { AbilityAdd } from './ability-add/ability-add';
-import { OrnateBox } from '../../ornate-box/ornate-box';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 
 @Component({
   selector: 'app-abilities',
