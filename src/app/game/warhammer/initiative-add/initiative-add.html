@@ -1,0 +1,59 @@
+<app-inline-add-panel
+  #panel
+  toggleLabel="+ Aggiungi combattente"
+  confirmLabel="Aggiungi"
+  [confirmDisabled]="!canConfirm() || isSubmitting()"
+  (opened)="resetDraft()"
+  (confirmed)="confirmAdd(panel)"
+>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-2 items-end">
+    <label class="flex flex-col gap-1 col-span-2 md:col-span-1">
+      <span class="text-xs uppercase tracking-wide opacity-70">Nome</span>
+      <input
+        type="text"
+        maxlength="60"
+        class="input input-sm input-bordered w-full"
+        [(ngModel)]="draftName"
+        (keydown.enter)="confirmAdd(panel)"
+        appAutoFocus
+      />
+    </label>
+
+    <label class="flex flex-col gap-1">
+      <span class="text-xs uppercase tracking-wide opacity-70">Quantità</span>
+      <input
+        type="number"
+        min="1"
+        class="input input-sm input-bordered w-full"
+        [(ngModel)]="draftQuantity"
+        (keydown.enter)="confirmAdd(panel)"
+      />
+    </label>
+
+    <label class="flex flex-col gap-1">
+      <span class="text-xs uppercase tracking-wide opacity-70">Iniziativa</span>
+      <input
+        type="number"
+        min="0"
+        class="input input-sm input-bordered w-full"
+        [(ngModel)]="draftInitiative"
+        (keydown.enter)="confirmAdd(panel)"
+      />
+    </label>
+
+    <label class="flex flex-col gap-1">
+      <span class="text-xs uppercase tracking-wide opacity-70">Agilità</span>
+      <input
+        type="number"
+        min="0"
+        class="input input-sm input-bordered w-full"
+        [(ngModel)]="draftAgility"
+        (keydown.enter)="confirmAdd(panel)"
+      />
+    </label>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="text-sm text-error">{{ errorMessage() }}</p>
+  }
+</app-inline-add-panel>

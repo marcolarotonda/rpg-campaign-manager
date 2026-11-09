@@ -62,6 +62,10 @@
                 {
                   "replace": "src/app/game/game-layout/dice-sidebar/dice-sidebar.ts",
                   "with": "src/app/game/warhammer/dice-sidebar/dice-sidebar.ts"
+                },
+                {
+                  "replace": "src/app/game/initiative/initiative-add/initiative-add.ts",
+                  "with": "src/app/game/warhammer/initiative-add/initiative-add.ts"
                 }
               ]
             },
