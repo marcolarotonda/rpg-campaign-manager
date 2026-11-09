@@ -7,7 +7,16 @@ import {
   CreateCharacterBody,
   RaceOption,
 } from './character-creation/character-creation.types';
-import { Character, Message } from './sheet.types';
+import {
+  AbilityAdvancementUpdate,
+  AvailableAbility,
+  AvailableTalent,
+  Character,
+  CharacteristicUpdate,
+  Message,
+  TalentAdvancementUpdate,
+  UpdateCharacterStatsBody,
+} from './sheet.types';
 
 @Injectable({ providedIn: 'root' })
 export class SheetService {
@@ -20,6 +29,53 @@ export class SheetService {
 
   createCharacter(body: CreateCharacterBody) {
     return this.http.post<Message>(`${this.apiUrl}/characters`, body);
+  }
+
+  getAvailableAbilities() {
+    return this.http.get<AvailableAbility[]>(`${this.apiUrl}/characters/abilities/available`);
+  }
+
+  addAbility(specializationId: number) {
+    return this.http.post<Message>(`${this.apiUrl}/characters/abilities`, { specializationId });
+  }
+
+  updateAbilityAdvancement({ specializationId, advancement }: AbilityAdvancementUpdate) {
+    return this.http.patch<Message>(`${this.apiUrl}/characters/abilities/${specializationId}`, {
+      advancement,
+    });
+  }
+
+  removeAbility(specializationId: number) {
+    return this.http.delete<Message>(`${this.apiUrl}/characters/abilities/${specializationId}`);
+  }
+
+  getAvailableTalents() {
+    return this.http.get<AvailableTalent[]>(`${this.apiUrl}/characters/talents/available`);
+  }
+
+  addTalent(specializationId: number) {
+    return this.http.post<Message>(`${this.apiUrl}/characters/talents`, { specializationId });
+  }
+
+  updateTalentAdvancement({ specializationId, advancement }: TalentAdvancementUpdate) {
+    return this.http.patch<Message>(`${this.apiUrl}/characters/talents/${specializationId}`, {
+      advancement,
+    });
+  }
+
+  removeTalent(specializationId: number) {
+    return this.http.delete<Message>(`${this.apiUrl}/characters/talents/${specializationId}`);
+  }
+
+  updateStats(body: UpdateCharacterStatsBody) {
+    return this.http.patch<Message>(`${this.apiUrl}/characters`, body);
+  }
+
+  updateCharacteristic({ characteristicId, ...body }: CharacteristicUpdate) {
+    return this.http.patch<Message>(
+      `${this.apiUrl}/characters/characteristics/${characteristicId}`,
+      body,
+    );
   }
 
   getRaces() {

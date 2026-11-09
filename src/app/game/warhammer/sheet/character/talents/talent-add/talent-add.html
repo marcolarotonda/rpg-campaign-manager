@@ -1,0 +1,44 @@
+<app-inline-add-panel
+  #panel
+  toggleLabel="+ Aggiungi talento"
+  panelTitle="Scegli un talento da aggiungere"
+  (opened)="onOpened()"
+>
+  @if (isLoading()) {
+    <p class="text-base opacity-60 italic text-center">Caricamento talenti...</p>
+  } @else if (!availableTalents() || availableTalents()!.length === 0) {
+    <p class="text-base opacity-60 italic text-center">Nessun talento disponibile.</p>
+  } @else {
+    <input
+      appAutoFocus
+      type="search"
+      class="input input-sm w-full"
+      placeholder="Cerca talento..."
+      aria-label="Cerca talento"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
+
+    @if (rows().length === 0) {
+      <p class="text-base opacity-60 italic text-center">Nessun talento trovato.</p>
+    } @else {
+      <ul class="flex flex-col gap-1.5 text-base max-h-64 overflow-y-auto">
+        @for (row of rows(); track row.id) {
+          <li>
+            <button
+              type="button"
+              class="w-full flex items-baseline gap-2 text-left rounded-sm border border-base-300 bg-base-100 px-2 py-1.5 cursor-pointer transition-colors hover:border-success hover:bg-success/10 disabled:cursor-not-allowed disabled:opacity-50"
+              [disabled]="isAdding()"
+              [title]="row.tests ? 'Prove: ' + row.tests : ''"
+              (click)="selectTalent(row.id, panel)"
+            >
+              <span class="text-success font-bold">+</span>
+              <span class="flex-1">{{ row.name }}</span>
+              <span class="text-sm opacity-70 shrink-0">Max: {{ row.max }}</span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  }
+</app-inline-add-panel>

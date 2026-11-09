@@ -1,0 +1,55 @@
+<app-ornate-box boxClass="p-4 pt-6 flex flex-col gap-3">
+  <div class="flex items-center gap-3">
+    <app-exp-icon sizeClass="w-7 h-7 shrink-0" />
+    <span class="text-sm uppercase tracking-wide opacity-70 w-20 shrink-0">Esperienza</span>
+    <ul class="grid grid-cols-3 gap-1 flex-1 text-center">
+      <li class="flex flex-col">
+        <app-editable-number
+          [value]="character().expActual"
+          valueClass="w-full text-center font-semibold"
+          [showAffordance]="false"
+          [min]="0"
+          (valueUpdate)="onCurrentExperienceUpdate($event)"
+        />
+        <span class="text-xs opacity-70 leading-tight">Attuali</span>
+      </li>
+      <li class="flex flex-col">
+        <app-editable-number
+          [value]="character().expSpent"
+          valueClass="w-full text-center font-semibold"
+          [showAffordance]="false"
+          [min]="0"
+          (valueUpdate)="onSpentExperienceUpdate($event)"
+        />
+        <span class="text-xs opacity-70 leading-tight">Spesi</span>
+      </li>
+      <li class="flex flex-col" title="Attuali + Spesi">
+        <span class="font-semibold">{{ totalExperience() }}</span>
+        <span class="text-xs opacity-70 leading-tight">Totali</span>
+      </li>
+    </ul>
+  </div>
+
+  @if (experienceError()) {
+    <p class="text-sm text-error -mt-1">{{ experienceError() }}</p>
+  }
+
+  <div class="flex items-center gap-3 pt-3 border-t border-dotted border-base-300">
+    <app-gold-icon sizeClass="w-7 h-7 shrink-0" />
+    <span class="text-sm uppercase tracking-wide opacity-70 w-20 shrink-0">Denaro</span>
+    <ul class="grid grid-cols-3 gap-1 flex-1 text-center">
+      @for (item of money(); track item.label) {
+        <li class="flex flex-col">
+          <app-editable-number
+            [value]="item.value"
+            valueClass="w-full text-center font-semibold"
+            [showAffordance]="false"
+            [min]="0"
+            (valueUpdate)="onUpdate(item.field, $event)"
+          />
+          <span class="text-xs opacity-70 leading-tight">{{ item.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</app-ornate-box>

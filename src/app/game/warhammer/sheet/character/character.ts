@@ -1,0 +1,66 @@
+import { Component, computed, input, output } from '@angular/core';
+import { gameConfig } from '@game/game.config';
+import {
+  AbilityAdvancementUpdate,
+  AvailableAbility,
+  AvailableTalent,
+  Character,
+  CharacterAbility,
+  CharacteristicUpdate,
+  TalentAdvancementUpdate,
+  UpdateCharacterStatsBody,
+} from '@game/warhammer/sheet/sheet.types';
+import { Abilities } from './abilities/abilities';
+import { Characteristics } from './characteristics/characteristics';
+import { Header } from './header/header';
+import { Resources } from './resources/resources';
+import { SecondaryStats } from './secondary-stats/secondary-stats';
+import { Talents } from './talents/talents';
+
+@Component({
+  selector: 'app-character',
+  imports: [Header, Characteristics, SecondaryStats, Resources, Abilities, Talents],
+  templateUrl: './character.html',
+  styleUrl: './character.css',
+})
+export class CharacterComponent {
+  readonly gameConfig = gameConfig;
+  character = input.required<Character>();
+  availableAbilities = input<AvailableAbility[] | null>(null);
+  isLoadingAvailableAbilities = input(false);
+  isAddingAbility = input(false);
+  abilityErrorMessage = input('');
+  characteristicErrorMessage = input('');
+  statsErrorMessage = input('');
+  availableTalents = input<AvailableTalent[] | null>(null);
+  isLoadingAvailableTalents = input(false);
+  isAddingTalent = input(false);
+  talentErrorMessage = input('');
+
+  availableAbilitiesRequest = output<void>();
+  abilityAdd = output<number>();
+  abilityRemove = output<number>();
+  abilityAdvancementUpdate = output<AbilityAdvancementUpdate>();
+  characteristicUpdate = output<CharacteristicUpdate>();
+  statsUpdate = output<UpdateCharacterStatsBody>();
+  availableTalentsRequest = output<void>();
+  talentAdd = output<number>();
+  talentRemove = output<number>();
+  talentAdvancementUpdate = output<TalentAdvancementUpdate>();
+
+  /**
+   * Split as on the official sheet: basic abilities in their generic form on one side; advanced
+   * abilities and every specialization (basic grouped ones included, e.g. "Mischia (Scherma)")
+   * on the other.
+   */
+  private abilityGroups = computed(() => {
+    const isBasic = (a: CharacterAbility) => a.basic && a.specialization === null;
+    const abilities = this.character().abilities;
+    return {
+      basic: abilities.filter(isBasic),
+      advanced: abilities.filter((a) => !isBasic(a)),
+    };
+  });
+  basicAbilities = computed(() => this.abilityGroups().basic);
+  advancedAbilities = computed(() => this.abilityGroups().advanced);
+}

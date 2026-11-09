@@ -1,0 +1,46 @@
+<app-ornate-box collapsible boxClass="p-4 pt-6">
+  <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">Caratteristiche</h3>
+
+  <table class="w-full text-base">
+    <thead>
+      <tr class="text-xs uppercase tracking-wide opacity-70 border-b border-base-content/20">
+        <th class="text-left font-normal pb-1">Nome</th>
+        <th class="w-14 text-center font-normal pb-1">Iniz.</th>
+        <th class="w-14 text-center font-normal pb-1">Av.</th>
+        <th class="w-14 text-center font-normal pb-1">Att.</th>
+        <th class="w-14 text-center font-normal pb-1">Bonus</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.id) {
+        <tr class="border-b border-dotted border-base-300 last:border-0">
+          <td class="py-1 uppercase tracking-wide">{{ row.name }}</td>
+          <td class="py-1 text-center">
+            <app-editable-number
+              [value]="row.initial"
+              valueClass="w-full text-center"
+              [showAffordance]="false"
+              [min]="0"
+              (valueUpdate)="onValueUpdate(row.id, $event)"
+            />
+          </td>
+          <td class="py-1 text-center opacity-70">
+            <app-editable-number
+              [value]="row.advancement"
+              valueClass="w-full text-center"
+              [showAffordance]="false"
+              [min]="0"
+              (valueUpdate)="onAdvancementUpdate(row.id, $event)"
+            />
+          </td>
+          <td class="py-1 text-center font-semibold">{{ row.current }}</td>
+          <td class="py-1 text-center text-primary">{{ row.bonus }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (errorMessage()) {
+    <p class="text-sm text-error mt-2">{{ errorMessage() }}</p>
+  }
+</app-ornate-box>

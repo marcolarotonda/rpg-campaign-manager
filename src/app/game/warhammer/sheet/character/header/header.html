@@ -1,0 +1,28 @@
+<app-ornate-box boxClass="p-4 pt-6">
+  @let c = character();
+  <dl class="grid grid-cols-2 md:grid-cols-5 gap-x-6 gap-y-3">
+    <div class="col-span-2 md:col-span-1">
+      <dt class="text-xs uppercase tracking-wide opacity-70">Nome</dt>
+      <dd class="text-xl text-primary font-semibold">{{ c.name }}</dd>
+    </div>
+    <div>
+      <dt class="text-xs uppercase tracking-wide opacity-70">Razza</dt>
+      <dd class="text-lg">{{ c.race.name }}</dd>
+    </div>
+    <div>
+      <dt class="text-xs uppercase tracking-wide opacity-70">Classe</dt>
+      <dd class="text-lg">{{ c.career.class.name }}</dd>
+    </div>
+    <div>
+      <dt class="text-xs uppercase tracking-wide opacity-70">Carriera</dt>
+      <dd class="text-lg">
+        {{ c.career.name }}
+        <span class="text-sm opacity-70">· {{ c.career.levelName }} ({{ c.career.level }})</span>
+      </dd>
+    </div>
+    <div>
+      <dt class="text-xs uppercase tracking-wide opacity-70">Status</dt>
+      <dd class="text-lg">{{ c.tier.name }} {{ c.standing }}</dd>
+    </div>
+  </dl>
+</app-ornate-box>

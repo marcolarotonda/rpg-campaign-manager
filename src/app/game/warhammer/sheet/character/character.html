@@ -1,0 +1,60 @@
+<div class="max-w-5xl mx-auto flex flex-col gap-6">
+  <div class="text-center">
+    <h1 class="text-3xl md:text-4xl text-primary tracking-wide">{{ gameConfig.title }}</h1>
+    <h2 class="text-xl tracking-[0.15em] uppercase mt-1">Scheda del Personaggio</h2>
+  </div>
+
+  <app-header [character]="character()" />
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+    <app-characteristics
+      [characteristics]="character().characteristics"
+      [errorMessage]="characteristicErrorMessage()"
+      (characteristicUpdate)="characteristicUpdate.emit($event)"
+    />
+
+    <div class="flex flex-col gap-6">
+      <app-secondary-stats [character]="character()" (statsUpdate)="statsUpdate.emit($event)" />
+      <app-resources [character]="character()" (statsUpdate)="statsUpdate.emit($event)" />
+      @if (statsErrorMessage()) {
+        <p class="text-sm text-error">{{ statsErrorMessage() }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+    <app-abilities
+      heading="Abilità Base"
+      [abilities]="basicAbilities()"
+      (abilityAdvancementUpdate)="abilityAdvancementUpdate.emit($event)"
+    />
+    <app-abilities
+      heading="Abilità Avanzate e di Gruppo"
+      [abilities]="advancedAbilities()"
+      canEdit
+      [availableAbilities]="availableAbilities()"
+      [isLoadingAvailableAbilities]="isLoadingAvailableAbilities()"
+      [isAddingAbility]="isAddingAbility()"
+      (availableRequest)="availableAbilitiesRequest.emit()"
+      (abilityAdd)="abilityAdd.emit($event)"
+      (abilityRemove)="abilityRemove.emit($event)"
+      (abilityAdvancementUpdate)="abilityAdvancementUpdate.emit($event)"
+    />
+    @if (abilityErrorMessage()) {
+      <p class="md:col-span-2 text-sm text-error -mt-3">{{ abilityErrorMessage() }}</p>
+    }
+  </div>
+
+  <app-talents
+    [talents]="character().talents"
+    [characteristics]="character().characteristics"
+    [availableTalents]="availableTalents()"
+    [isLoadingAvailableTalents]="isLoadingAvailableTalents()"
+    [isAddingTalent]="isAddingTalent()"
+    [errorMessage]="talentErrorMessage()"
+    (availableRequest)="availableTalentsRequest.emit()"
+    (talentAdd)="talentAdd.emit($event)"
+    (talentRemove)="talentRemove.emit($event)"
+    (talentAdvancementUpdate)="talentAdvancementUpdate.emit($event)"
+  />
+</div>

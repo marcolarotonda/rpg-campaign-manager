@@ -1,0 +1,90 @@
+<app-ornate-box boxClass="p-4 pt-6">
+  @let c = character();
+
+  <div class="flex items-center gap-3">
+    <app-health-icon sizeClass="w-7 h-7 shrink-0" />
+    <span class="text-sm uppercase tracking-wide opacity-70 w-20 shrink-0">Ferite</span>
+    <progress
+      class="progress progress-error flex-1"
+      [value]="c.healthCurrent"
+      [max]="c.healthMax"
+    ></progress>
+    <span class="font-semibold shrink-0 text-right whitespace-nowrap">
+      <ng-container
+        *ngTemplateOutlet="
+          number;
+          context: { $implicit: { field: 'healthCurrent', value: c.healthCurrent } }
+        "
+      />
+      /
+      <ng-container
+        *ngTemplateOutlet="
+          number;
+          context: { $implicit: { field: 'healthMax', value: c.healthMax } }
+        "
+      />
+    </span>
+  </div>
+
+  <div class="grid grid-cols-2 gap-4 mt-4 pt-3 border-t border-dotted border-base-300">
+    @for (pair of pairs(); track pair.label) {
+      <div>
+        <div class="flex justify-between">
+          <span class="text-sm uppercase tracking-wide opacity-70">{{ pair.label }}</span>
+          <span class="font-semibold whitespace-nowrap">
+            <ng-container *ngTemplateOutlet="number; context: { $implicit: pair.current }" />
+            /
+            <ng-container *ngTemplateOutlet="number; context: { $implicit: pair.max }" />
+          </span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-sm uppercase tracking-wide opacity-70">{{ pair.subLabel }}</span>
+          <span class="font-semibold whitespace-nowrap">
+            <ng-container *ngTemplateOutlet="number; context: { $implicit: pair.subCurrent }" />
+            /
+            <ng-container *ngTemplateOutlet="number; context: { $implicit: pair.subMax }" />
+          </span>
+        </div>
+      </div>
+    }
+  </div>
+
+  <ul class="grid grid-cols-4 gap-1 text-center mt-4 pt-3 border-t border-dotted border-base-300">
+    <li class="flex flex-col">
+      <app-editable-number
+        [value]="c.movement"
+        valueClass="w-full text-center font-semibold"
+        [showAffordance]="false"
+        [min]="1"
+        (valueUpdate)="onUpdate('movement', $event)"
+      />
+      <span class="text-xs opacity-70 leading-tight">Movimento</span>
+    </li>
+    @for (stat of movement(); track stat.label) {
+      <li class="flex flex-col">
+        <span class="font-semibold">{{ stat.value }}</span>
+        <span class="text-xs opacity-70 leading-tight">{{ stat.label }}</span>
+      </li>
+    }
+    <li class="flex flex-col">
+      <app-editable-number
+        [value]="c.extraPoints"
+        valueClass="w-full text-center font-semibold"
+        [showAffordance]="false"
+        [min]="0"
+        (valueUpdate)="onUpdate('extraPoints', $event)"
+      />
+      <span class="text-xs opacity-70 leading-tight">Punti Extra</span>
+    </li>
+  </ul>
+</app-ornate-box>
+
+<ng-template #number let-stat>
+  <app-editable-number
+    [value]="stat.value"
+    valueClass="w-8 text-center"
+    [showAffordance]="false"
+    [min]="0"
+    (valueUpdate)="onUpdate(stat.field, $event)"
+  />
+</ng-template>

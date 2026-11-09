@@ -1,0 +1,64 @@
+<app-ornate-box collapsible boxClass="p-4 pt-6">
+  <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">Talenti</h3>
+
+  @if (rows().length === 0) {
+    <p class="text-base opacity-60 italic">Nessun talento.</p>
+  } @else {
+    <ul class="flex flex-col">
+      @for (row of rows(); track row.id) {
+        <li class="flex items-start gap-3 border-b border-dotted border-base-300 last:border-0">
+          <details class="group flex-1 min-w-0 py-1.5">
+            <summary class="cursor-pointer list-none">
+              <span class="inline-block w-3 opacity-50 group-open:rotate-90 transition-transform"
+                >›</span
+              >
+              {{ row.name }}
+            </summary>
+            <div class="pl-4 pt-1 text-sm flex flex-col gap-1">
+              <p>
+                <span class="font-semibold">Massimale.</span>
+                <span class="opacity-80"> {{ row.maxDescription }}</span>
+              </p>
+              @if (row.tests) {
+                <p>
+                  <span class="font-semibold">Prove.</span>
+                  <span class="opacity-80"> {{ row.tests }}</span>
+                </p>
+              }
+              <p class="opacity-80 whitespace-pre-line">{{ row.description }}</p>
+            </div>
+          </details>
+
+          <!-- outside the summary: editing the grade must not fold/unfold the description -->
+          <div class="flex items-center gap-1 py-1.5 shrink-0 text-sm">
+            <span class="flex items-baseline opacity-70" title="Grado / massimale">
+              <app-editable-number
+                [value]="row.advancement"
+                valueClass="w-8 text-right"
+                [showAffordance]="false"
+                [min]="1"
+                (valueUpdate)="
+                  talentAdvancementUpdate.emit({ specializationId: row.id, advancement: $event })
+                "
+              />
+              <span class="whitespace-nowrap">&nbsp;/ {{ row.max }}</span>
+            </span>
+            <app-confirm-delete label="Rimuovi talento" (confirmed)="talentRemove.emit(row.id)" />
+          </div>
+        </li>
+      }
+    </ul>
+  }
+
+  <app-talent-add
+    [availableTalents]="availableTalents()"
+    [isLoading]="isLoadingAvailableTalents()"
+    [isAdding]="isAddingTalent()"
+    (availableRequest)="availableRequest.emit()"
+    (talentAdd)="talentAdd.emit($event)"
+  />
+
+  @if (errorMessage()) {
+    <p class="text-sm text-error mt-2">{{ errorMessage() }}</p>
+  }
+</app-ornate-box>

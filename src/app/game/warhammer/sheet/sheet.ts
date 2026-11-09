@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
 import { forkJoin } from 'rxjs';
+import { CharacterComponent } from './character/character';
 import { CharacterCreation } from './character-creation/character-creation';
 import {
   CareerOption,
@@ -8,13 +9,20 @@ import {
   CreateCharacterBody,
   RaceOption,
 } from './character-creation/character-creation.types';
-import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { SheetService } from './sheet.service';
-import { Character } from './sheet.types';
+import {
+  AbilityAdvancementUpdate,
+  AvailableAbility,
+  AvailableTalent,
+  Character,
+  CharacteristicUpdate,
+  TalentAdvancementUpdate,
+  UpdateCharacterStatsBody,
+} from './sheet.types';
 
 @Component({
   selector: 'app-sheet',
-  imports: [CharacterCreation, OrnateBox],
+  imports: [CharacterCreation, CharacterComponent],
   templateUrl: './sheet.html',
   styleUrl: './sheet.css',
 })
@@ -33,6 +41,18 @@ export class Sheet {
   isLoadingCareer = signal(false);
   isCreatingCharacter = signal(false);
   creationErrorMessage = signal('');
+
+  availableAbilities = signal<AvailableAbility[] | null>(null);
+  isLoadingAvailableAbilities = signal(false);
+  isAddingAbility = signal(false);
+  abilityErrorMessage = signal('');
+
+  characteristicErrorMessage = signal('');
+  statsErrorMessage = signal('');
+  availableTalents = signal<AvailableTalent[] | null>(null);
+  isLoadingAvailableTalents = signal(false);
+  isAddingTalent = signal(false);
+  talentErrorMessage = signal('');
 
   constructor() {
     this.loadSheet();
@@ -112,6 +132,202 @@ export class Sheet {
             ? 'Esiste già un personaggio con questo nome.'
             : 'Impossibile creare il personaggio.',
         );
+      },
+    });
+  }
+
+  onAvailableAbilitiesRequest() {
+    this.isLoadingAvailableAbilities.set(true);
+    this.abilityErrorMessage.set('');
+
+    this.sheetService.getAvailableAbilities().subscribe({
+      next: (abilities) => {
+        this.availableAbilities.set(abilities);
+        this.isLoadingAvailableAbilities.set(false);
+      },
+      error: () => {
+        this.abilityErrorMessage.set('Impossibile caricare le abilità disponibili.');
+        this.isLoadingAvailableAbilities.set(false);
+      },
+    });
+  }
+
+  onAbilityAdd(specializationId: number) {
+    this.isAddingAbility.set(true);
+    this.abilityErrorMessage.set('');
+
+    this.sheetService.addAbility(specializationId).subscribe({
+      next: () => {
+        // no longer available: drop it without reloading the list
+        this.availableAbilities.update(
+          (abilities) => abilities?.filter((a) => a.id !== specializationId) ?? null,
+        );
+        this.refreshSheet(
+          () => this.isAddingAbility.set(false),
+          () =>
+            this.abilityErrorMessage.set('Abilità aggiunta, ma impossibile ricaricare la scheda.'),
+        );
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isAddingAbility.set(false);
+        this.abilityErrorMessage.set(
+          err.status === 409
+            ? 'Il personaggio ha già questa abilità.'
+            : "Impossibile aggiungere l'abilità.",
+        );
+      },
+    });
+  }
+
+  onAbilityAdvancementUpdate(update: AbilityAdvancementUpdate) {
+    this.abilityErrorMessage.set('');
+
+    this.sheetService.updateAbilityAdvancement(update).subscribe({
+      // reloaded rather than patched locally: the backend computes the ability value
+      next: () =>
+        this.refreshSheet(
+          () => {},
+          () =>
+            this.abilityErrorMessage.set(
+              'Avanzamenti salvati, ma impossibile ricaricare la scheda.',
+            ),
+        ),
+      error: () => this.abilityErrorMessage.set('Impossibile salvare gli avanzamenti.'),
+    });
+  }
+
+  onAbilityRemove(specializationId: number) {
+    this.abilityErrorMessage.set('');
+
+    this.sheetService.removeAbility(specializationId).subscribe({
+      next: () =>
+        // the add panel reloads the available list each time it opens
+        this.refreshSheet(
+          () => {},
+          () =>
+            this.abilityErrorMessage.set('Abilità rimossa, ma impossibile ricaricare la scheda.'),
+        ),
+      error: () => this.abilityErrorMessage.set("Impossibile rimuovere l'abilità."),
+    });
+  }
+
+  onStatsUpdate(changes: UpdateCharacterStatsBody) {
+    this.statsErrorMessage.set('');
+
+    this.sheetService.updateStats(changes).subscribe({
+      // nothing else on the sheet depends on these: no reload needed
+      next: () => this.character.update((c) => (c ? { ...c, ...changes } : c)),
+      error: () => this.statsErrorMessage.set('Impossibile salvare le statistiche.'),
+    });
+  }
+
+  onCharacteristicUpdate(update: CharacteristicUpdate) {
+    this.characteristicErrorMessage.set('');
+
+    this.sheetService.updateCharacteristic(update).subscribe({
+      // reloaded rather than patched locally: the ability values depend on it
+      next: () =>
+        this.refreshSheet(
+          () => {},
+          () =>
+            this.characteristicErrorMessage.set(
+              'Caratteristica salvata, ma impossibile ricaricare la scheda.',
+            ),
+        ),
+      error: () => this.characteristicErrorMessage.set('Impossibile salvare la caratteristica.'),
+    });
+  }
+
+  onAvailableTalentsRequest() {
+    this.isLoadingAvailableTalents.set(true);
+    this.talentErrorMessage.set('');
+
+    this.sheetService.getAvailableTalents().subscribe({
+      next: (talents) => {
+        this.availableTalents.set(talents);
+        this.isLoadingAvailableTalents.set(false);
+      },
+      error: () => {
+        this.talentErrorMessage.set('Impossibile caricare i talenti disponibili.');
+        this.isLoadingAvailableTalents.set(false);
+      },
+    });
+  }
+
+  onTalentAdd(specializationId: number) {
+    this.isAddingTalent.set(true);
+    this.talentErrorMessage.set('');
+
+    this.sheetService.addTalent(specializationId).subscribe({
+      next: () => {
+        // no longer available: drop it without reloading the list
+        this.availableTalents.update(
+          (talents) => talents?.filter((t) => t.id !== specializationId) ?? null,
+        );
+        this.refreshSheet(
+          () => this.isAddingTalent.set(false),
+          () =>
+            this.talentErrorMessage.set('Talento aggiunto, ma impossibile ricaricare la scheda.'),
+        );
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isAddingTalent.set(false);
+        this.talentErrorMessage.set(
+          err.status === 409
+            ? 'Il personaggio ha già questo talento.'
+            : 'Impossibile aggiungere il talento.',
+        );
+      },
+    });
+  }
+
+  onTalentAdvancementUpdate(update: TalentAdvancementUpdate) {
+    this.talentErrorMessage.set('');
+
+    this.sheetService.updateTalentAdvancement(update).subscribe({
+      // nothing on the sheet derives from it: patched locally, no reload
+      next: () =>
+        this.character.update(
+          (character) =>
+            character && {
+              ...character,
+              talents: character.talents.map((t) =>
+                t.id === update.specializationId ? { ...t, advancement: update.advancement } : t,
+              ),
+            },
+        ),
+      error: () => this.talentErrorMessage.set('Impossibile salvare il grado del talento.'),
+    });
+  }
+
+  onTalentRemove(specializationId: number) {
+    this.talentErrorMessage.set('');
+
+    this.sheetService.removeTalent(specializationId).subscribe({
+      // nothing on the sheet derives from it: patched locally, no reload (the add panel
+      // reloads the available list each time it opens)
+      next: () =>
+        this.character.update(
+          (character) =>
+            character && {
+              ...character,
+              talents: character.talents.filter((t) => t.id !== specializationId),
+            },
+        ),
+      error: () => this.talentErrorMessage.set('Impossibile rimuovere il talento.'),
+    });
+  }
+
+  /** Reloads the sheet in place, without the loading state of the first load. */
+  private refreshSheet(done: () => void, onError: () => void) {
+    this.sheetService.getSheet().subscribe({
+      next: (character) => {
+        this.character.set(character);
+        done();
+      },
+      error: () => {
+        onError();
+        done();
       },
     });
   }

@@ -28,13 +28,28 @@
   }
 
   @if (character(); as character) {
-    <!-- placeholder until the character sheet is built -->
-    <app-ornate-box boxClass="p-6 max-w-md mx-auto w-full text-center">
-      <h1 class="text-3xl text-primary tracking-wide">{{ character.name }}</h1>
-      <p class="mt-2">
-        {{ character.race.name }} · {{ character.career.levelName }} ({{ character.career.name }})
-      </p>
-      <p class="text-sm opacity-70 mt-1">{{ character.tier.name }} {{ character.standing }}</p>
-    </app-ornate-box>
+    <app-character
+      [character]="character"
+      [availableAbilities]="availableAbilities()"
+      [isLoadingAvailableAbilities]="isLoadingAvailableAbilities()"
+      [isAddingAbility]="isAddingAbility()"
+      [abilityErrorMessage]="abilityErrorMessage()"
+      (availableAbilitiesRequest)="onAvailableAbilitiesRequest()"
+      [characteristicErrorMessage]="characteristicErrorMessage()"
+      (abilityAdd)="onAbilityAdd($event)"
+      (abilityRemove)="onAbilityRemove($event)"
+      (abilityAdvancementUpdate)="onAbilityAdvancementUpdate($event)"
+      [statsErrorMessage]="statsErrorMessage()"
+      (characteristicUpdate)="onCharacteristicUpdate($event)"
+      (statsUpdate)="onStatsUpdate($event)"
+      [availableTalents]="availableTalents()"
+      [isLoadingAvailableTalents]="isLoadingAvailableTalents()"
+      [isAddingTalent]="isAddingTalent()"
+      [talentErrorMessage]="talentErrorMessage()"
+      (availableTalentsRequest)="onAvailableTalentsRequest()"
+      (talentAdd)="onTalentAdd($event)"
+      (talentRemove)="onTalentRemove($event)"
+      (talentAdvancementUpdate)="onTalentAdvancementUpdate($event)"
+    />
   }
 </div>
