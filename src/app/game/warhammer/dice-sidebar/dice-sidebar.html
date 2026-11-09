@@ -1,0 +1,115 @@
+<aside
+  class="shrink-0 h-full bg-base-100 border-l-2 border-primary flex flex-col font-['EB_Garamond'] text-base-content transition-[width] duration-200"
+  [class]="collapsed() ? 'w-16' : 'w-64'"
+>
+  <button
+    type="button"
+    class="p-5 border-b border-primary/30 flex items-center gap-2 w-full text-left cursor-pointer hover:bg-base-200/50 transition-colors"
+    [class.justify-center]="collapsed()"
+    [class.justify-between]="!collapsed()"
+    [attr.aria-label]="collapsed() ? 'Espandi dadi' : 'Riduci dadi'"
+    (click)="collapsed.set(!collapsed())"
+  >
+    @if (!collapsed()) {
+      <h1 class="text-xl text-primary tracking-wide">Dadi</h1>
+    }
+    <svg
+      viewBox="0 0 24 24"
+      class="w-6 h-6 shrink-0 fill-none stroke-primary transition-transform"
+      [class.rotate-180]="collapsed()"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7" />
+    </svg>
+  </button>
+
+  @if (!collapsed()) {
+    <div class="p-3 flex flex-col gap-3 border-b border-primary/30">
+      <div class="flex flex-col gap-1">
+        <span class="text-xs uppercase tracking-wide opacity-70">Modificatore</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" class="btn btn-sm btn-outline" (click)="stepModifier(-10)">
+            -10
+          </button>
+          <input
+            type="number"
+            class="input input-sm input-bordered flex-1 min-w-0 text-center no-spinner"
+            aria-label="Modificatore"
+            [(ngModel)]="draftModifier"
+          />
+          <button type="button" class="btn btn-sm btn-outline" (click)="stepModifier(10)">
+            +10
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <span class="text-xs uppercase tracking-wide opacity-70">Tira 1d100</span>
+        <span class="text-xs opacity-60">Clicca la difficoltà della prova per lanciare.</span>
+        <div class="flex flex-col gap-1">
+          @for (difficulty of difficulties; track difficulty.label) {
+            <button
+              type="button"
+              class="btn btn-sm w-full justify-between"
+              [class]="lastDifficulty() === difficulty ? 'btn-primary' : 'btn-outline'"
+              [attr.aria-label]="'Tira 1d100, ' + difficulty.label"
+              (click)="roll(difficulty)"
+            >
+              <span>{{ difficulty.label }}</span>
+              <span>{{ signed(rollModifier(difficulty)) }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (!collapsed() && lastRoll(); as last) {
+    <div class="p-3 border-b border-primary/30 flex flex-col gap-1.5">
+      <div class="flex items-end gap-4">
+        <div class="flex flex-col">
+          <span class="text-xs uppercase tracking-wide opacity-70">Modificato</span>
+          <span class="text-3xl font-semibold text-primary">{{ last.modifiedRoll }}</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xs uppercase tracking-wide opacity-70">Tiro</span>
+          <span class="text-xl">{{ last.roll.value }}</span>
+        </div>
+        @if (last.double) {
+          <span class="badge badge-sm badge-primary mb-1">Doppio</span>
+        }
+      </div>
+      <p class="text-sm">
+        {{ last.difficulty.label }} {{ signed(rollModifier(last.difficulty)) }}
+        @if (last.modifier !== 0) {
+          · modificatore {{ signed(last.modifier) }}
+        }
+      </p>
+      @if (last.automatic) {
+        <p class="text-sm font-semibold">
+          {{
+            last.automatic === 'success'
+              ? 'Successo automatico (01–05).'
+              : 'Fallimento automatico (96–00).'
+          }}
+        </p>
+      }
+    </div>
+  }
+
+  @if (!collapsed() && history().length > 0) {
+    <div class="flex-1 min-h-0 overflow-y-auto p-3">
+      <p class="text-xs uppercase tracking-wide opacity-70 mb-2">Storico</p>
+      <ul class="flex flex-col gap-1 text-sm">
+        @for (entry of history(); track entry.id) {
+          <li class="opacity-80 flex justify-between gap-2">
+            <span>{{ entry.difficulty.label }} {{ signed(entry.totalModifier) }}</span>
+            <span>
+              <span class="opacity-60">{{ entry.roll.value }} →</span>
+              <span class="font-semibold">{{ entry.modifiedRoll }}</span>
+            </span>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</aside>

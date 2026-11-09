@@ -58,6 +58,10 @@
                 {
                   "replace": "src/app/game/sheet/sheet.ts",
                   "with": "src/app/game/warhammer/sheet/sheet.ts"
+                },
+                {
+                  "replace": "src/app/game/game-layout/dice-sidebar/dice-sidebar.ts",
+                  "with": "src/app/game/warhammer/dice-sidebar/dice-sidebar.ts"
                 }
               ]
             },
