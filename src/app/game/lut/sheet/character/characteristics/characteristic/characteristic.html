@@ -8,6 +8,7 @@
   class="text-center"
   [value]="characteristicValue().dices"
   valueClass="text-center font-semibold"
+  inputClass="w-full"
   [showAffordance]="false"
   (valueUpdate)="onFieldUpdate('dices', $event)"
 >
@@ -20,6 +21,7 @@
   [value]="characteristicValue().modifier"
   [displayValue]="modifierText()"
   valueClass="text-center font-semibold"
+  inputClass="w-full"
   [showAffordance]="false"
   (valueUpdate)="onFieldUpdate('modifier', $event)"
 />
