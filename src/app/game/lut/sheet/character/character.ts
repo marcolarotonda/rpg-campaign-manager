@@ -8,7 +8,7 @@ import { Characteristics } from './characteristics/characteristics';
 import { Stats } from './stats/stats';
 import { Abilities } from './abilities/abilities';
 import { Equipment } from './equipment/equipment';
-import { CharacterDelete } from './character-delete/character-delete';
+import { CharacterDelete } from '@game/shared/character-delete/character-delete';
 import { gameConfig } from '@game/game.config';
 
 @Component({
