@@ -53,6 +53,7 @@ export class Sheet {
   isLoadingAvailableTalents = signal(false);
   isAddingTalent = signal(false);
   talentErrorMessage = signal('');
+  isDeletingCharacter = signal(false);
 
   constructor() {
     this.loadSheet();
@@ -316,6 +317,38 @@ export class Sheet {
         ),
       error: () => this.talentErrorMessage.set('Impossibile rimuovere il talento.'),
     });
+  }
+
+  onCharacterDelete() {
+    this.isDeletingCharacter.set(true);
+    this.errorMessage.set('');
+
+    this.sheetService.deleteCharacter().subscribe({
+      next: () => {
+        this.isDeletingCharacter.set(false);
+        this.resetCharacterState();
+        // same state as a user without a character: the creation wizard
+        this.characterNotFound.set(true);
+        this.loadCreationData();
+      },
+      error: () => {
+        this.isDeletingCharacter.set(false);
+        this.errorMessage.set('Impossibile eliminare il personaggio.');
+      },
+    });
+  }
+
+  /** Drops everything tied to the deleted character, so the next one starts clean. */
+  private resetCharacterState() {
+    this.character.set(null);
+    this.career.set(null);
+    this.creationErrorMessage.set('');
+    this.availableAbilities.set(null);
+    this.abilityErrorMessage.set('');
+    this.characteristicErrorMessage.set('');
+    this.statsErrorMessage.set('');
+    this.availableTalents.set(null);
+    this.talentErrorMessage.set('');
   }
 
   /** Reloads the sheet in place, without the loading state of the first load. */

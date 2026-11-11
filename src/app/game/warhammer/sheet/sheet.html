@@ -50,6 +50,8 @@
       (talentAdd)="onTalentAdd($event)"
       (talentRemove)="onTalentRemove($event)"
       (talentAdvancementUpdate)="onTalentAdvancementUpdate($event)"
+      [isDeletingCharacter]="isDeletingCharacter()"
+      (characterDelete)="onCharacterDelete()"
     />
   }
 </div>

@@ -67,6 +67,10 @@ export class SheetService {
     return this.http.delete<Message>(`${this.apiUrl}/characters/talents/${specializationId}`);
   }
 
+  deleteCharacter() {
+    return this.http.delete<Message>(`${this.apiUrl}/characters`);
+  }
+
   updateStats(body: UpdateCharacterStatsBody) {
     return this.http.patch<Message>(`${this.apiUrl}/characters`, body);
   }

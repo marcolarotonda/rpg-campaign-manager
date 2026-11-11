@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { gameConfig } from '@game/game.config';
+import { CharacterDelete } from '@game/shared/character-delete/character-delete';
 import {
   AbilityAdvancementUpdate,
   AvailableAbility,
@@ -19,7 +20,7 @@ import { Talents } from './talents/talents';
 
 @Component({
   selector: 'app-character',
-  imports: [Header, Characteristics, SecondaryStats, Resources, Abilities, Talents],
+  imports: [Header, Characteristics, SecondaryStats, Resources, Abilities, Talents, CharacterDelete],
   templateUrl: './character.html',
   styleUrl: './character.css',
 })
@@ -36,6 +37,7 @@ export class CharacterComponent {
   isLoadingAvailableTalents = input(false);
   isAddingTalent = input(false);
   talentErrorMessage = input('');
+  isDeletingCharacter = input(false);
 
   availableAbilitiesRequest = output<void>();
   abilityAdd = output<number>();
@@ -47,6 +49,7 @@ export class CharacterComponent {
   talentAdd = output<number>();
   talentRemove = output<number>();
   talentAdvancementUpdate = output<TalentAdvancementUpdate>();
+  characterDelete = output<void>();
 
   /**
    * Split as on the official sheet: basic abilities in their generic form on one side; advanced

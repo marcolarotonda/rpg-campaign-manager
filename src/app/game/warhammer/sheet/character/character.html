@@ -57,4 +57,9 @@
     (talentRemove)="talentRemove.emit($event)"
     (talentAdvancementUpdate)="talentAdvancementUpdate.emit($event)"
   />
+
+  <app-character-delete
+    [isDeleting]="isDeletingCharacter()"
+    (deleteConfirm)="characterDelete.emit()"
+  />
 </div>
