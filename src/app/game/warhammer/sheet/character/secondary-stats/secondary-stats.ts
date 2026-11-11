@@ -1,7 +1,11 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
+import { FateIcon } from '@game/shared/icons/fate-icon/fate-icon';
+import { FortuneIcon } from '@game/shared/icons/fortune-icon/fortune-icon';
 import { HealthIcon } from '@game/shared/icons/health-icon/health-icon';
+import { ResilienceIcon } from '@game/shared/icons/resilience-icon/resilience-icon';
+import { ResolveIcon } from '@game/shared/icons/resolve-icon/resolve-icon';
 import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import {
   Character,
@@ -13,7 +17,16 @@ type Stat = { field: CharacterStatField; value: number };
 
 @Component({
   selector: 'app-secondary-stats',
-  imports: [OrnateBox, HealthIcon, EditableNumber, NgTemplateOutlet],
+  imports: [
+    OrnateBox,
+    HealthIcon,
+    FateIcon,
+    FortuneIcon,
+    ResilienceIcon,
+    ResolveIcon,
+    EditableNumber,
+    NgTemplateOutlet,
+  ],
   templateUrl: './secondary-stats.html',
   styleUrl: './secondary-stats.css',
 })
@@ -22,28 +35,50 @@ export class SecondaryStats {
 
   statsUpdate = output<UpdateCharacterStatsBody>();
 
-  /** Pools shown as "current / max", each with the spendable points it refills (Fato → Fortuna). */
-  pairs = computed(() => {
+  /**
+   * The pools shown as "current / max", one per row with its gauge. Fortuna is refilled by
+   * Fato and Risolutezza by Resilienza: each pair shares a color.
+   */
+  pools = computed(() => {
     const c = this.character();
     const stat = (field: CharacterStatField): Stat => ({ field, value: c[field] });
     return [
       {
-        label: 'Fato',
-        current: stat('fateCurrent'),
-        max: stat('fateMax'),
-        subLabel: 'Fortuna',
-        subCurrent: stat('fortuneCurrent'),
-        subMax: stat('fortuneMax'),
+        icon: 'health',
+        label: 'Ferite',
+        progressClass: 'progress-error',
+        current: stat('healthCurrent'),
+        max: stat('healthMax'),
       },
       {
+        icon: 'fate',
+        label: 'Fato',
+        progressClass: 'progress-accent',
+        current: stat('fateCurrent'),
+        max: stat('fateMax'),
+      },
+      {
+        icon: 'fortune',
+        label: 'Fortuna',
+        progressClass: 'progress-accent',
+        current: stat('fortuneCurrent'),
+        max: stat('fortuneMax'),
+      },
+      {
+        icon: 'resilience',
         label: 'Resilienza',
+        progressClass: 'progress-info',
         current: stat('resilienceCurrent'),
         max: stat('resilienceMax'),
-        subLabel: 'Risolutezza',
-        subCurrent: stat('resolveCurrent'),
-        subMax: stat('resolveMax'),
       },
-    ];
+      {
+        icon: 'resolve',
+        label: 'Risolutezza',
+        progressClass: 'progress-info',
+        current: stat('resolveCurrent'),
+        max: stat('resolveMax'),
+      },
+    ] as const;
   });
 
   /** Camminare and Correre follow from Movimento: only the latter is editable. */

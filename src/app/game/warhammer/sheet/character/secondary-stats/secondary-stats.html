@@ -1,50 +1,40 @@
 <app-ornate-box boxClass="p-4 pt-6">
   @let c = character();
 
-  <div class="flex items-center gap-3">
-    <app-health-icon sizeClass="w-7 h-7 shrink-0" />
-    <span class="text-sm uppercase tracking-wide opacity-70 w-20 shrink-0">Ferite</span>
-    <progress
-      class="progress progress-error flex-1"
-      [value]="c.healthCurrent"
-      [max]="c.healthMax"
-    ></progress>
-    <span class="font-semibold shrink-0 text-right whitespace-nowrap">
-      <ng-container
-        *ngTemplateOutlet="
-          number;
-          context: { $implicit: { field: 'healthCurrent', value: c.healthCurrent } }
-        "
-      />
-      /
-      <ng-container
-        *ngTemplateOutlet="
-          number;
-          context: { $implicit: { field: 'healthMax', value: c.healthMax } }
-        "
-      />
-    </span>
-  </div>
-
-  <div class="grid grid-cols-2 gap-4 mt-4 pt-3 border-t border-dotted border-base-300">
-    @for (pair of pairs(); track pair.label) {
-      <div>
-        <div class="flex justify-between">
-          <span class="text-sm uppercase tracking-wide opacity-70">{{ pair.label }}</span>
-          <span class="font-semibold whitespace-nowrap">
-            <ng-container *ngTemplateOutlet="number; context: { $implicit: pair.current }" />
-            /
-            <ng-container *ngTemplateOutlet="number; context: { $implicit: pair.max }" />
-          </span>
-        </div>
-        <div class="flex justify-between">
-          <span class="text-sm uppercase tracking-wide opacity-70">{{ pair.subLabel }}</span>
-          <span class="font-semibold whitespace-nowrap">
-            <ng-container *ngTemplateOutlet="number; context: { $implicit: pair.subCurrent }" />
-            /
-            <ng-container *ngTemplateOutlet="number; context: { $implicit: pair.subMax }" />
-          </span>
-        </div>
+  <div class="flex flex-col gap-2">
+    @for (pool of pools(); track pool.label) {
+      <div class="flex items-center gap-3">
+        @switch (pool.icon) {
+          @case ('health') {
+            <app-health-icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('fate') {
+            <app-fate-icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('fortune') {
+            <app-fortune-icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('resilience') {
+            <app-resilience-icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('resolve') {
+            <app-resolve-icon sizeClass="w-7 h-7 shrink-0" />
+          }
+        }
+        <span class="text-sm uppercase tracking-wide opacity-70 w-28 shrink-0">{{
+          pool.label
+        }}</span>
+        <progress
+          class="progress flex-1"
+          [class]="pool.progressClass"
+          [value]="pool.current.value"
+          [max]="pool.max.value"
+        ></progress>
+        <span class="font-semibold shrink-0 text-right whitespace-nowrap">
+          <ng-container *ngTemplateOutlet="number; context: { $implicit: pool.current }" />
+          /
+          <ng-container *ngTemplateOutlet="number; context: { $implicit: pool.max }" />
+        </span>
       </div>
     }
   </div>
