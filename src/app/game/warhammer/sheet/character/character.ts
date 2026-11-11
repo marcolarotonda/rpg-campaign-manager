@@ -20,7 +20,15 @@ import { Talents } from './talents/talents';
 
 @Component({
   selector: 'app-character',
-  imports: [Header, Characteristics, SecondaryStats, Resources, Abilities, Talents, CharacterDelete],
+  imports: [
+    Header,
+    Characteristics,
+    SecondaryStats,
+    Resources,
+    Abilities,
+    Talents,
+    CharacterDelete,
+  ],
   templateUrl: './character.html',
   styleUrl: './character.css',
 })

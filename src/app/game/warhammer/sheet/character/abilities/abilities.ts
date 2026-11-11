@@ -47,4 +47,15 @@ export class Abilities {
       value: a.value,
     })),
   );
+
+  /**
+   * The rows split in two columns, filled top to bottom (first half on the left): the list
+   * reads in order going down the left column and then the right one. On narrow screens the
+   * two columns stack back into a single list.
+   */
+  columns = computed(() => {
+    const rows = this.rows();
+    const half = Math.ceil(rows.length / 2);
+    return [rows.slice(0, half), rows.slice(half)].filter((column) => column.length > 0);
+  });
 }

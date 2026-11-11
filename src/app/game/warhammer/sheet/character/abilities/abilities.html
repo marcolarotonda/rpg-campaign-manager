@@ -4,56 +4,68 @@
   @if (rows().length === 0) {
     <p class="text-base opacity-60 italic">Nessuna abilità.</p>
   } @else {
-    <table class="w-full text-base">
-      <thead>
-        <tr class="text-xs uppercase tracking-wide opacity-70 border-b border-base-content/20">
-          <th class="text-left font-normal pb-1">Abilità</th>
-          <th class="text-left font-normal pb-1">Car.</th>
-          <th class="w-12 text-center font-normal pb-1">Av.</th>
-          <th class="w-12 text-center font-normal pb-1">Val.</th>
-          @if (canEdit()) {
-            <th class="w-10 pb-1"><span class="sr-only">Rimuovi</span></th>
-          }
-        </tr>
-      </thead>
-      <tbody>
-        @for (row of rows(); track row.id) {
-          <tr class="border-b border-dotted border-base-300 last:border-0">
-            <td class="py-1">{{ row.name }}</td>
-            <td class="py-1 text-sm opacity-70">{{ row.characteristic }}</td>
-            <td class="py-1 text-center opacity-70">
-              @if (row.groupGeneric) {
-                <!-- advances in a group go to a specialization (rulebook p. 118) -->
-                <span
-                  class="cursor-help"
-                  title="Abilità di gruppo: gli avanzamenti vanno assegnati a una specializzazione"
-                  >–</span
-                >
-              } @else {
-                <app-editable-number
-                  [value]="row.advancement"
-                  valueClass="w-full text-center"
-                  [showAffordance]="false"
-                  [min]="0"
-                  (valueUpdate)="
-                    abilityAdvancementUpdate.emit({ specializationId: row.id, advancement: $event })
-                  "
-                />
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+      @for (column of columns(); track $index; let first = $first, last = $last) {
+        <table class="w-full text-base self-start">
+          <!-- the second header would repeat mid-list once the columns stack -->
+          <thead [class.hidden]="!first" class="md:table-header-group">
+            <tr class="text-xs uppercase tracking-wide opacity-70 border-b border-base-content/20">
+              <th class="text-left font-normal pb-1">Abilità</th>
+              <th class="text-left font-normal pb-1">Car.</th>
+              <th class="w-12 text-center font-normal pb-1">Av.</th>
+              <th class="w-12 text-center font-normal pb-1">Val.</th>
+              @if (canEdit()) {
+                <th class="w-10 pb-1"><span class="sr-only">Rimuovi</span></th>
               }
-            </td>
-            <td class="py-1 text-center font-semibold">{{ row.value }}</td>
-            @if (canEdit()) {
-              <td class="py-1 text-right whitespace-nowrap">
-                <app-confirm-delete
-                  label="Rimuovi abilità"
-                  (confirmed)="abilityRemove.emit(row.id)"
-                />
-              </td>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of column; track row.id) {
+              <!-- stacked, only the very last row of the list drops its border -->
+              <tr
+                class="border-b border-dotted border-base-300"
+                [class]="last ? 'last:border-0' : 'md:last:border-0'"
+              >
+                <td class="py-1">{{ row.name }}</td>
+                <td class="py-1 text-sm opacity-70">{{ row.characteristic }}</td>
+                <td class="py-1 text-center opacity-70">
+                  @if (row.groupGeneric) {
+                    <!-- advances in a group go to a specialization (rulebook p. 118) -->
+                    <span
+                      class="cursor-help"
+                      title="Abilità di gruppo: gli avanzamenti vanno assegnati a una specializzazione"
+                      >–</span
+                    >
+                  } @else {
+                    <app-editable-number
+                      [value]="row.advancement"
+                      valueClass="w-full text-center"
+                      [showAffordance]="false"
+                      [min]="0"
+                      (valueUpdate)="
+                        abilityAdvancementUpdate.emit({
+                          specializationId: row.id,
+                          advancement: $event,
+                        })
+                      "
+                    />
+                  }
+                </td>
+                <td class="py-1 text-center font-semibold">{{ row.value }}</td>
+                @if (canEdit()) {
+                  <td class="py-1 text-right whitespace-nowrap">
+                    <app-confirm-delete
+                      label="Rimuovi abilità"
+                      (confirmed)="abilityRemove.emit(row.id)"
+                    />
+                  </td>
+                }
+              </tr>
             }
-          </tr>
-        }
-      </tbody>
-    </table>
+          </tbody>
+        </table>
+      }
+    </div>
   }
 
   @if (canEdit()) {

@@ -22,7 +22,7 @@
     </div>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+  <div class="flex flex-col gap-6">
     <app-abilities
       heading="Abilità Base"
       [abilities]="basicAbilities()"
@@ -41,7 +41,7 @@
       (abilityAdvancementUpdate)="abilityAdvancementUpdate.emit($event)"
     />
     @if (abilityErrorMessage()) {
-      <p class="md:col-span-2 text-sm text-error -mt-3">{{ abilityErrorMessage() }}</p>
+      <p class="text-sm text-error -mt-3">{{ abilityErrorMessage() }}</p>
     }
   </div>
 
