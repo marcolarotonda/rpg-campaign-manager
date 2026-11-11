@@ -1,21 +1,22 @@
-<app-ornate-box boxClass="p-4 pt-6">
-  <!-- one row per denomination -->
-  <ul class="flex flex-col gap-2">
-    @for (item of money(); track item.field) {
-      <li class="flex items-center gap-3">
-        <app-coin-icon [metal]="item.metal" sizeClass="w-7 h-7 shrink-0" />
-        <span class="text-sm uppercase tracking-wide opacity-70 w-28 shrink-0">{{
-          item.label
-        }}</span>
-        <app-editable-number
-          class="ml-auto"
-          [value]="item.value"
-          valueClass="w-16 text-right font-semibold"
-          [showAffordance]="false"
-          [min]="0"
-          (valueUpdate)="onUpdate(item.field, $event)"
-        />
-      </li>
-    }
-  </ul>
-</app-ornate-box>
+<!-- a card of the Statistiche box: heading, then one row per denomination -->
+<div class="h-full rounded-sm border border-base-300 p-3 flex flex-col gap-1">
+  <div class="flex items-center gap-2 mb-1">
+    <app-purse-icon sizeClass="w-6 h-6 shrink-0" />
+    <span class="text-sm uppercase tracking-wide text-primary">Monete</span>
+  </div>
+  @for (item of money(); track item.field) {
+    <div class="flex items-center justify-between gap-2">
+      <span class="flex items-center gap-2 text-sm">
+        <app-coin-icon [metal]="item.metal" sizeClass="w-4 h-4 shrink-0" />
+        <span class="opacity-70">{{ item.label }}</span>
+      </span>
+      <app-editable-number
+        [value]="item.value"
+        valueClass="w-16 text-right font-semibold text-base"
+        [showAffordance]="false"
+        [min]="0"
+        (valueUpdate)="onUpdate(item.field, $event)"
+      />
+    </div>
+  }
+</div>

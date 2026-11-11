@@ -1,7 +1,7 @@
 import { Component, computed, input, output } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { CoinIcon } from '@game/shared/icons/coin-icon/coin-icon';
-import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
+import { PurseIcon } from '@game/shared/icons/purse-icon/purse-icon';
 import {
   Character,
   CharacterStatField,
@@ -10,8 +10,10 @@ import {
 
 @Component({
   selector: 'app-money',
-  imports: [OrnateBox, CoinIcon, EditableNumber],
+  imports: [CoinIcon, PurseIcon, EditableNumber],
   templateUrl: './money.html',
+  // a section of the Statistiche box: no box of its own
+  host: { class: 'block' },
   styleUrl: './money.css',
 })
 export class Money {
@@ -23,7 +25,13 @@ export class Money {
     const c = this.character();
     return [
       { field: 'moneyGold', label: 'Corone', metal: 'gold', value: c.moneyGold },
-      { field: 'moneySilver', label: 'Scellini', metal: 'silver', value: c.moneySilver },
+      {
+        field: 'moneySilver',
+        label: 'Scellini',
+
+        metal: 'silver',
+        value: c.moneySilver,
+      },
       { field: 'moneyCopper', label: 'Penny', metal: 'bronze', value: c.moneyCopper },
     ] as const;
   });

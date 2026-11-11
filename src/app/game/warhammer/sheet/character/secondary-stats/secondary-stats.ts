@@ -5,7 +5,6 @@ import { FortuneIcon } from '@game/shared/icons/fortune-icon/fortune-icon';
 import { HealthIcon } from '@game/shared/icons/health-icon/health-icon';
 import { ResilienceIcon } from '@game/shared/icons/resilience-icon/resilience-icon';
 import { ResolveIcon } from '@game/shared/icons/resolve-icon/resolve-icon';
-import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import {
   Character,
   CharacterStatField,
@@ -16,8 +15,10 @@ type Stat = { field: CharacterStatField; value: number };
 
 @Component({
   selector: 'app-secondary-stats',
-  imports: [OrnateBox, HealthIcon, FateIcon, FortuneIcon, ResilienceIcon, ResolveIcon, GaugeStat],
+  imports: [HealthIcon, FateIcon, FortuneIcon, ResilienceIcon, ResolveIcon, GaugeStat],
   templateUrl: './secondary-stats.html',
+  // a section of the Statistiche box: no box of its own
+  host: { class: 'block' },
   styleUrl: './secondary-stats.css',
 })
 export class SecondaryStats {

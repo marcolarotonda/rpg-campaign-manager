@@ -6,28 +6,31 @@
 
   <app-header [character]="character()" />
 
-  <!-- the columns stretch to the same height: whichever is shorter (the characteristics or the
-       pools box) grows to absorb the difference -->
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <div class="flex flex-col">
-      <app-characteristics
-        [characteristics]="character().characteristics"
-        [errorMessage]="characteristicErrorMessage()"
-        (characteristicUpdate)="characteristicUpdate.emit($event)"
-      />
-    </div>
-
-    <div class="flex flex-col gap-6">
-      <app-secondary-stats [character]="character()" (statsUpdate)="statsUpdate.emit($event)" />
+  <!-- one box per row, full width: folding a box frees its whole row -->
+  <app-characteristics
+    [characteristics]="character().characteristics"
+    [errorMessage]="characteristicErrorMessage()"
+    (characteristicUpdate)="characteristicUpdate.emit($event)"
+  />
+  <!--
+    one collapsible box for the stats: the sliders, then three cards. Open it has no title (only
+    the toggle); folded it shows the name, or nothing would tell what it holds.
+  -->
+  <app-ornate-box collapsible [(collapsed)]="statsCollapsed" boxClass="p-4 pt-6">
+    <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">
+      <span [class.sr-only]="!statsCollapsed()">Statistiche</span>
+    </h3>
+    <app-secondary-stats [character]="character()" (statsUpdate)="statsUpdate.emit($event)" />
+    <!-- below the sliders, three cards side by side (stacked on narrow screens) -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
       <app-money [character]="character()" (statsUpdate)="statsUpdate.emit($event)" />
       <app-movement [character]="character()" (statsUpdate)="statsUpdate.emit($event)" />
-      @if (statsErrorMessage()) {
-        <p class="text-sm text-error">{{ statsErrorMessage() }}</p>
-      }
+      <app-experience [character]="character()" (statsUpdate)="statsUpdate.emit($event)" />
     </div>
-  </div>
-
-  <app-experience [character]="character()" (statsUpdate)="statsUpdate.emit($event)" />
+    @if (statsErrorMessage()) {
+      <p class="text-sm text-error mt-2">{{ statsErrorMessage() }}</p>
+    }
+  </app-ornate-box>
 
   <div class="flex flex-col gap-6">
     <app-abilities

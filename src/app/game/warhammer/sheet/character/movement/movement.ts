@@ -1,13 +1,14 @@
 import { Component, computed, input, output } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { MovementIcon } from '@game/shared/icons/movement-icon/movement-icon';
-import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { Character, UpdateCharacterStatsBody } from '@game/warhammer/sheet/sheet.types';
 
 @Component({
   selector: 'app-movement',
-  imports: [OrnateBox, EditableNumber, MovementIcon],
+  imports: [EditableNumber, MovementIcon],
   templateUrl: './movement.html',
+  // a section of the Statistiche box: no box of its own
+  host: { class: 'block' },
   styleUrl: './movement.css',
 })
 export class Movement {

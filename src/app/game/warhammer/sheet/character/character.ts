@@ -1,5 +1,6 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { gameConfig } from '@game/game.config';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { CharacterDelete } from '@game/shared/character-delete/character-delete';
 import {
   AbilityAdvancementUpdate,
@@ -36,6 +37,7 @@ import { Weapons } from './weapons/weapons';
 @Component({
   selector: 'app-character',
   imports: [
+    OrnateBox,
     Header,
     Characteristics,
     Experience,
@@ -54,6 +56,8 @@ import { Weapons } from './weapons/weapons';
 })
 export class CharacterComponent {
   readonly gameConfig = gameConfig;
+  /** whether the Statistiche box is folded: its name only shows then */
+  statsCollapsed = signal(false);
   character = input.required<Character>();
   availableAbilities = input<AvailableAbility[] | null>(null);
   isLoadingAvailableAbilities = input(false);

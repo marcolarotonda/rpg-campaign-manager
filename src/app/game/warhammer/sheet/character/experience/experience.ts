@@ -1,13 +1,14 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { ExpIcon } from '@game/shared/icons/exp-icon/exp-icon';
-import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { Character, UpdateCharacterStatsBody } from '@game/warhammer/sheet/sheet.types';
 
 @Component({
   selector: 'app-experience',
-  imports: [OrnateBox, ExpIcon, EditableNumber],
+  imports: [ExpIcon, EditableNumber],
   templateUrl: './experience.html',
+  // a section of the Statistiche box: no box of its own
+  host: { class: 'block' },
   styleUrl: './experience.css',
 })
 export class Experience {

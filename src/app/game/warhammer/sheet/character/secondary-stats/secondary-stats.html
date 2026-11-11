@@ -1,37 +1,34 @@
-<!-- grows to fill its column when it is the shorter one, spreading the rows -->
-<app-ornate-box boxClass="p-4 pt-6 flex-1 flex flex-col">
-  <div class="flex-1 flex flex-col justify-around gap-2">
-    @for (pool of pools(); track pool.label) {
-      <!-- drag the slider or type the numbers, as for health and mana in LUT -->
-      <app-gauge-stat
-        [label]="pool.label"
-        [current]="pool.current.value"
-        [max]="pool.max.value"
-        [rangeColorClass]="pool.rangeClass"
-        labelClass="w-28"
-        [showAffordance]="false"
-        [min]="0"
-        (currentUpdate)="onUpdate(pool.current.field, $event)"
-        (maxUpdate)="onUpdate(pool.max.field, $event)"
-      >
-        @switch (pool.icon) {
-          @case ('health') {
-            <app-health-icon icon sizeClass="w-7 h-7 shrink-0" />
-          }
-          @case ('fate') {
-            <app-fate-icon icon sizeClass="w-7 h-7 shrink-0" />
-          }
-          @case ('fortune') {
-            <app-fortune-icon icon sizeClass="w-7 h-7 shrink-0" />
-          }
-          @case ('resilience') {
-            <app-resilience-icon icon sizeClass="w-7 h-7 shrink-0" />
-          }
-          @case ('resolve') {
-            <app-resolve-icon icon sizeClass="w-7 h-7 shrink-0" />
-          }
+<div class="flex flex-col gap-2">
+  @for (pool of pools(); track pool.label) {
+    <!-- drag the slider or type the numbers, as for health and mana in LUT -->
+    <app-gauge-stat
+      [label]="pool.label"
+      [current]="pool.current.value"
+      [max]="pool.max.value"
+      [rangeColorClass]="pool.rangeClass"
+      labelClass="w-28"
+      [showAffordance]="false"
+      [min]="0"
+      (currentUpdate)="onUpdate(pool.current.field, $event)"
+      (maxUpdate)="onUpdate(pool.max.field, $event)"
+    >
+      @switch (pool.icon) {
+        @case ('health') {
+          <app-health-icon icon sizeClass="w-7 h-7 shrink-0" />
         }
-      </app-gauge-stat>
-    }
-  </div>
-</app-ornate-box>
+        @case ('fate') {
+          <app-fate-icon icon sizeClass="w-7 h-7 shrink-0" />
+        }
+        @case ('fortune') {
+          <app-fortune-icon icon sizeClass="w-7 h-7 shrink-0" />
+        }
+        @case ('resilience') {
+          <app-resilience-icon icon sizeClass="w-7 h-7 shrink-0" />
+        }
+        @case ('resolve') {
+          <app-resolve-icon icon sizeClass="w-7 h-7 shrink-0" />
+        }
+      }
+    </app-gauge-stat>
+  }
+</div>

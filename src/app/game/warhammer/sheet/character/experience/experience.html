@@ -1,50 +1,48 @@
-<app-ornate-box boxClass="p-4 pt-6 flex flex-col gap-2">
-  <!-- a single row; on narrow screens the values wrap below the label -->
-  <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-    <div class="flex items-center gap-3">
-      <app-exp-icon sizeClass="w-7 h-7 shrink-0" />
-      <span class="text-sm uppercase tracking-wide opacity-70 w-28 shrink-0">Esperienza</span>
-    </div>
-    <ul class="grid grid-cols-4 gap-1 flex-1 min-w-64 text-center">
-      <li class="flex flex-col">
-        <app-editable-number
-          [value]="character().expActual"
-          valueClass="w-full text-center font-semibold"
-          [showAffordance]="false"
-          [min]="0"
-          (valueUpdate)="onCurrentExperienceUpdate($event)"
-        />
-        <span class="text-xs opacity-70 leading-tight">Attuali</span>
-      </li>
-      <li class="flex flex-col">
-        <app-editable-number
-          [value]="character().expSpent"
-          valueClass="w-full text-center font-semibold"
-          [showAffordance]="false"
-          [min]="0"
-          (valueUpdate)="onSpentExperienceUpdate($event)"
-        />
-        <span class="text-xs opacity-70 leading-tight">Spesi</span>
-      </li>
-      <li class="flex flex-col" title="Attuali + Spesi">
-        <span class="font-semibold">{{ totalExperience() }}</span>
-        <span class="text-xs opacity-70 leading-tight">Totali</span>
-      </li>
-      <!-- not experience: set apart by a separator -->
-      <li class="flex flex-col border-l border-dotted border-base-300">
-        <app-editable-number
-          [value]="character().extraPoints"
-          valueClass="w-full text-center font-semibold"
-          [showAffordance]="false"
-          [min]="0"
-          (valueUpdate)="statsUpdate.emit({ extraPoints: $event })"
-        />
-        <span class="text-xs opacity-70 leading-tight">Punti Extra</span>
-      </li>
-    </ul>
+<!-- a card of the Statistiche box: experience, then the extra points apart -->
+<div class="h-full rounded-sm border border-base-300 p-3 flex flex-col gap-1">
+  <div class="flex items-center gap-2 mb-1">
+    <app-exp-icon sizeClass="w-6 h-6 shrink-0" />
+    <span class="text-sm uppercase tracking-wide text-primary">Esperienza</span>
+  </div>
+  <div class="flex items-center justify-between gap-2">
+    <span class="text-sm opacity-70">Attuali</span>
+    <app-editable-number
+      [value]="character().expActual"
+      valueClass="w-16 text-right font-semibold text-base"
+      [showAffordance]="false"
+      [min]="0"
+      (valueUpdate)="onCurrentExperienceUpdate($event)"
+    />
+  </div>
+  <div class="flex items-center justify-between gap-2">
+    <span class="text-sm opacity-70">Spesi</span>
+    <app-editable-number
+      [value]="character().expSpent"
+      valueClass="w-16 text-right font-semibold text-base"
+      [showAffordance]="false"
+      [min]="0"
+      (valueUpdate)="onSpentExperienceUpdate($event)"
+    />
+  </div>
+  <div class="flex items-center justify-between gap-2" title="Attuali + Spesi">
+    <span class="text-sm opacity-70">Totali</span>
+    <span class="w-16 text-right font-semibold">{{ totalExperience() }}</span>
   </div>
 
   @if (experienceError()) {
     <p class="text-sm text-error">{{ experienceError() }}</p>
   }
-</app-ornate-box>
+
+  <div
+    class="flex items-center justify-between gap-2 mt-1 pt-1 border-t border-dotted border-base-300"
+  >
+    <span class="text-sm opacity-70">Punti Extra</span>
+    <app-editable-number
+      [value]="character().extraPoints"
+      valueClass="w-16 text-right font-semibold text-base"
+      [showAffordance]="false"
+      [min]="0"
+      (valueUpdate)="statsUpdate.emit({ extraPoints: $event })"
+    />
+  </div>
+</div>

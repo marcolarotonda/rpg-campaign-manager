@@ -1,4 +1,4 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { CharacterCharacteristic, CharacteristicUpdate } from '@game/warhammer/sheet/sheet.types';
@@ -16,13 +16,6 @@ export class Characteristics {
 
   characteristicUpdate = output<CharacteristicUpdate>();
 
-  collapsed = signal(false);
-  /**
-   * Expanded, the box grows to the height of its column (the rows spread out); folded, it keeps
-   * the height of its title instead of turning into a tall empty box.
-   */
-  boxClass = computed(() => (this.collapsed() ? 'p-4 pt-6' : 'p-4 pt-6 flex-1 flex flex-col'));
-
   rows = computed(() =>
     this.characteristics().map((c) => ({
       id: c.id,
@@ -33,6 +26,16 @@ export class Characteristics {
       bonus: bonus(c),
     })),
   );
+
+  /**
+   * The rows split in two columns, filled top to bottom (first half on the left), as the
+   * abilities; on narrow screens they stack back into one list.
+   */
+  columns = computed(() => {
+    const rows = this.rows();
+    const half = Math.ceil(rows.length / 2);
+    return [rows.slice(0, half), rows.slice(half)].filter((column) => column.length > 0);
+  });
 
   onValueUpdate(characteristicId: number, value: number) {
     this.characteristicUpdate.emit({ characteristicId, value });
