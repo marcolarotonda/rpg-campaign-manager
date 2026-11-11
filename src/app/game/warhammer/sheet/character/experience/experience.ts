@@ -1,21 +1,16 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { ExpIcon } from '@game/shared/icons/exp-icon/exp-icon';
-import { CoinIcon } from '@game/shared/icons/coin-icon/coin-icon';
 import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
-import {
-  Character,
-  CharacterStatField,
-  UpdateCharacterStatsBody,
-} from '@game/warhammer/sheet/sheet.types';
+import { Character, UpdateCharacterStatsBody } from '@game/warhammer/sheet/sheet.types';
 
 @Component({
-  selector: 'app-resources',
-  imports: [OrnateBox, ExpIcon, CoinIcon, EditableNumber],
-  templateUrl: './resources.html',
-  styleUrl: './resources.css',
+  selector: 'app-experience',
+  imports: [OrnateBox, ExpIcon, EditableNumber],
+  templateUrl: './experience.html',
+  styleUrl: './experience.css',
 })
-export class Resources {
+export class Experience {
   character = input.required<Character>();
 
   statsUpdate = output<UpdateCharacterStatsBody>();
@@ -27,19 +22,6 @@ export class Resources {
   });
 
   experienceError = signal('');
-
-  money = computed(() => {
-    const c = this.character();
-    return [
-      { field: 'moneyGold', label: 'Corone', metal: 'gold', value: c.moneyGold },
-      { field: 'moneySilver', label: 'Scellini', metal: 'silver', value: c.moneySilver },
-      { field: 'moneyCopper', label: 'Penny', metal: 'bronze', value: c.moneyCopper },
-    ] as const;
-  });
-
-  onUpdate(field: CharacterStatField, value: number) {
-    this.statsUpdate.emit({ [field]: value });
-  }
 
   /** Editing the current experience changes the total (e.g. the GM awards PE). */
   onCurrentExperienceUpdate(expActual: number) {

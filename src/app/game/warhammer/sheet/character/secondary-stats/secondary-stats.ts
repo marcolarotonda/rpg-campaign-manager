@@ -1,6 +1,5 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
-import { EditableNumber } from '@game/shared/editable-number/editable-number';
+import { GaugeStat } from '@game/shared/gauge-stat/gauge-stat';
 import { FateIcon } from '@game/shared/icons/fate-icon/fate-icon';
 import { FortuneIcon } from '@game/shared/icons/fortune-icon/fortune-icon';
 import { HealthIcon } from '@game/shared/icons/health-icon/health-icon';
@@ -17,16 +16,7 @@ type Stat = { field: CharacterStatField; value: number };
 
 @Component({
   selector: 'app-secondary-stats',
-  imports: [
-    OrnateBox,
-    HealthIcon,
-    FateIcon,
-    FortuneIcon,
-    ResilienceIcon,
-    ResolveIcon,
-    EditableNumber,
-    NgTemplateOutlet,
-  ],
+  imports: [OrnateBox, HealthIcon, FateIcon, FortuneIcon, ResilienceIcon, ResolveIcon, GaugeStat],
   templateUrl: './secondary-stats.html',
   styleUrl: './secondary-stats.css',
 })
@@ -36,7 +26,7 @@ export class SecondaryStats {
   statsUpdate = output<UpdateCharacterStatsBody>();
 
   /**
-   * The pools shown as "current / max", one per row with its gauge. Fortuna is refilled by
+   * The pools shown as "current / max", one per row with a slider. Fortuna is refilled by
    * Fato and Risolutezza by Resilienza: each pair shares a color.
    */
   pools = computed(() => {
@@ -46,48 +36,39 @@ export class SecondaryStats {
       {
         icon: 'health',
         label: 'Ferite',
-        progressClass: 'progress-error',
+        rangeClass: 'range-error',
         current: stat('healthCurrent'),
         max: stat('healthMax'),
       },
       {
         icon: 'fate',
         label: 'Fato',
-        progressClass: 'progress-accent',
+        rangeClass: 'range-accent',
         current: stat('fateCurrent'),
         max: stat('fateMax'),
       },
       {
         icon: 'fortune',
         label: 'Fortuna',
-        progressClass: 'progress-accent',
+        rangeClass: 'range-accent',
         current: stat('fortuneCurrent'),
         max: stat('fortuneMax'),
       },
       {
         icon: 'resilience',
         label: 'Resilienza',
-        progressClass: 'progress-info',
+        rangeClass: 'range-info',
         current: stat('resilienceCurrent'),
         max: stat('resilienceMax'),
       },
       {
         icon: 'resolve',
         label: 'Risolutezza',
-        progressClass: 'progress-info',
+        rangeClass: 'range-info',
         current: stat('resolveCurrent'),
         max: stat('resolveMax'),
       },
     ] as const;
-  });
-
-  /** Camminare and Correre follow from Movimento: only the latter is editable. */
-  movement = computed(() => {
-    const movement = this.character().movement;
-    return [
-      { label: 'Camminare', value: movement * 2 },
-      { label: 'Correre', value: movement * 4 },
-    ];
   });
 
   onUpdate(field: CharacterStatField, value: number) {

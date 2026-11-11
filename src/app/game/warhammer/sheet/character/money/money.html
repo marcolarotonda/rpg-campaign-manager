@@ -1,0 +1,21 @@
+<app-ornate-box boxClass="p-4 pt-6">
+  <!-- one row per denomination -->
+  <ul class="flex flex-col gap-2">
+    @for (item of money(); track item.field) {
+      <li class="flex items-center gap-3">
+        <app-coin-icon [metal]="item.metal" sizeClass="w-7 h-7 shrink-0" />
+        <span class="text-sm uppercase tracking-wide opacity-70 w-28 shrink-0">{{
+          item.label
+        }}</span>
+        <app-editable-number
+          class="ml-auto"
+          [value]="item.value"
+          valueClass="w-16 text-right font-semibold"
+          [showAffordance]="false"
+          [min]="0"
+          (valueUpdate)="onUpdate(item.field, $event)"
+        />
+      </li>
+    }
+  </ul>
+</app-ornate-box>

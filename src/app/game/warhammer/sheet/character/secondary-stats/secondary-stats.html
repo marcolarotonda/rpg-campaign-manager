@@ -1,80 +1,37 @@
-<app-ornate-box boxClass="p-4 pt-6">
-  @let c = character();
-
-  <div class="flex flex-col gap-2">
+<!-- grows to fill its column when it is the shorter one, spreading the rows -->
+<app-ornate-box boxClass="p-4 pt-6 flex-1 flex flex-col">
+  <div class="flex-1 flex flex-col justify-around gap-2">
     @for (pool of pools(); track pool.label) {
-      <div class="flex items-center gap-3">
-        @switch (pool.icon) {
-          @case ('health') {
-            <app-health-icon sizeClass="w-7 h-7 shrink-0" />
-          }
-          @case ('fate') {
-            <app-fate-icon sizeClass="w-7 h-7 shrink-0" />
-          }
-          @case ('fortune') {
-            <app-fortune-icon sizeClass="w-7 h-7 shrink-0" />
-          }
-          @case ('resilience') {
-            <app-resilience-icon sizeClass="w-7 h-7 shrink-0" />
-          }
-          @case ('resolve') {
-            <app-resolve-icon sizeClass="w-7 h-7 shrink-0" />
-          }
-        }
-        <span class="text-sm uppercase tracking-wide opacity-70 w-28 shrink-0">{{
-          pool.label
-        }}</span>
-        <progress
-          class="progress flex-1"
-          [class]="pool.progressClass"
-          [value]="pool.current.value"
-          [max]="pool.max.value"
-        ></progress>
-        <span class="font-semibold shrink-0 text-right whitespace-nowrap">
-          <ng-container *ngTemplateOutlet="number; context: { $implicit: pool.current }" />
-          /
-          <ng-container *ngTemplateOutlet="number; context: { $implicit: pool.max }" />
-        </span>
-      </div>
-    }
-  </div>
-
-  <ul class="grid grid-cols-4 gap-1 text-center mt-4 pt-3 border-t border-dotted border-base-300">
-    <li class="flex flex-col">
-      <app-editable-number
-        [value]="c.movement"
-        valueClass="w-full text-center font-semibold"
-        [showAffordance]="false"
-        [min]="1"
-        (valueUpdate)="onUpdate('movement', $event)"
-      />
-      <span class="text-xs opacity-70 leading-tight">Movimento</span>
-    </li>
-    @for (stat of movement(); track stat.label) {
-      <li class="flex flex-col">
-        <span class="font-semibold">{{ stat.value }}</span>
-        <span class="text-xs opacity-70 leading-tight">{{ stat.label }}</span>
-      </li>
-    }
-    <li class="flex flex-col">
-      <app-editable-number
-        [value]="c.extraPoints"
-        valueClass="w-full text-center font-semibold"
+      <!-- drag the slider or type the numbers, as for health and mana in LUT -->
+      <app-gauge-stat
+        [label]="pool.label"
+        [current]="pool.current.value"
+        [max]="pool.max.value"
+        [rangeColorClass]="pool.rangeClass"
+        labelClass="w-28"
         [showAffordance]="false"
         [min]="0"
-        (valueUpdate)="onUpdate('extraPoints', $event)"
-      />
-      <span class="text-xs opacity-70 leading-tight">Punti Extra</span>
-    </li>
-  </ul>
+        (currentUpdate)="onUpdate(pool.current.field, $event)"
+        (maxUpdate)="onUpdate(pool.max.field, $event)"
+      >
+        @switch (pool.icon) {
+          @case ('health') {
+            <app-health-icon icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('fate') {
+            <app-fate-icon icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('fortune') {
+            <app-fortune-icon icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('resilience') {
+            <app-resilience-icon icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('resolve') {
+            <app-resolve-icon icon sizeClass="w-7 h-7 shrink-0" />
+          }
+        }
+      </app-gauge-stat>
+    }
+  </div>
 </app-ornate-box>
-
-<ng-template #number let-stat>
-  <app-editable-number
-    [value]="stat.value"
-    valueClass="w-8 text-center"
-    [showAffordance]="false"
-    [min]="0"
-    (valueUpdate)="onUpdate(stat.field, $event)"
-  />
-</ng-template>

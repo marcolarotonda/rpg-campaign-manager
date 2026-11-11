@@ -1,4 +1,4 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, signal } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { CharacterCharacteristic, CharacteristicUpdate } from '@game/warhammer/sheet/sheet.types';
@@ -15,6 +15,13 @@ export class Characteristics {
   errorMessage = input('');
 
   characteristicUpdate = output<CharacteristicUpdate>();
+
+  collapsed = signal(false);
+  /**
+   * Expanded, the box grows to the height of its column (the rows spread out); folded, it keeps
+   * the height of its title instead of turning into a tall empty box.
+   */
+  boxClass = computed(() => (this.collapsed() ? 'p-4 pt-6' : 'p-4 pt-6 flex-1 flex flex-col'));
 
   rows = computed(() =>
     this.characteristics().map((c) => ({

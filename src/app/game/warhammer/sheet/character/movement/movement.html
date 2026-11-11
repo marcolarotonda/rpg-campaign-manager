@@ -1,0 +1,25 @@
+<app-ornate-box boxClass="p-4 pt-6">
+  @let c = character();
+
+  <div class="flex items-center gap-3">
+    <app-movement-icon sizeClass="w-7 h-7 shrink-0" />
+    <ul class="grid grid-cols-3 gap-1 flex-1 text-center">
+      <li class="flex flex-col">
+        <app-editable-number
+          [value]="c.movement"
+          valueClass="w-full text-center font-semibold"
+          [showAffordance]="false"
+          [min]="1"
+          (valueUpdate)="statsUpdate.emit({ movement: $event })"
+        />
+        <span class="text-xs opacity-70 leading-tight">Movimento</span>
+      </li>
+      @for (stat of movement(); track stat.label) {
+        <li class="flex flex-col">
+          <span class="font-semibold">{{ stat.value }}</span>
+          <span class="text-xs opacity-70 leading-tight">{{ stat.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</app-ornate-box>

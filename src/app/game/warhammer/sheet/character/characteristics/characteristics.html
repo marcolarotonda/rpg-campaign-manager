@@ -1,7 +1,7 @@
-<app-ornate-box collapsible boxClass="p-4 pt-6">
+<app-ornate-box collapsible [(collapsed)]="collapsed" [boxClass]="boxClass()">
   <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">Caratteristiche</h3>
 
-  <table class="w-full text-base">
+  <table class="w-full text-base flex-1">
     <thead>
       <tr class="text-xs uppercase tracking-wide opacity-70 border-b border-base-content/20">
         <th class="text-left font-normal pb-1">Nome</th>

@@ -14,7 +14,9 @@ import {
 import { Abilities } from './abilities/abilities';
 import { Characteristics } from './characteristics/characteristics';
 import { Header } from './header/header';
-import { Resources } from './resources/resources';
+import { Experience } from './experience/experience';
+import { Money } from './money/money';
+import { Movement } from './movement/movement';
 import { SecondaryStats } from './secondary-stats/secondary-stats';
 import { Talents } from './talents/talents';
 
@@ -23,8 +25,10 @@ import { Talents } from './talents/talents';
   imports: [
     Header,
     Characteristics,
+    Experience,
     SecondaryStats,
-    Resources,
+    Movement,
+    Money,
     Abilities,
     Talents,
     CharacterDelete,
