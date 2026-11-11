@@ -65,6 +65,15 @@
     (talentAdvancementUpdate)="talentAdvancementUpdate.emit($event)"
   />
 
+  <app-items
+    [items]="character().items"
+    [isAdding]="isAddingItem()"
+    [errorMessage]="itemErrorMessage()"
+    (itemAdd)="itemAdd.emit($event)"
+    (itemUpdate)="itemUpdate.emit($event)"
+    (itemRemove)="itemRemove.emit($event)"
+  />
+
   <app-character-delete
     [isDeleting]="isDeletingCharacter()"
     (deleteConfirm)="characterDelete.emit()"

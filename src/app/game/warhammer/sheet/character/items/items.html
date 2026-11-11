@@ -1,0 +1,114 @@
+<app-ornate-box collapsible boxClass="p-4 pt-6">
+  <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">Oggetti</h3>
+
+  @if (items().length === 0) {
+    <p class="text-base opacity-60 italic">Nessun oggetto.</p>
+  } @else {
+    <table class="w-full text-base">
+      <thead>
+        <tr class="text-xs uppercase tracking-wide opacity-70 border-b border-base-content/20">
+          <th class="text-left font-normal pb-1" [attr.aria-sort]="nameAriaSort()">
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 uppercase tracking-wide cursor-pointer rounded-sm px-1 -mx-1 py-0.5 hover:bg-primary/10 hover:text-primary"
+              [class.text-primary]="nameSort() !== null"
+              title="Ordina per nome"
+              (click)="toggleNameSort()"
+            >
+              Nome
+              <app-sort-icon [direction]="nameSort()" sizeClass="w-4 h-4 shrink-0" />
+            </button>
+          </th>
+          <th class="w-20 text-center font-normal pb-1">Quantità</th>
+          <th class="text-right font-normal pb-1">Prezzo</th>
+          <th class="w-10 pb-1"><span class="sr-only">Rimuovi</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of sortedItems(); track item.id) {
+          <tr
+            app-item-row
+            class="border-b border-dotted border-base-300 last:border-0"
+            [item]="item"
+            (itemUpdate)="itemUpdate.emit($event)"
+            (itemRemove)="itemRemove.emit($event)"
+          ></tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  <app-inline-add-panel
+    #panel
+    toggleLabel="+ Aggiungi oggetto"
+    confirmLabel="Aggiungi"
+    [confirmDisabled]="!canConfirm()"
+    (opened)="resetDraft()"
+    (confirmed)="confirmAdd() && panel.close()"
+  >
+    <!-- each input with its column name above: the price parts are the three coins -->
+    <div class="flex flex-wrap items-end gap-2" (keydown.enter)="confirmAdd() && panel.close()">
+      <label class="flex flex-col gap-1 flex-1 min-w-40">
+        <span class="text-xs uppercase tracking-wide opacity-70">Nome</span>
+        <input
+          type="text"
+          class="input input-sm input-bordered w-full"
+          maxlength="256"
+          [(ngModel)]="draftName"
+          appAutoFocus
+        />
+      </label>
+      <label class="flex flex-col gap-1 w-20">
+        <span class="text-xs uppercase tracking-wide opacity-70">Quantità</span>
+        <input
+          type="number"
+          min="1"
+          class="input input-sm input-bordered w-full"
+          [(ngModel)]="draftQuantity"
+        />
+      </label>
+      <!-- optional price: empty parts are not set -->
+      <label class="flex flex-col gap-1 w-20">
+        <span class="text-xs uppercase tracking-wide opacity-70">Corone</span>
+        <input
+          type="number"
+          min="0"
+          class="input input-sm input-bordered w-full"
+          [ngModel]="draftPrice().gold"
+          (ngModelChange)="updateDraftPrice('gold', $event)"
+        />
+      </label>
+      <label class="flex flex-col gap-1 w-20">
+        <span class="text-xs uppercase tracking-wide opacity-70">Scellini</span>
+        <input
+          type="number"
+          min="0"
+          class="input input-sm input-bordered w-full"
+          [ngModel]="draftPrice().silver"
+          (ngModelChange)="updateDraftPrice('silver', $event)"
+        />
+      </label>
+      <label class="flex flex-col gap-1 w-20">
+        <span class="text-xs uppercase tracking-wide opacity-70">Penny</span>
+        <input
+          type="number"
+          min="0"
+          class="input input-sm input-bordered w-full"
+          [ngModel]="draftPrice().copper"
+          (ngModelChange)="updateDraftPrice('copper', $event)"
+        />
+      </label>
+    </div>
+    <p class="text-xs opacity-60">
+      Il prezzo è facoltativo: lascia vuote le monete che non servono.
+    </p>
+
+    @if (isDuplicateName()) {
+      <p class="text-sm text-error">Esiste già un oggetto con questo nome.</p>
+    }
+  </app-inline-add-panel>
+
+  @if (errorMessage()) {
+    <p class="text-sm text-error mt-2">{{ errorMessage() }}</p>
+  }
+</app-ornate-box>

@@ -16,6 +16,8 @@ import {
   AvailableTalent,
   Character,
   CharacteristicUpdate,
+  ItemUpdate,
+  NewItemBody,
   TalentAdvancementUpdate,
   UpdateCharacterStatsBody,
 } from './sheet.types';
@@ -54,6 +56,8 @@ export class Sheet {
   isAddingTalent = signal(false);
   talentErrorMessage = signal('');
   isDeletingCharacter = signal(false);
+  isAddingItem = signal(false);
+  itemErrorMessage = signal('');
 
   constructor() {
     this.loadSheet();
@@ -319,6 +323,58 @@ export class Sheet {
     });
   }
 
+  onItemAdd(body: NewItemBody) {
+    this.isAddingItem.set(true);
+    this.itemErrorMessage.set('');
+
+    this.sheetService.addItem(body).subscribe({
+      // nothing on the sheet derives from items: appended locally, no reload
+      next: ({ id }) => {
+        this.isAddingItem.set(false);
+        this.character.update((c) => c && { ...c, items: [...c.items, { id, ...body }] });
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isAddingItem.set(false);
+        this.itemErrorMessage.set(this.itemError(err, "Impossibile aggiungere l'oggetto."));
+      },
+    });
+  }
+
+  onItemUpdate(update: ItemUpdate) {
+    this.itemErrorMessage.set('');
+
+    this.sheetService.updateItem(update).subscribe({
+      next: () =>
+        this.character.update(
+          (c) =>
+            c && {
+              ...c,
+              items: c.items.map((item) =>
+                item.id === update.id ? { ...item, ...update.changes } : item,
+              ),
+            },
+        ),
+      error: (err: HttpErrorResponse) =>
+        this.itemErrorMessage.set(this.itemError(err, "Impossibile salvare l'oggetto.")),
+    });
+  }
+
+  onItemRemove(id: number) {
+    this.itemErrorMessage.set('');
+
+    this.sheetService.removeItem(id).subscribe({
+      next: () =>
+        this.character.update(
+          (c) => c && { ...c, items: c.items.filter((item) => item.id !== id) },
+        ),
+      error: () => this.itemErrorMessage.set("Impossibile rimuovere l'oggetto."),
+    });
+  }
+
+  private itemError(err: HttpErrorResponse, fallback: string): string {
+    return err.status === 409 ? 'Esiste già un oggetto con questo nome.' : fallback;
+  }
+
   onCharacterDelete() {
     this.isDeletingCharacter.set(true);
     this.errorMessage.set('');
@@ -349,6 +405,7 @@ export class Sheet {
     this.statsErrorMessage.set('');
     this.availableTalents.set(null);
     this.talentErrorMessage.set('');
+    this.itemErrorMessage.set('');
   }
 
   /** Reloads the sheet in place, without the loading state of the first load. */

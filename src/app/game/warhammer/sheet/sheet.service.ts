@@ -13,7 +13,9 @@ import {
   AvailableTalent,
   Character,
   CharacteristicUpdate,
+  ItemUpdate,
   Message,
+  NewItemBody,
   TalentAdvancementUpdate,
   UpdateCharacterStatsBody,
 } from './sheet.types';
@@ -65,6 +67,18 @@ export class SheetService {
 
   removeTalent(specializationId: number) {
     return this.http.delete<Message>(`${this.apiUrl}/characters/talents/${specializationId}`);
+  }
+
+  addItem(body: NewItemBody) {
+    return this.http.post<{ id: number }>(`${this.apiUrl}/characters/items`, body);
+  }
+
+  updateItem({ id, changes }: ItemUpdate) {
+    return this.http.patch<Message>(`${this.apiUrl}/characters/items/${id}`, changes);
+  }
+
+  removeItem(id: number) {
+    return this.http.delete<Message>(`${this.apiUrl}/characters/items/${id}`);
   }
 
   deleteCharacter() {

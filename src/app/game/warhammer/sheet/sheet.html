@@ -51,6 +51,11 @@
       (talentRemove)="onTalentRemove($event)"
       (talentAdvancementUpdate)="onTalentAdvancementUpdate($event)"
       [isDeletingCharacter]="isDeletingCharacter()"
+      [isAddingItem]="isAddingItem()"
+      [itemErrorMessage]="itemErrorMessage()"
+      (itemAdd)="onItemAdd($event)"
+      (itemUpdate)="onItemUpdate($event)"
+      (itemRemove)="onItemRemove($event)"
       (characterDelete)="onCharacterDelete()"
     />
   }

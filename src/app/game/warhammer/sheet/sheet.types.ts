@@ -88,6 +88,23 @@ export type UpdateCharacteristicBody = {
 
 export type CharacteristicUpdate = UpdateCharacteristicBody & { characteristicId: number };
 
+/** A price in Corone, Scellini and Penny; a null part is not set. */
+export type ItemPrice = {
+  priceGold: number | null;
+  priceSilver: number | null;
+  priceCopper: number | null;
+};
+
+/** A generic item the character carries (weapons and armour are not items). */
+export type CharacterItem = { id: number; name: string; quantity: number } & ItemPrice;
+
+export type NewItemBody = { name: string; quantity: number } & ItemPrice;
+
+/** A null price part clears it. */
+export type ItemChanges = Partial<NewItemBody>;
+
+export type ItemUpdate = { id: number; changes: ItemChanges };
+
 export type Character = {
   id: number;
   name: string;
@@ -116,6 +133,8 @@ export type Character = {
   moneyGold: number;
   moneySilver: number;
   moneyCopper: number;
+  /** in insertion order */
+  items: CharacterItem[];
 };
 
 /** The numeric stats the user can set freely, each one independent of the others. */

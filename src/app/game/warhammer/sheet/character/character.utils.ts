@@ -1,4 +1,4 @@
-import { CharacterCharacteristic, TalentMax } from '@game/warhammer/sheet/sheet.types';
+import { CharacterCharacteristic, ItemPrice, TalentMax } from '@game/warhammer/sheet/sheet.types';
 
 /** Initial value plus advances. */
 export function currentValue(characteristic: CharacterCharacteristic): number {
@@ -37,4 +37,18 @@ export function talentMaxDescription(max: TalentMax): string {
     case 'special':
       return 'speciale';
   }
+}
+
+/**
+ * The price as on the manual (e.g. "2Co 4s 10p"), skipping the parts not set; null when none is
+ * set. A part set to 0 is shown, since the user typed it.
+ */
+export function formatPrice(price: ItemPrice): string | null {
+  const parts = [
+    [price.priceGold, 'Co'],
+    [price.priceSilver, 's'],
+    [price.priceCopper, 'p'],
+  ] as const;
+  const shown = parts.filter(([value]) => value !== null).map(([value, unit]) => `${value}${unit}`);
+  return shown.length > 0 ? shown.join(' ') : null;
 }

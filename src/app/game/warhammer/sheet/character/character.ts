@@ -8,12 +8,15 @@ import {
   Character,
   CharacterAbility,
   CharacteristicUpdate,
+  ItemUpdate,
+  NewItemBody,
   TalentAdvancementUpdate,
   UpdateCharacterStatsBody,
 } from '@game/warhammer/sheet/sheet.types';
 import { Abilities } from './abilities/abilities';
 import { Characteristics } from './characteristics/characteristics';
 import { Header } from './header/header';
+import { Items } from './items/items';
 import { Experience } from './experience/experience';
 import { Money } from './money/money';
 import { Movement } from './movement/movement';
@@ -31,6 +34,7 @@ import { Talents } from './talents/talents';
     Money,
     Abilities,
     Talents,
+    Items,
     CharacterDelete,
   ],
   templateUrl: './character.html',
@@ -50,6 +54,8 @@ export class CharacterComponent {
   isAddingTalent = input(false);
   talentErrorMessage = input('');
   isDeletingCharacter = input(false);
+  isAddingItem = input(false);
+  itemErrorMessage = input('');
 
   availableAbilitiesRequest = output<void>();
   abilityAdd = output<number>();
@@ -62,6 +68,9 @@ export class CharacterComponent {
   talentRemove = output<number>();
   talentAdvancementUpdate = output<TalentAdvancementUpdate>();
   characterDelete = output<void>();
+  itemAdd = output<NewItemBody>();
+  itemUpdate = output<ItemUpdate>();
+  itemRemove = output<number>();
 
   /**
    * Split as on the official sheet: basic abilities in their generic form on one side; advanced

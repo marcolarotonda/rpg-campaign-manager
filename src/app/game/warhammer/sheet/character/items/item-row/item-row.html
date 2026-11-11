@@ -1,0 +1,68 @@
+<td class="py-1">
+  @if (isEditingName()) {
+    <input
+      type="text"
+      class="input input-xs input-bordered w-full"
+      maxlength="256"
+      [(ngModel)]="draftName"
+      (blur)="confirmEditName()"
+      (keydown.enter)="confirmEditName()"
+      appAutoFocus
+    />
+  } @else {
+    <span class="cursor-pointer" (click)="startEditName()">{{ item().name }}</span>
+  }
+</td>
+<td class="py-1 text-center">
+  <app-editable-number
+    [value]="item().quantity"
+    valueClass="w-full text-center"
+    [showAffordance]="false"
+    [min]="1"
+    (valueUpdate)="onQuantityUpdate($event)"
+  />
+</td>
+<td class="py-1 text-right whitespace-nowrap">
+  @if (isEditingPrice()) {
+    <!-- one editor for the three parts: an emptied input clears its part -->
+    <span
+      class="inline-flex items-center gap-1"
+      (focusout)="onPriceFocusOut($event)"
+      (keydown.enter)="confirmEditPrice()"
+      (keydown.escape)="cancelEditPrice()"
+    >
+      <input
+        type="number"
+        min="0"
+        class="input input-xs input-bordered w-14 text-right"
+        aria-label="Corone"
+        [ngModel]="draftPrice().gold"
+        (ngModelChange)="updateDraftPrice('gold', $event)"
+        appAutoFocus
+      />Co
+      <input
+        type="number"
+        min="0"
+        class="input input-xs input-bordered w-14 text-right"
+        aria-label="Scellini"
+        [ngModel]="draftPrice().silver"
+        (ngModelChange)="updateDraftPrice('silver', $event)"
+      />s
+      <input
+        type="number"
+        min="0"
+        class="input input-xs input-bordered w-14 text-right"
+        aria-label="Penny"
+        [ngModel]="draftPrice().copper"
+        (ngModelChange)="updateDraftPrice('copper', $event)"
+      />p
+    </span>
+  } @else {
+    <span class="cursor-pointer" [class.opacity-50]="price() === null" (click)="startEditPrice()">{{
+      price() ?? '—'
+    }}</span>
+  }
+</td>
+<td class="py-1 text-right whitespace-nowrap">
+  <app-confirm-delete label="Rimuovi oggetto" (confirmed)="itemRemove.emit(item().id)" />
+</td>
