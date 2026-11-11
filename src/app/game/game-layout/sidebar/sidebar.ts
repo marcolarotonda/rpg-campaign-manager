@@ -3,10 +3,11 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../../auth/auth.service';
 import { gameConfig } from '@game/game.config';
 import { UsersService } from '@game/users/users.service';
+import { SheetIcon } from '@game/shared/icons/sheet-icon/sheet-icon';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, RouterLinkActive, SheetIcon],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css',
 })
