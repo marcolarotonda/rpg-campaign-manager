@@ -34,22 +34,23 @@
     <p class="text-sm text-error -mt-1">{{ experienceError() }}</p>
   }
 
-  <div class="flex items-center gap-3 pt-3 border-t border-dotted border-base-300">
-    <app-gold-icon sizeClass="w-7 h-7 shrink-0" />
-    <span class="text-sm uppercase tracking-wide opacity-70 w-20 shrink-0">Denaro</span>
-    <ul class="grid grid-cols-3 gap-1 flex-1 text-center">
-      @for (item of money(); track item.label) {
-        <li class="flex flex-col">
-          <app-editable-number
-            [value]="item.value"
-            valueClass="w-full text-center font-semibold"
-            [showAffordance]="false"
-            [min]="0"
-            (valueUpdate)="onUpdate(item.field, $event)"
-          />
-          <span class="text-xs opacity-70 leading-tight">{{ item.label }}</span>
-        </li>
-      }
-    </ul>
-  </div>
+  <!-- one row per denomination -->
+  <ul class="flex flex-col gap-2 pt-3 border-t border-dotted border-base-300">
+    @for (item of money(); track item.field) {
+      <li class="flex items-center gap-3">
+        <app-coin-icon [metal]="item.metal" sizeClass="w-7 h-7 shrink-0" />
+        <span class="text-sm uppercase tracking-wide opacity-70 w-20 shrink-0">{{
+          item.label
+        }}</span>
+        <app-editable-number
+          class="ml-auto"
+          [value]="item.value"
+          valueClass="w-16 text-right font-semibold"
+          [showAffordance]="false"
+          [min]="0"
+          (valueUpdate)="onUpdate(item.field, $event)"
+        />
+      </li>
+    }
+  </ul>
 </app-ornate-box>

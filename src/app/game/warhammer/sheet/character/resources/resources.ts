@@ -1,7 +1,7 @@
 import { Component, computed, input, output, signal } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { ExpIcon } from '@game/shared/icons/exp-icon/exp-icon';
-import { GoldIcon } from '@game/shared/icons/gold-icon/gold-icon';
+import { CoinIcon } from '@game/shared/icons/coin-icon/coin-icon';
 import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import {
   Character,
@@ -11,7 +11,7 @@ import {
 
 @Component({
   selector: 'app-resources',
-  imports: [OrnateBox, ExpIcon, GoldIcon, EditableNumber],
+  imports: [OrnateBox, ExpIcon, CoinIcon, EditableNumber],
   templateUrl: './resources.html',
   styleUrl: './resources.css',
 })
@@ -31,10 +31,10 @@ export class Resources {
   money = computed(() => {
     const c = this.character();
     return [
-      { field: 'moneyGold' as const, label: 'Corone', value: c.moneyGold },
-      { field: 'moneySilver' as const, label: 'Scellini', value: c.moneySilver },
-      { field: 'moneyCopper' as const, label: 'Penny', value: c.moneyCopper },
-    ];
+      { field: 'moneyGold', label: 'Corone', metal: 'gold', value: c.moneyGold },
+      { field: 'moneySilver', label: 'Scellini', metal: 'silver', value: c.moneySilver },
+      { field: 'moneyCopper', label: 'Penny', metal: 'bronze', value: c.moneyCopper },
+    ] as const;
   });
 
   onUpdate(field: CharacterStatField, value: number) {
