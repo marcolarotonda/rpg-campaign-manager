@@ -12,6 +12,12 @@ export class GaugeStat {
   current = input.required<number>();
   max = input.required<number>();
   rangeColorClass = input.required<string>();
+  /** Width of the label column: each game aligns it with the other rows of its box. */
+  labelClass = input.required<string>();
+  /** Dotted underline under the editable numbers (see EditableNumber). */
+  showAffordance = input(true);
+  /** Lowest value accepted when typing current or max; no limit by default. */
+  min = input<number | null>(null);
 
   currentUpdate = output<number>();
   maxUpdate = output<number>();

@@ -1,7 +1,9 @@
 <div class="flex items-center gap-3">
   <ng-content select="[icon]" />
 
-  <span class="text-sm uppercase tracking-wide opacity-70 w-24 shrink-0"> {{ label() }} </span>
+  <span [class]="'text-sm uppercase tracking-wide opacity-70 shrink-0 ' + labelClass()">
+    {{ label() }}
+  </span>
 
   <input
     type="range"
@@ -17,6 +19,8 @@
     [value]="displayValue()"
     [editSeed]="current()"
     valueClass="w-14 text-right font-semibold text-base"
+    [showAffordance]="showAffordance()"
+    [min]="min()"
     (valueUpdate)="currentUpdate.emit($event)"
   />
 
@@ -25,6 +29,8 @@
   <app-editable-number
     [value]="max()"
     valueClass="w-14 font-semibold text-base"
+    [showAffordance]="showAffordance()"
+    [min]="min()"
     (valueUpdate)="maxUpdate.emit($event)"
   />
 </div>

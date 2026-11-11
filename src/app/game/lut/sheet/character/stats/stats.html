@@ -8,6 +8,7 @@
     [current]="characterStats().actualHealth"
     [max]="characterStats().maxHealth"
     rangeColorClass="range-error"
+    labelClass="w-24"
     (currentUpdate)="onFieldUpdate('actualHealth', $event)"
     (maxUpdate)="onFieldUpdate('maxHealth', $event)"
   >
@@ -19,6 +20,7 @@
     [current]="characterStats().actualMana"
     [max]="characterStats().maxMana"
     rangeColorClass="range-info"
+    labelClass="w-24"
     (currentUpdate)="onFieldUpdate('actualMana', $event)"
     (maxUpdate)="onFieldUpdate('maxMana', $event)"
   >
