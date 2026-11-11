@@ -1,0 +1,82 @@
+import { Component, computed, input, output, signal } from '@angular/core';
+import { ConfirmDelete } from '@game/shared/confirm-delete/confirm-delete';
+import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
+import {
+  CatalogueWeapon,
+  CharacterCharacteristic,
+  CharacterWeapon,
+  QualityOption,
+  WeaponInput,
+  WeaponUpdate,
+} from '@game/warhammer/sheet/sheet.types';
+import { bonus, formatPrice } from '../character.utils';
+import { WeaponAdd } from './weapon-add/weapon-add';
+import { WeaponForm } from './weapon-form/weapon-form';
+import { damageTotal, formatDamage, qualityLabel, rangeTotal } from './weapon.utils';
+
+/** The weapons of the character: copied from the manual or custom, all editable. */
+@Component({
+  selector: 'app-weapons',
+  imports: [OrnateBox, ConfirmDelete, WeaponAdd, WeaponForm],
+  templateUrl: './weapons.html',
+  styleUrl: './weapons.css',
+})
+export class Weapons {
+  weapons = input.required<CharacterWeapon[]>();
+  /** for the Strength Bonus in damage and ranges */
+  characteristics = input.required<CharacterCharacteristic[]>();
+  catalogue = input<CatalogueWeapon[] | null>(null);
+  qualityOptions = input<QualityOption[] | null>(null);
+  isLoadingCatalogue = input(false);
+  isSaving = input(false);
+  errorMessage = input('');
+
+  /** Fired when the catalogue or the quality list is needed: loaded on demand. */
+  catalogueRequest = output<void>();
+  weaponAdd = output<number>();
+  customAdd = output<WeaponInput>();
+  weaponUpdate = output<WeaponUpdate>();
+  weaponRemove = output<number>();
+
+  strengthBonus = computed(() => {
+    const strength = this.characteristics().find((c) => c.name === 'Forza');
+    return strength ? bonus(strength) : 0;
+  });
+
+  rows = computed(() => {
+    const sb = this.strengthBonus();
+    return this.weapons().map((w) => {
+      const range = w.kind === 'melee' ? w.reach : w.range;
+      const rangeMetres = w.kind === 'ranged' ? rangeTotal(w.range, sb) : null;
+      return {
+        weapon: w,
+        reachOrRange: range ?? '–',
+        rangeMetres,
+        damage: formatDamage(w),
+        damageTotal: damageTotal(w, sb),
+        qualities: w.qualities.map((q) => ({
+          id: q.id,
+          label: qualityLabel(q),
+          flaw: q.kind === 'flaw',
+          description: q.description,
+        })),
+        price: formatPrice(w),
+      };
+    });
+  });
+
+  editingId = signal<number | null>(null);
+  editing = computed(() => this.weapons().find((w) => w.id === this.editingId()) ?? null);
+
+  startEdit(id: number) {
+    this.catalogueRequest.emit();
+    this.editingId.set(id);
+  }
+
+  saveEdit(changes: WeaponInput) {
+    const id = this.editingId();
+    if (id === null) return;
+    this.weaponUpdate.emit({ id, changes });
+    this.editingId.set(null);
+  }
+}

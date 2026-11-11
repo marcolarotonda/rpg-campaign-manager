@@ -1,0 +1,130 @@
+<app-ornate-box collapsible boxClass="p-4 pt-6">
+  <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">Armi</h3>
+
+  @if (rows().length === 0) {
+    <p class="text-base opacity-60 italic">Nessuna arma.</p>
+  } @else {
+    <div class="overflow-x-auto">
+      <table class="w-full text-base">
+        <thead>
+          <tr class="text-xs uppercase tracking-wide opacity-70 border-b border-base-content/20">
+            <th class="text-left font-normal pb-1">Nome</th>
+            <th class="text-left font-normal pb-1">Gruppo</th>
+            <th class="text-left font-normal pb-1">Portata / Gittata</th>
+            <th class="text-left font-normal pb-1">Danno</th>
+            <th class="text-left font-normal pb-1">Qualità e Difetti</th>
+            <th class="text-right font-normal pb-1">Prezzo</th>
+            <th class="pb-1"><span class="sr-only">Azioni</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of rows(); track row.weapon.id) {
+            <tr
+              class="border-b border-dotted border-base-300 last:border-0 align-top"
+              [class.bg-primary/5]="editingId() === row.weapon.id"
+            >
+              <td class="py-1 pr-2">
+                {{ row.weapon.name }}
+                @if (row.weapon.notes) {
+                  <span class="cursor-help opacity-60" [title]="row.weapon.notes">ⓘ</span>
+                }
+              </td>
+              <td class="py-1 pr-2 text-sm">
+                {{ row.weapon.group }}
+                @if (row.weapon.twoHanded) {
+                  <span class="opacity-70" title="A due mani">(2M)</span>
+                }
+              </td>
+              <td class="py-1 pr-2 text-sm whitespace-nowrap">
+                {{ row.reachOrRange }}
+                @if (row.rangeMetres !== null) {
+                  <span class="opacity-60" title="Con il Bonus Forza attuale">
+                    ({{ row.rangeMetres }} m)</span
+                  >
+                }
+              </td>
+              <td class="py-1 pr-2 whitespace-nowrap">
+                @if (row.damage === null) {
+                  <span class="opacity-50">–</span>
+                } @else {
+                  {{ row.damage }}
+                  @if (row.damageTotal !== null) {
+                    <span class="font-semibold" [title]="'Con Bonus Forza ' + strengthBonus()"
+                      >({{ row.damageTotal }})</span
+                    >
+                  }
+                }
+              </td>
+              <td class="py-1 pr-2">
+                <span class="flex flex-wrap gap-1">
+                  @for (q of row.qualities; track q.id) {
+                    <span
+                      class="cursor-help rounded-sm border px-1.5 text-xs leading-5"
+                      [class]="q.flaw ? 'border-error/60 text-error' : 'border-base-300'"
+                      [title]="q.description"
+                      >{{ q.label }}</span
+                    >
+                  } @empty {
+                    <span class="opacity-50">–</span>
+                  }
+                </span>
+              </td>
+              <td class="py-1 text-right whitespace-nowrap" [class.opacity-50]="row.price === null">
+                {{ row.price ?? '—' }}
+              </td>
+              <td class="py-1 pl-2 text-right whitespace-nowrap">
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-xs"
+                  aria-label="Modifica arma"
+                  title="Modifica"
+                  (click)="startEdit(row.weapon.id)"
+                >
+                  ✎
+                </button>
+                <app-confirm-delete
+                  label="Rimuovi arma"
+                  (confirmed)="weaponRemove.emit(row.weapon.id)"
+                />
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  @if (editing(); as weapon) {
+    <div class="mt-3 rounded-sm border border-dashed border-primary/50 p-3">
+      <p class="text-sm uppercase tracking-wide opacity-70 mb-2">Modifica {{ weapon.name }}</p>
+      @if (qualityOptions(); as options) {
+        <!-- tracked by id: switching weapon recreates the form with its values -->
+        @for (current of [weapon]; track current.id) {
+          <app-weapon-form
+            [weapon]="current"
+            [qualityOptions]="options"
+            [isSaving]="isSaving()"
+            (save)="saveEdit($event)"
+            (cancelled)="editingId.set(null)"
+          />
+        }
+      } @else {
+        <p class="text-base opacity-60 italic">Caricamento...</p>
+      }
+    </div>
+  } @else {
+    <app-weapon-add
+      [catalogue]="catalogue()"
+      [qualityOptions]="qualityOptions()"
+      [isLoading]="isLoadingCatalogue()"
+      [isAdding]="isSaving()"
+      (catalogueRequest)="catalogueRequest.emit()"
+      (weaponAdd)="weaponAdd.emit($event)"
+      (customAdd)="customAdd.emit($event)"
+    />
+  }
+
+  @if (errorMessage()) {
+    <p class="text-sm text-error mt-2">{{ errorMessage() }}</p>
+  }
+</app-ornate-box>

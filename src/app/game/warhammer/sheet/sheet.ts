@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, inject, signal } from '@angular/core';
-import { forkJoin } from 'rxjs';
+import { forkJoin, Observable } from 'rxjs';
 import { CharacterComponent } from './character/character';
 import { CharacterCreation } from './character-creation/character-creation';
 import {
@@ -12,14 +12,22 @@ import {
 import { SheetService } from './sheet.service';
 import {
   AbilityAdvancementUpdate,
+  ArmourInput,
+  ArmourUpdate,
+  ArmourWornChange,
+  CatalogueArmour,
   AvailableAbility,
   AvailableTalent,
+  CatalogueWeapon,
   Character,
   CharacteristicUpdate,
   ItemUpdate,
   NewItemBody,
+  QualityOption,
   TalentAdvancementUpdate,
   UpdateCharacterStatsBody,
+  WeaponInput,
+  WeaponUpdate,
 } from './sheet.types';
 
 @Component({
@@ -58,6 +66,16 @@ export class Sheet {
   isDeletingCharacter = signal(false);
   isAddingItem = signal(false);
   itemErrorMessage = signal('');
+  weaponCatalogue = signal<CatalogueWeapon[] | null>(null);
+  weaponQualities = signal<QualityOption[] | null>(null);
+  isLoadingWeaponCatalogue = signal(false);
+  isSavingWeapon = signal(false);
+  weaponErrorMessage = signal('');
+  armourCatalogue = signal<CatalogueArmour[] | null>(null);
+  armourQualities = signal<QualityOption[] | null>(null);
+  isLoadingArmourCatalogue = signal(false);
+  isSavingArmour = signal(false);
+  armourErrorMessage = signal('');
 
   constructor() {
     this.loadSheet();
@@ -371,6 +389,153 @@ export class Sheet {
     });
   }
 
+  /** The catalogue and the qualities do not change: loaded once, when first needed. */
+  onWeaponCatalogueRequest() {
+    if (this.weaponCatalogue() && this.weaponQualities()) return;
+    if (this.isLoadingWeaponCatalogue()) return;
+    this.isLoadingWeaponCatalogue.set(true);
+    this.weaponErrorMessage.set('');
+
+    forkJoin({
+      catalogue: this.sheetService.getWeapons(),
+      qualities: this.sheetService.getWeaponQualities(),
+    }).subscribe({
+      next: ({ catalogue, qualities }) => {
+        this.weaponCatalogue.set(catalogue);
+        this.weaponQualities.set(qualities);
+        this.isLoadingWeaponCatalogue.set(false);
+      },
+      error: () => {
+        this.weaponErrorMessage.set('Impossibile caricare le armi del manuale.');
+        this.isLoadingWeaponCatalogue.set(false);
+      },
+    });
+  }
+
+  onWeaponAdd(weaponId: number) {
+    this.saveWeapon(this.sheetService.addWeapon(weaponId), "Impossibile aggiungere l'arma.");
+  }
+
+  onCustomWeaponAdd(body: WeaponInput) {
+    this.saveWeapon(this.sheetService.addCustomWeapon(body), "Impossibile aggiungere l'arma.");
+  }
+
+  onWeaponUpdate(update: WeaponUpdate) {
+    this.saveWeapon(this.sheetService.updateWeapon(update), "Impossibile salvare l'arma.");
+  }
+
+  onWeaponRemove(id: number) {
+    this.weaponErrorMessage.set('');
+
+    this.sheetService.removeWeapon(id).subscribe({
+      next: () =>
+        this.character.update(
+          (c) => c && { ...c, weapons: c.weapons.filter((weapon) => weapon.id !== id) },
+        ),
+      error: () => this.weaponErrorMessage.set("Impossibile rimuovere l'arma."),
+    });
+  }
+
+  /** The catalogue and the qualities do not change: loaded once, when first needed. */
+  onArmourCatalogueRequest() {
+    if (this.armourCatalogue() && this.armourQualities()) return;
+    if (this.isLoadingArmourCatalogue()) return;
+    this.isLoadingArmourCatalogue.set(true);
+    this.armourErrorMessage.set('');
+
+    forkJoin({
+      catalogue: this.sheetService.getArmour(),
+      qualities: this.sheetService.getArmourQualities(),
+    }).subscribe({
+      next: ({ catalogue, qualities }) => {
+        this.armourCatalogue.set(catalogue);
+        this.armourQualities.set(qualities);
+        this.isLoadingArmourCatalogue.set(false);
+      },
+      error: () => {
+        this.armourErrorMessage.set('Impossibile caricare le armature del manuale.');
+        this.isLoadingArmourCatalogue.set(false);
+      },
+    });
+  }
+
+  onArmourAdd(armourId: number) {
+    this.saveArmour(this.sheetService.addArmour(armourId), "Impossibile aggiungere l'armatura.");
+  }
+
+  onCustomArmourAdd(body: ArmourInput) {
+    this.saveArmour(this.sheetService.addCustomArmour(body), "Impossibile aggiungere l'armatura.");
+  }
+
+  onArmourUpdate(update: ArmourUpdate) {
+    this.saveArmour(this.sheetService.updateArmour(update), "Impossibile salvare l'armatura.");
+  }
+
+  /** Applied at once (the PA follow the checkbox), undone if the save fails. */
+  onArmourWornChange(change: ArmourWornChange) {
+    this.armourErrorMessage.set('');
+    const setWorn = (worn: boolean) =>
+      this.character.update(
+        (c) =>
+          c && { ...c, armour: c.armour.map((a) => (a.id === change.id ? { ...a, worn } : a)) },
+      );
+    setWorn(change.worn);
+
+    this.sheetService.setArmourWorn(change).subscribe({
+      error: () => {
+        setWorn(!change.worn);
+        this.armourErrorMessage.set("Impossibile salvare se l'armatura è indossata.");
+      },
+    });
+  }
+
+  onArmourRemove(id: number) {
+    this.armourErrorMessage.set('');
+
+    this.sheetService.removeArmour(id).subscribe({
+      next: () =>
+        this.character.update((c) => c && { ...c, armour: c.armour.filter((a) => a.id !== id) }),
+      error: () => this.armourErrorMessage.set("Impossibile rimuovere l'armatura."),
+    });
+  }
+
+  /** Reloaded rather than patched locally: the backend copies values and qualities. */
+  private saveArmour(request: Observable<unknown>, errorMessage: string) {
+    this.isSavingArmour.set(true);
+    this.armourErrorMessage.set('');
+
+    request.subscribe({
+      next: () =>
+        this.refreshSheet(
+          () => this.isSavingArmour.set(false),
+          () =>
+            this.armourErrorMessage.set('Armatura salvata, ma impossibile ricaricare la scheda.'),
+        ),
+      error: () => {
+        this.isSavingArmour.set(false);
+        this.armourErrorMessage.set(errorMessage);
+      },
+    });
+  }
+
+  /** Reloaded rather than patched locally: the backend copies values and qualities. */
+  private saveWeapon(request: Observable<unknown>, errorMessage: string) {
+    this.isSavingWeapon.set(true);
+    this.weaponErrorMessage.set('');
+
+    request.subscribe({
+      next: () =>
+        this.refreshSheet(
+          () => this.isSavingWeapon.set(false),
+          () => this.weaponErrorMessage.set('Arma salvata, ma impossibile ricaricare la scheda.'),
+        ),
+      error: () => {
+        this.isSavingWeapon.set(false);
+        this.weaponErrorMessage.set(errorMessage);
+      },
+    });
+  }
+
   private itemError(err: HttpErrorResponse, fallback: string): string {
     return err.status === 409 ? 'Esiste già un oggetto con questo nome.' : fallback;
   }
@@ -406,6 +571,8 @@ export class Sheet {
     this.availableTalents.set(null);
     this.talentErrorMessage.set('');
     this.itemErrorMessage.set('');
+    this.weaponErrorMessage.set('');
+    this.armourErrorMessage.set('');
   }
 
   /** Reloads the sheet in place, without the loading state of the first load. */

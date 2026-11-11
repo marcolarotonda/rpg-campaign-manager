@@ -105,6 +105,121 @@ export type ItemChanges = Partial<NewItemBody>;
 
 export type ItemUpdate = { id: number; changes: ItemChanges };
 
+export type WeaponKind = 'melee' | 'ranged';
+
+/** Reach of melee weapons, shortest first (manual p. 297). */
+export const WEAPON_REACHES = [
+  'Personale',
+  'Molto Corta',
+  'Corta',
+  'Media',
+  'Lunga',
+  'Molto Lunga',
+  'Enorme',
+] as const;
+export type WeaponReach = (typeof WEAPON_REACHES)[number];
+
+export type QualityKind = 'quality' | 'flaw';
+
+/** A Quality or Flaw on a weapon or an armour, with its grade and the manual's text. */
+export type ItemQuality = {
+  /** item_qualities.id */
+  id: number;
+  name: string;
+  kind: QualityKind;
+  graded: boolean;
+  grade: number | null;
+  description: string;
+};
+
+/** A Quality or Flaw that can be put on a weapon or an armour. */
+export type QualityOption = {
+  id: number;
+  name: string;
+  kind: QualityKind;
+  graded: boolean;
+  appliesTo: 'weapon' | 'armour' | 'any';
+  description: string;
+};
+
+/** The values of a weapon: melee ones have a reach, ranged ones a range. */
+export type WeaponFields = {
+  name: string;
+  group: string;
+  kind: WeaponKind;
+  twoHanded: boolean;
+  reach: WeaponReach | null;
+  /** metres, or a formula like "BF×2" */
+  range: string | null;
+  /** null when the manual gives none or a special one (see notes) */
+  damage: number | null;
+  /** the damage is +BF+damage */
+  damageAddsSb: boolean;
+  notes: string | null;
+} & ItemPrice;
+
+/** A weapon of the manual, to pick from. */
+export type CatalogueWeapon = { id: number } & WeaponFields & {
+    encumbrance: number | null;
+    availability: string | null;
+    qualities: ItemQuality[];
+  };
+
+/** A weapon of the character: a copy of a catalogue one (weaponId) or a custom one. */
+export type CharacterWeapon = { id: number; weaponId: number | null } & WeaponFields & {
+    qualities: ItemQuality[];
+  };
+
+export type WeaponQualityInput = { qualityId: number; grade: number | null };
+
+/** A custom weapon, or the full new values of an edited one (qualities included). */
+export type WeaponInput = WeaponFields & { qualities: WeaponQualityInput[] };
+
+export type WeaponUpdate = { id: number; changes: WeaponInput };
+
+/** The four locations of the manual armour table: Braccia and Gambe cover both sides. */
+export type ArmourLocations = {
+  coversHead: boolean;
+  coversArms: boolean;
+  coversBody: boolean;
+  coversLegs: boolean;
+};
+
+/** The values of a piece of armour. */
+export type ArmourFields = {
+  name: string;
+  /** the material, e.g. Maglia */
+  group: string;
+  /** Armour Points on each covered location */
+  ap: number;
+  /** e.g. "-10 Percepire" */
+  penalty: string | null;
+  notes: string | null;
+} & ArmourLocations &
+  ItemPrice;
+
+/** A piece of armour of the manual, to pick from. */
+export type CatalogueArmour = { id: number } & ArmourFields & {
+    encumbrance: number | null;
+    availability: string | null;
+    qualities: ItemQuality[];
+  };
+
+/** A piece of armour of the character: a copy of a catalogue one (armourId) or a custom one. */
+export type CharacterArmour = {
+  id: number;
+  armourId: number | null;
+  /** only the pieces worn add their Armour Points */
+  worn: boolean;
+} & ArmourFields & { qualities: ItemQuality[] };
+
+/** A custom piece, or the full new values of an edited one (qualities included). */
+export type ArmourInput = ArmourFields & { qualities: WeaponQualityInput[] };
+
+export type ArmourUpdate = { id: number; changes: ArmourInput };
+
+export type ArmourWornChange = { id: number; worn: boolean };
+
 export type Character = {
   id: number;
   name: string;
@@ -135,6 +250,10 @@ export type Character = {
   moneyCopper: number;
   /** in insertion order */
   items: CharacterItem[];
+  /** in insertion order */
+  weapons: CharacterWeapon[];
+  /** in insertion order */
+  armour: CharacterArmour[];
 };
 
 /** The numeric stats the user can set freely, each one independent of the others. */

@@ -1,0 +1,171 @@
+<form class="flex flex-col gap-3" (ngSubmit)="submit()">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <label class="flex flex-col gap-1">
+      <span class="text-xs uppercase tracking-wide opacity-70">Nome</span>
+      <input
+        type="text"
+        name="name"
+        class="input input-sm input-bordered w-full"
+        maxlength="256"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)"
+        appAutoFocus
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs uppercase tracking-wide opacity-70">Tipo</span>
+      <input
+        type="text"
+        name="group"
+        class="input input-sm input-bordered w-full"
+        maxlength="64"
+        list="armour-group-suggestions"
+        [ngModel]="group()"
+        (ngModelChange)="group.set($event)"
+      />
+      <datalist id="armour-group-suggestions">
+        @for (suggestion of groupSuggestions; track suggestion) {
+          <option [value]="suggestion"></option>
+        }
+      </datalist>
+    </label>
+  </div>
+
+  <fieldset class="flex flex-col gap-1">
+    <legend class="text-xs uppercase tracking-wide opacity-70 mb-1">Locazioni protette</legend>
+    <div class="flex flex-wrap gap-x-4 gap-y-1">
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input
+          type="checkbox"
+          name="coversHead"
+          class="checkbox checkbox-sm"
+          [ngModel]="coversHead()"
+          (ngModelChange)="coversHead.set($event)"
+        />
+        <span class="text-sm">Testa</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input
+          type="checkbox"
+          name="coversArms"
+          class="checkbox checkbox-sm"
+          [ngModel]="coversArms()"
+          (ngModelChange)="coversArms.set($event)"
+        />
+        <span class="text-sm">Braccia</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input
+          type="checkbox"
+          name="coversBody"
+          class="checkbox checkbox-sm"
+          [ngModel]="coversBody()"
+          (ngModelChange)="coversBody.set($event)"
+        />
+        <span class="text-sm">Torso</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <input
+          type="checkbox"
+          name="coversLegs"
+          class="checkbox checkbox-sm"
+          [ngModel]="coversLegs()"
+          (ngModelChange)="coversLegs.set($event)"
+        />
+        <span class="text-sm">Gambe</span>
+      </label>
+    </div>
+    @if (!coversSomething()) {
+      <p class="text-xs text-error">Scegli almeno una locazione.</p>
+    }
+  </fieldset>
+
+  <div class="flex flex-wrap items-end gap-2">
+    <label class="flex flex-col gap-1 w-20">
+      <span class="text-xs uppercase tracking-wide opacity-70">PA</span>
+      <input
+        type="number"
+        min="0"
+        name="ap"
+        class="input input-sm input-bordered w-full"
+        [ngModel]="ap()"
+        (ngModelChange)="ap.set($event)"
+      />
+    </label>
+    <label class="flex flex-col gap-1 flex-1 min-w-48">
+      <span class="text-xs uppercase tracking-wide opacity-70">Penalità</span>
+      <input
+        type="text"
+        name="penalty"
+        class="input input-sm input-bordered w-full"
+        maxlength="128"
+        placeholder="es. -10 Percepire"
+        [ngModel]="penalty()"
+        (ngModelChange)="penalty.set($event)"
+      />
+    </label>
+  </div>
+
+  <div class="flex flex-wrap items-end gap-2">
+    <label class="flex flex-col gap-1 w-20">
+      <span class="text-xs uppercase tracking-wide opacity-70">Corone</span>
+      <input
+        type="number"
+        min="0"
+        name="priceGold"
+        class="input input-sm input-bordered w-full"
+        [ngModel]="price().gold"
+        (ngModelChange)="updatePrice('gold', $event)"
+      />
+    </label>
+    <label class="flex flex-col gap-1 w-20">
+      <span class="text-xs uppercase tracking-wide opacity-70">Scellini</span>
+      <input
+        type="number"
+        min="0"
+        name="priceSilver"
+        class="input input-sm input-bordered w-full"
+        [ngModel]="price().silver"
+        (ngModelChange)="updatePrice('silver', $event)"
+      />
+    </label>
+    <label class="flex flex-col gap-1 w-20">
+      <span class="text-xs uppercase tracking-wide opacity-70">Penny</span>
+      <input
+        type="number"
+        min="0"
+        name="priceCopper"
+        class="input input-sm input-bordered w-full"
+        [ngModel]="price().copper"
+        (ngModelChange)="updatePrice('copper', $event)"
+      />
+    </label>
+    <p class="text-xs opacity-60 pb-2">
+      Prezzo facoltativo: lascia vuote le monete che non servono.
+    </p>
+  </div>
+
+  <app-quality-editor [options]="qualityOptions()" [(qualities)]="qualities" />
+
+  <label class="flex flex-col gap-1">
+    <span class="text-xs uppercase tracking-wide opacity-70">Note</span>
+    <textarea
+      name="notes"
+      rows="2"
+      class="textarea textarea-sm textarea-bordered w-full"
+      maxlength="2000"
+      [ngModel]="notes()"
+      (ngModelChange)="notes.set($event)"
+    ></textarea>
+  </label>
+
+  <div class="flex justify-end gap-2">
+    <button type="button" class="btn btn-sm btn-ghost" (click)="cancelled.emit()">Annulla</button>
+    <button type="submit" class="btn btn-sm btn-primary" [disabled]="!canSave()">
+      @if (isSaving()) {
+        <span class="loading loading-spinner loading-xs"></span>
+      }
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</form>

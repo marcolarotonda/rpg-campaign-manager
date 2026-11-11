@@ -1,0 +1,54 @@
+<div class="flex flex-col gap-1">
+  <span class="text-xs uppercase tracking-wide opacity-70">Qualità e Difetti</span>
+  @if (qualities().length > 0) {
+    <ul class="flex flex-wrap gap-2">
+      @for (q of qualities(); track q.option.id) {
+        <li
+          class="flex items-center gap-1 rounded-sm border px-2 py-0.5 text-sm"
+          [class]="q.option.kind === 'flaw' ? 'border-error/60' : 'border-base-300'"
+          [title]="q.option.description"
+        >
+          <span>{{ q.option.name }}</span>
+          @if (q.option.graded) {
+            <input
+              type="number"
+              min="1"
+              class="input input-xs input-bordered w-12"
+              [attr.aria-label]="'Grado di ' + q.option.name"
+              [ngModel]="q.grade"
+              [ngModelOptions]="{ standalone: true }"
+              (ngModelChange)="setGrade(q.option.id, $event)"
+            />
+          }
+          <button
+            type="button"
+            class="btn btn-ghost btn-xs px-1"
+            [attr.aria-label]="'Rimuovi ' + q.option.name"
+            (click)="remove(q.option.id)"
+          >
+            ✕
+          </button>
+        </li>
+      }
+    </ul>
+  }
+  <!-- picking an option adds it and puts the select back on its placeholder -->
+  <select
+    #qualitySelect
+    class="select select-sm select-bordered w-full sm:w-64"
+    aria-label="Aggiungi qualità o difetto"
+    (change)="add(qualitySelect.value); qualitySelect.value = ''"
+  >
+    <option value="" selected disabled>+ Aggiungi qualità o difetto</option>
+    <optgroup label="Qualità">
+      @for (option of available().qualities; track option.id) {
+        <option [value]="option.id">{{ option.name }}</option>
+      }
+    </optgroup>
+    <optgroup label="Difetti">
+      @for (option of available().flaws; track option.id) {
+        <option [value]="option.id">{{ option.name }}</option>
+      }
+    </optgroup>
+  </select>
+</div>

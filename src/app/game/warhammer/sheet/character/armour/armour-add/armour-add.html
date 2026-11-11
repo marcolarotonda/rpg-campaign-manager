@@ -1,0 +1,76 @@
+<app-inline-add-panel
+  #panel
+  toggleLabel="+ Aggiungi armatura"
+  [panelTitle]="isCustom() ? 'Armatura personalizzata' : 'Scegli un\'armatura del manuale'"
+  (opened)="onOpened()"
+>
+  @if (isLoading()) {
+    <p class="text-base opacity-60 italic text-center">Caricamento armature...</p>
+  } @else if (isCustom()) {
+    @if (qualityOptions(); as options) {
+      <app-armour-form
+        [qualityOptions]="options"
+        [isSaving]="isAdding()"
+        confirmLabel="Aggiungi"
+        (save)="saveCustom($event, panel)"
+        (cancelled)="isCustom.set(false)"
+      />
+    }
+  } @else {
+    <div class="flex flex-wrap items-center gap-2">
+      <input
+        appAutoFocus
+        type="search"
+        class="input input-sm flex-1 min-w-48"
+        placeholder="Cerca per nome o tipo..."
+        aria-label="Cerca armatura"
+        [ngModel]="search()"
+        (ngModelChange)="search.set($event)"
+      />
+      <button type="button" class="btn btn-sm btn-outline" (click)="isCustom.set(true)">
+        Armatura personalizzata
+      </button>
+    </div>
+
+    @if (rows().length === 0) {
+      <p class="text-base opacity-60 italic text-center">Nessuna armatura trovata.</p>
+    } @else {
+      <ul class="flex flex-col gap-1.5 text-base max-h-72 overflow-y-auto">
+        @for (row of rows(); track row.id) {
+          <li>
+            <button
+              type="button"
+              class="w-full flex items-start gap-2 text-left rounded-sm border border-base-300 bg-base-100 px-2 py-1.5 cursor-pointer transition-colors hover:border-success hover:bg-success/10 disabled:cursor-not-allowed disabled:opacity-50"
+              [disabled]="isAdding()"
+              [title]="row.notes ?? ''"
+              (click)="selectArmour(row.id, panel)"
+            >
+              <span class="text-success font-bold">+</span>
+              <span class="flex-1 min-w-0">
+                <span class="block">
+                  {{ row.name }}
+                  <span class="text-sm opacity-60">· {{ row.group }}</span>
+                </span>
+                @if (row.qualities || row.penalty) {
+                  <span class="block text-xs opacity-60">
+                    {{ row.qualities }}
+                    @if (row.qualities && row.penalty) {
+                      ·
+                    }
+                    {{ row.penalty }}
+                  </span>
+                }
+              </span>
+              <span class="text-sm opacity-70 shrink-0 text-right">
+                {{ row.locations }} · PA {{ row.ap }}
+                @if (row.price) {
+                  <span class="block text-xs">{{ row.price }}</span>
+                }
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  }
+</app-inline-add-panel>

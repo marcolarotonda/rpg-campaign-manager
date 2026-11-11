@@ -3,17 +3,26 @@ import { gameConfig } from '@game/game.config';
 import { CharacterDelete } from '@game/shared/character-delete/character-delete';
 import {
   AbilityAdvancementUpdate,
+  ArmourInput,
+  ArmourUpdate,
+  ArmourWornChange,
+  CatalogueArmour,
   AvailableAbility,
   AvailableTalent,
+  CatalogueWeapon,
   Character,
   CharacterAbility,
   CharacteristicUpdate,
   ItemUpdate,
   NewItemBody,
+  QualityOption,
   TalentAdvancementUpdate,
   UpdateCharacterStatsBody,
+  WeaponInput,
+  WeaponUpdate,
 } from '@game/warhammer/sheet/sheet.types';
 import { Abilities } from './abilities/abilities';
+import { Armour } from './armour/armour';
 import { Characteristics } from './characteristics/characteristics';
 import { Header } from './header/header';
 import { Items } from './items/items';
@@ -22,6 +31,7 @@ import { Money } from './money/money';
 import { Movement } from './movement/movement';
 import { SecondaryStats } from './secondary-stats/secondary-stats';
 import { Talents } from './talents/talents';
+import { Weapons } from './weapons/weapons';
 
 @Component({
   selector: 'app-character',
@@ -34,6 +44,8 @@ import { Talents } from './talents/talents';
     Money,
     Abilities,
     Talents,
+    Weapons,
+    Armour,
     Items,
     CharacterDelete,
   ],
@@ -56,6 +68,16 @@ export class CharacterComponent {
   isDeletingCharacter = input(false);
   isAddingItem = input(false);
   itemErrorMessage = input('');
+  weaponCatalogue = input<CatalogueWeapon[] | null>(null);
+  weaponQualities = input<QualityOption[] | null>(null);
+  isLoadingWeaponCatalogue = input(false);
+  isSavingWeapon = input(false);
+  weaponErrorMessage = input('');
+  armourCatalogue = input<CatalogueArmour[] | null>(null);
+  armourQualities = input<QualityOption[] | null>(null);
+  isLoadingArmourCatalogue = input(false);
+  isSavingArmour = input(false);
+  armourErrorMessage = input('');
 
   availableAbilitiesRequest = output<void>();
   abilityAdd = output<number>();
@@ -71,6 +93,17 @@ export class CharacterComponent {
   itemAdd = output<NewItemBody>();
   itemUpdate = output<ItemUpdate>();
   itemRemove = output<number>();
+  weaponCatalogueRequest = output<void>();
+  weaponAdd = output<number>();
+  customWeaponAdd = output<WeaponInput>();
+  weaponUpdate = output<WeaponUpdate>();
+  weaponRemove = output<number>();
+  armourCatalogueRequest = output<void>();
+  armourAdd = output<number>();
+  customArmourAdd = output<ArmourInput>();
+  armourUpdate = output<ArmourUpdate>();
+  armourRemove = output<number>();
+  armourWornChange = output<ArmourWornChange>();
 
   /**
    * Split as on the official sheet: basic abilities in their generic form on one side; advanced

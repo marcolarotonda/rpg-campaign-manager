@@ -65,6 +65,37 @@
     (talentAdvancementUpdate)="talentAdvancementUpdate.emit($event)"
   />
 
+  <app-weapons
+    [weapons]="character().weapons"
+    [characteristics]="character().characteristics"
+    [catalogue]="weaponCatalogue()"
+    [qualityOptions]="weaponQualities()"
+    [isLoadingCatalogue]="isLoadingWeaponCatalogue()"
+    [isSaving]="isSavingWeapon()"
+    [errorMessage]="weaponErrorMessage()"
+    (catalogueRequest)="weaponCatalogueRequest.emit()"
+    (weaponAdd)="weaponAdd.emit($event)"
+    (customAdd)="customWeaponAdd.emit($event)"
+    (weaponUpdate)="weaponUpdate.emit($event)"
+    (weaponRemove)="weaponRemove.emit($event)"
+  />
+
+  <app-armour
+    [armour]="character().armour"
+    [weapons]="character().weapons"
+    [catalogue]="armourCatalogue()"
+    [qualityOptions]="armourQualities()"
+    [isLoadingCatalogue]="isLoadingArmourCatalogue()"
+    [isSaving]="isSavingArmour()"
+    [errorMessage]="armourErrorMessage()"
+    (catalogueRequest)="armourCatalogueRequest.emit()"
+    (armourAdd)="armourAdd.emit($event)"
+    (customAdd)="customArmourAdd.emit($event)"
+    (armourUpdate)="armourUpdate.emit($event)"
+    (armourRemove)="armourRemove.emit($event)"
+    (wornChange)="armourWornChange.emit($event)"
+  />
+
   <app-items
     [items]="character().items"
     [isAdding]="isAddingItem()"

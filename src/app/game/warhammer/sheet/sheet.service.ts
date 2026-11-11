@@ -9,15 +9,23 @@ import {
 } from './character-creation/character-creation.types';
 import {
   AbilityAdvancementUpdate,
+  ArmourInput,
+  ArmourUpdate,
+  ArmourWornChange,
+  CatalogueArmour,
   AvailableAbility,
   AvailableTalent,
+  CatalogueWeapon,
   Character,
   CharacteristicUpdate,
   ItemUpdate,
   Message,
   NewItemBody,
+  QualityOption,
   TalentAdvancementUpdate,
   UpdateCharacterStatsBody,
+  WeaponInput,
+  WeaponUpdate,
 } from './sheet.types';
 
 @Injectable({ providedIn: 'root' })
@@ -79,6 +87,60 @@ export class SheetService {
 
   removeItem(id: number) {
     return this.http.delete<Message>(`${this.apiUrl}/characters/items/${id}`);
+  }
+
+  getWeapons() {
+    return this.http.get<CatalogueWeapon[]>(`${this.apiUrl}/weapons`);
+  }
+
+  getWeaponQualities() {
+    return this.http.get<QualityOption[]>(`${this.apiUrl}/weapons/qualities`);
+  }
+
+  /** Copies a catalogue weapon to the character. */
+  addWeapon(weaponId: number) {
+    return this.http.post<{ id: number }>(`${this.apiUrl}/characters/weapons`, { weaponId });
+  }
+
+  addCustomWeapon(body: WeaponInput) {
+    return this.http.post<{ id: number }>(`${this.apiUrl}/characters/weapons/custom`, body);
+  }
+
+  updateWeapon({ id, changes }: WeaponUpdate) {
+    return this.http.patch<Message>(`${this.apiUrl}/characters/weapons/${id}`, changes);
+  }
+
+  removeWeapon(id: number) {
+    return this.http.delete<Message>(`${this.apiUrl}/characters/weapons/${id}`);
+  }
+
+  getArmour() {
+    return this.http.get<CatalogueArmour[]>(`${this.apiUrl}/armour`);
+  }
+
+  getArmourQualities() {
+    return this.http.get<QualityOption[]>(`${this.apiUrl}/armour/qualities`);
+  }
+
+  /** Copies a catalogue armour to the character. */
+  addArmour(armourId: number) {
+    return this.http.post<{ id: number }>(`${this.apiUrl}/characters/armour`, { armourId });
+  }
+
+  addCustomArmour(body: ArmourInput) {
+    return this.http.post<{ id: number }>(`${this.apiUrl}/characters/armour/custom`, body);
+  }
+
+  updateArmour({ id, changes }: ArmourUpdate) {
+    return this.http.patch<Message>(`${this.apiUrl}/characters/armour/${id}`, changes);
+  }
+
+  setArmourWorn({ id, worn }: ArmourWornChange) {
+    return this.http.patch<Message>(`${this.apiUrl}/characters/armour/${id}`, { worn });
+  }
+
+  removeArmour(id: number) {
+    return this.http.delete<Message>(`${this.apiUrl}/characters/armour/${id}`);
   }
 
   deleteCharacter() {

@@ -1,0 +1,169 @@
+<form class="flex flex-col gap-3" (ngSubmit)="submit()">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <label class="flex flex-col gap-1">
+      <span class="text-xs uppercase tracking-wide opacity-70">Nome</span>
+      <input
+        type="text"
+        name="name"
+        class="input input-sm input-bordered w-full"
+        maxlength="256"
+        [ngModel]="name()"
+        (ngModelChange)="name.set($event)"
+        appAutoFocus
+      />
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs uppercase tracking-wide opacity-70">Tipo</span>
+      <select
+        name="kind"
+        class="select select-sm select-bordered w-full"
+        [ngModel]="kind()"
+        (ngModelChange)="kind.set($event)"
+      >
+        <option value="melee">Mischia</option>
+        <option value="ranged">Distanza</option>
+      </select>
+    </label>
+    <label class="flex flex-col gap-1">
+      <span class="text-xs uppercase tracking-wide opacity-70">Gruppo</span>
+      <input
+        type="text"
+        name="group"
+        class="input input-sm input-bordered w-full"
+        maxlength="64"
+        list="weapon-group-suggestions"
+        [ngModel]="group()"
+        (ngModelChange)="group.set($event)"
+      />
+      <datalist id="weapon-group-suggestions">
+        @for (suggestion of groupSuggestions(); track suggestion) {
+          <option [value]="suggestion"></option>
+        }
+      </datalist>
+    </label>
+    @if (kind() === 'melee') {
+      <label class="flex flex-col gap-1">
+        <span class="text-xs uppercase tracking-wide opacity-70">Portata</span>
+        <select
+          name="reach"
+          class="select select-sm select-bordered w-full"
+          [ngModel]="reach()"
+          (ngModelChange)="reach.set($event)"
+        >
+          <option [ngValue]="null">—</option>
+          @for (option of reaches; track option) {
+            <option [ngValue]="option">{{ option }}</option>
+          }
+        </select>
+      </label>
+    } @else {
+      <label class="flex flex-col gap-1">
+        <span class="text-xs uppercase tracking-wide opacity-70">Gittata (metri o BF×n)</span>
+        <input
+          type="text"
+          name="range"
+          class="input input-sm input-bordered w-full"
+          maxlength="32"
+          [ngModel]="range()"
+          (ngModelChange)="range.set($event)"
+        />
+      </label>
+    }
+  </div>
+
+  <div class="flex flex-wrap items-end gap-x-4 gap-y-2">
+    <label class="flex flex-col gap-1 w-20">
+      <span class="text-xs uppercase tracking-wide opacity-70">Danno</span>
+      <input
+        type="number"
+        name="damage"
+        class="input input-sm input-bordered w-full"
+        [ngModel]="damage()"
+        (ngModelChange)="damage.set($event)"
+      />
+    </label>
+    <label class="flex items-center gap-2 h-8 cursor-pointer">
+      <input
+        type="checkbox"
+        name="damageAddsSb"
+        class="checkbox checkbox-sm"
+        [ngModel]="damageAddsSb()"
+        (ngModelChange)="damageAddsSb.set($event)"
+      />
+      <span class="text-sm">Somma il Bonus Forza (+BF)</span>
+    </label>
+    <label class="flex items-center gap-2 h-8 cursor-pointer">
+      <input
+        type="checkbox"
+        name="twoHanded"
+        class="checkbox checkbox-sm"
+        [ngModel]="twoHanded()"
+        (ngModelChange)="twoHanded.set($event)"
+      />
+      <span class="text-sm">A due mani (2M)</span>
+    </label>
+  </div>
+
+  <div class="flex flex-wrap items-end gap-2">
+    <label class="flex flex-col gap-1 w-20">
+      <span class="text-xs uppercase tracking-wide opacity-70">Corone</span>
+      <input
+        type="number"
+        min="0"
+        name="priceGold"
+        class="input input-sm input-bordered w-full"
+        [ngModel]="price().gold"
+        (ngModelChange)="updatePrice('gold', $event)"
+      />
+    </label>
+    <label class="flex flex-col gap-1 w-20">
+      <span class="text-xs uppercase tracking-wide opacity-70">Scellini</span>
+      <input
+        type="number"
+        min="0"
+        name="priceSilver"
+        class="input input-sm input-bordered w-full"
+        [ngModel]="price().silver"
+        (ngModelChange)="updatePrice('silver', $event)"
+      />
+    </label>
+    <label class="flex flex-col gap-1 w-20">
+      <span class="text-xs uppercase tracking-wide opacity-70">Penny</span>
+      <input
+        type="number"
+        min="0"
+        name="priceCopper"
+        class="input input-sm input-bordered w-full"
+        [ngModel]="price().copper"
+        (ngModelChange)="updatePrice('copper', $event)"
+      />
+    </label>
+    <p class="text-xs opacity-60 pb-2">
+      Prezzo facoltativo: lascia vuote le monete che non servono.
+    </p>
+  </div>
+
+  <app-quality-editor [options]="qualityOptions()" [(qualities)]="qualities" />
+
+  <label class="flex flex-col gap-1">
+    <span class="text-xs uppercase tracking-wide opacity-70">Note</span>
+    <textarea
+      name="notes"
+      rows="2"
+      class="textarea textarea-sm textarea-bordered w-full"
+      maxlength="2000"
+      [ngModel]="notes()"
+      (ngModelChange)="notes.set($event)"
+    ></textarea>
+  </label>
+
+  <div class="flex justify-end gap-2">
+    <button type="button" class="btn btn-sm btn-ghost" (click)="cancelled.emit()">Annulla</button>
+    <button type="submit" class="btn btn-sm btn-primary" [disabled]="!canSave()">
+      @if (isSaving()) {
+        <span class="loading loading-spinner loading-xs"></span>
+      }
+      {{ confirmLabel() }}
+    </button>
+  </div>
+</form>
