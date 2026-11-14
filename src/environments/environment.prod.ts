@@ -2,15 +2,17 @@ import { gameConfig } from '@game/game.config';
 import { GameName } from '@game/game.types';
 import { Environment } from './environment.types';
 
+// Relative URLs: frontend and APIs share the same origin, Nginx proxies each prefix to its backend.
+
 /** Backend of each game; the active one is picked from the build's game config. */
 const gameApiUrls: Partial<Record<GameName, string>> = {
-  lut: 'http://old-world-manager.click/lut/v1',
-  warhammer: 'http://old-world-manager.click/warhammer/v1',
+  lut: '/lut/v1',
+  warhammer: '/warhammer/v1',
 };
 
 export const environment: Environment = {
   production: true,
-  authApiUrl: 'http://old-world-manager.click/auth/v1',
+  authApiUrl: '/auth/v1',
   beApiUrl: gameApiUrls[gameConfig.name] ?? '',
-  youtubeStreamApiUrl: 'http://old-world-manager.click/youtube_stream/v1',
+  youtubeStreamApiUrl: '/youtube_stream/v1',
 };
