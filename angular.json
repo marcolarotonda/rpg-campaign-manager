@@ -69,13 +69,55 @@
                 }
               ]
             },
-            "production": {
+            "game-lut-prod": {
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.prod.ts"
+                },
+                {
+                  "replace": "src/app/game/game.config.ts",
+                  "with": "src/app/game/lut/lut.config.ts"
+                },
+                {
+                  "replace": "src/app/game/sheet/sheet.ts",
+                  "with": "src/app/game/lut/sheet/sheet.ts"
+                },
+                {
+                  "replace": "src/app/game/initiative/initiative-add/initiative-add.ts",
+                  "with": "src/app/game/lut/initiative-add/initiative-add.ts"
+                },
+                {
+                  "replace": "src/app/game/game-layout/dice-sidebar/dice-sidebar.ts",
+                  "with": "src/app/game/lut/dice-sidebar/dice-sidebar.ts"
                 }
-              ],
+              ]
+            },
+            "game-warhammer-prod": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                },
+                {
+                  "replace": "src/app/game/game.config.ts",
+                  "with": "src/app/game/warhammer/warhammer.config.ts"
+                },
+                {
+                  "replace": "src/app/game/sheet/sheet.ts",
+                  "with": "src/app/game/warhammer/sheet/sheet.ts"
+                },
+                {
+                  "replace": "src/app/game/game-layout/dice-sidebar/dice-sidebar.ts",
+                  "with": "src/app/game/warhammer/dice-sidebar/dice-sidebar.ts"
+                },
+                {
+                  "replace": "src/app/game/initiative/initiative-add/initiative-add.ts",
+                  "with": "src/app/game/warhammer/initiative-add/initiative-add.ts"
+                }
+              ]
+            },
+            "production": {
               "budgets": [
                 {
                   "type": "initial",
@@ -101,12 +143,6 @@
         "serve": {
           "builder": "@angular/build:dev-server",
           "configurations": {
-            "production": {
-              "buildTarget": "campaign-manager:build:production"
-            },
-            "development": {
-              "buildTarget": "campaign-manager:build:development"
-            },
             "game-lut-dev": {
               "buildTarget": "campaign-manager:build:development,game-lut"
             },
@@ -114,7 +150,7 @@
               "buildTarget": "campaign-manager:build:development,game-warhammer"
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "game-warhammer-dev"
         },
         "test": {
           "builder": "@angular/build:unit-test"

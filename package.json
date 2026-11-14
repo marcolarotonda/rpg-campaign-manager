@@ -4,8 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
-    "watch": "ng build --watch --configuration development",
+    "build:lut": "ng build --configuration production,game-lut-prod",
+    "build:warhammer": "ng build --configuration production,game-warhammer-prod",
     "test": "ng test",
     "format": "prettier . --write",
     "lint": "eslint src --fix"
