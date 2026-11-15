@@ -12,14 +12,17 @@ export const gameRoutes: Routes = [
         path: 'sheet',
         loadComponent: () => import('./sheet/sheet').then((m) => m.Sheet),
         canActivate: [sheetGuard],
+        title: 'Scheda personaggio',
       },
       {
         path: 'initiative',
         loadComponent: () => import('./initiative/initiative').then((m) => m.Initiative),
+        title: 'Iniziativa',
       },
       {
         path: 'music',
         loadComponent: () => import('./music/music').then((m) => m.Music),
+        title: 'Musica',
       },
     ],
   },
