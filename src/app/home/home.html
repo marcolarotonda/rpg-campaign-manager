@@ -1,6 +1,12 @@
 <div class="min-h-screen flex items-center justify-center bg-base-200">
   <div class="relative flex items-center justify-center">
-    <img src="assets/logo.png" alt="Logo" class="w-256 h-256 object-contain" />
+    <img
+      src="assets/logo-1024.webp"
+      srcset="assets/logo-1024.webp 1024w, assets/logo-1536.webp 1536w"
+      sizes="(min-width: 1024px) 1024px, 100vw"
+      alt="Logo"
+      class="w-256 h-256 object-contain"
+    />
     <div class="absolute top-4 left-1/2 -translate-x-1/2 flex gap-3">
       <a routerLink="/login" class="btn btn-primary px-6">Accedi</a>
       <a routerLink="/signup" class="btn btn-outline px-6">Registrati</a>
