@@ -12,7 +12,7 @@ export const routes: Routes = [
     canActivateChild: [authGuard],
     children: [
       { path: 'game', loadChildren: () => import('./game/game.routes').then((m) => m.gameRoutes) },
-      { path: '**', component: NotFound, title: 'Not Found' },
+      { path: '**', component: NotFound, title: 'Pagina non trovata' },
     ],
   },
 ];

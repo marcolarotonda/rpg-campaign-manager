@@ -12,10 +12,10 @@ export const authRoutes: Routes = [
     canActivateChild: [allowGuard],
     children: [
       { path: 'login', component: Login, title: 'Login' },
-      { path: 'signup', component: Signup, title: 'Signup' },
+      { path: 'signup', component: Signup, title: 'Crea account' },
     ],
   },
-  { path: 'forgot-password', component: ForgotPassword, title: 'Forgot Password?' },
-  { path: 'verify-email', component: VerifyEmail, title: 'Verify Email' },
-  { path: 'reset-password', component: ResetPassword, title: 'ResetPassword' },
+  { path: 'forgot-password', component: ForgotPassword, title: 'Password dimenticata' },
+  { path: 'verify-email', component: VerifyEmail, title: 'Verifica email' },
+  { path: 'reset-password', component: ResetPassword, title: 'Reimposta password' },
 ];
