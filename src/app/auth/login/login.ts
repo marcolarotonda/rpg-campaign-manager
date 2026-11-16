@@ -5,7 +5,6 @@ import { LoginForm } from './login.types';
 import { LoginService } from './login.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../auth.service';
-import { UsersService } from '@game/users/users.service';
 import { AuthCard } from '../auth-card/auth-card';
 import { FormField } from '../form-field/form-field';
 import { StatusAlert } from '../status-alert/status-alert';
@@ -19,7 +18,6 @@ import { StatusAlert } from '../status-alert/status-alert';
 export class Login {
   private loginService = inject(LoginService);
   private authService = inject(AuthService);
-  private usersService = inject(UsersService);
 
   private router = inject(Router);
 
@@ -53,24 +51,12 @@ export class Login {
     this.loginService.login(body).subscribe({
       next: (res) => {
         this.authService.setAccessToken(res.body!.accessToken);
-        this.ensureUserAndNavigate();
+        // userGuard loads the game user, or sends a new one to the welcome page
+        this.router.navigate(['/game/sheet']);
       },
       error: (err) => {
         this.isLoading.set(false);
         this.errorMessage.set(this.getErrorMessage(err));
-      },
-    });
-  }
-
-  private ensureUserAndNavigate() {
-    this.usersService.ensureUser().subscribe({
-      next: () => {
-        this.isLoading.set(false);
-        this.router.navigate(['/game/sheet']);
-      },
-      error: () => {
-        this.isLoading.set(false);
-        this.errorMessage.set('Impossibile verificare i dati utente. Riprova più tardi.');
       },
     });
   }

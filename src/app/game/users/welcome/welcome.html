@@ -1,0 +1,45 @@
+<app-auth-card [title]="'Benvenuto in ' + gameTitle" subtitle="Come partecipi alla campagna?">
+  @if (errorMessage()) {
+    <app-status-alert type="error" [message]="errorMessage()" alertClass="text-sm mb-4 py-2" />
+  }
+
+  <div class="flex flex-col gap-3">
+    <button
+      type="button"
+      class="btn btn-primary h-auto py-3 flex-col items-start text-left"
+      [disabled]="submitting() !== null"
+      (click)="choose('player')"
+    >
+      <span class="text-base font-bold flex items-center gap-2">
+        Giocatore
+        @if (submitting() === 'player') {
+          <span class="loading loading-spinner loading-xs"></span>
+        }
+      </span>
+      <span class="text-sm font-normal opacity-80"
+        >Crea il tuo personaggio e gestisci la sua scheda.</span
+      >
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-outline h-auto py-3 flex-col items-start text-left"
+      [disabled]="submitting() !== null"
+      (click)="choose('master')"
+    >
+      <span class="text-base font-bold flex items-center gap-2">
+        Master
+        @if (submitting() === 'master') {
+          <span class="loading loading-spinner loading-xs"></span>
+        }
+      </span>
+      <span class="text-sm font-normal opacity-80"
+        >Guidi la campagna, senza una scheda personaggio.</span
+      >
+    </button>
+  </div>
+
+  <p class="text-xs text-center opacity-60 mt-4">
+    La scelta non potrà essere modificata in seguito.
+  </p>
+</app-auth-card>
