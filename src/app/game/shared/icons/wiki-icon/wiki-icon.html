@@ -5,13 +5,13 @@
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <!-- an open tome -->
-  <path
-    d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5Z"
-  />
-  <path d="M12 6.5v13" />
-  <!-- text lines on the left page -->
-  <path d="M6 8.5c1.5 0 2.7.2 3.8.7M6 11.5c1.5 0 2.7.2 3.8.7M6 14.5c1.5 0 2.7.2 3.8.7" />
-  <!-- a bookmark ribbon on the right page -->
-  <path d="M15 5.4v6.6l1.5-1.5 1.5 1.5V5" />
+  <!-- a globe tilted on its axis -->
+  <circle cx="12" cy="10" r="6.25" />
+  <g transform="rotate(-23 12 10)">
+    <path d="M12 3.75a2.75 6.25 0 0 1 0 12.5 2.75 6.25 0 0 1 0-12.5Z" />
+    <path d="M5.75 10h12.5" />
+  </g>
+  <!-- the meridian ring and the stand -->
+  <path d="M12 1.75a8.25 8.25 0 0 1 0 16.5" />
+  <path d="M12 18.25v2.25M8.5 21h7" />
 </svg>

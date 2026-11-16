@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-/** The game wiki: an open tome with a bookmark ribbon. */
+/** The game wiki: an antique globe on its stand, a nod to Wikipedia. */
 @Component({
   selector: 'app-wiki-icon',
   imports: [],
