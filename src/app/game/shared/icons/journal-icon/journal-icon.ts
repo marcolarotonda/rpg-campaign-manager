@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 
-/** The personal journal: a bound notebook closed by a strap. */
+/** The personal journal: a closed notebook with a title label and a bookmark ribbon. */
 @Component({
   selector: 'app-journal-icon',
   imports: [],
