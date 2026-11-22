@@ -6,6 +6,7 @@ import { PlaybackState, PlaybackStatus } from '@game/music/playback.types';
 import { concatMap, EMPTY, Observable, of } from 'rxjs';
 
 // Player states are compared as numbers: the YT.PlayerState enum is type-only and missing at runtime.
+const ENDED = 0;
 const PLAYING = 1;
 const PAUSED = 2;
 const BUFFERING = 3;
@@ -57,6 +58,13 @@ export class MusicPlayer {
 
   onStateChange(event: YT.OnStateChangeEvent) {
     const playerState = event.data as number;
+    // tracks loop: at the end every client starts over on its own, in step with the others since
+    // they all wrap the same shared position (see loopedSec)
+    if (playerState === ENDED) {
+      this.pendingStatus = null;
+      this.resync();
+      return;
+    }
     if (playerState === CUED) {
       this.pendingStatus = null;
       this.resync();
@@ -108,8 +116,8 @@ export class MusicPlayer {
     const isStarted =
       playerState === PLAYING || playerState === PAUSED || playerState === BUFFERING;
 
-    const expectedSec = this.musicPlayerService.expectedPositionSec();
-    if (Math.abs(player.getCurrentTime() - expectedSec) > SYNC_TOLERANCE_SEC) {
+    const expectedSec = this.loopedSec(player, this.musicPlayerService.expectedPositionSec());
+    if (this.drift(player, player.getCurrentTime(), expectedSec) > SYNC_TOLERANCE_SEC) {
       player.seekTo(expectedSec, true);
       if (!isStarted) {
         // seeking a video that is not started yet makes it play
@@ -130,6 +138,22 @@ export class MusicPlayer {
     }
   }
 
+  /**
+   * The shared position keeps growing while the track plays, also past its end: wrapped on the
+   * duration, it is where the looping track is now. Unwrapped while the duration is unknown.
+   */
+  private loopedSec(player: YouTubePlayer, positionSec: number): number {
+    const durationSec = player.getDuration();
+    return durationSec > 0 ? positionSec % durationSec : positionSec;
+  }
+
+  /** Distance between two positions of the looping track: the end is next to the start. */
+  private drift(player: YouTubePlayer, aSec: number, bSec: number): number {
+    const distance = Math.abs(aSec - bSec);
+    const durationSec = player.getDuration();
+    return durationSec > 0 ? Math.min(distance, durationSec - distance) : distance;
+  }
+
   /** Shares play, pause and seek done with the player controls by a user who controls the music. */
   private shareLocalChange(localStatus: LocalStatus): Observable<unknown> {
     const player = this.player();
@@ -145,8 +169,8 @@ export class MusicPlayer {
     return statusChange$.pipe(
       concatMap(() => {
         const positionSec = player.getCurrentTime();
-        const drift = Math.abs(positionSec - this.musicPlayerService.expectedPositionSec());
-        return drift > SYNC_TOLERANCE_SEC
+        const expectedSec = this.loopedSec(player, this.musicPlayerService.expectedPositionSec());
+        return this.drift(player, positionSec, expectedSec) > SYNC_TOLERANCE_SEC
           ? this.musicPlayerService.send({ action: 'seek', positionSec })
           : EMPTY;
       }),
