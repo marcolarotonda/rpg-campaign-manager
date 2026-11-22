@@ -26,6 +26,8 @@ export class EditableNumber {
   showAffordance = input(true);
   /** Rejects a confirmed edit below this value, e.g. a quantity that must stay positive. */
   min = input<number | null>(null);
+  /** Highest value: the input arrows stop there and a higher typed value is lowered to it. */
+  max = input<number | null>(null);
 
   valueUpdate = output<number>();
 
@@ -40,7 +42,9 @@ export class EditableNumber {
   confirmEdit() {
     if (!this.isEditing()) return;
 
-    const value = this.draftValue();
+    const max = this.max();
+    const draft = this.draftValue();
+    const value = draft !== null && max !== null && draft > max ? max : draft;
     const previousValue = this.editSeed() ?? this.value();
     this.draftValue.set(null);
     this.isEditing.set(false);

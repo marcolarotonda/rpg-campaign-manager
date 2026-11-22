@@ -23,6 +23,7 @@
     <app-editable-number
       [value]="displayValue()"
       [editSeed]="current()"
+      [max]="capCurrent() ? max() : null"
       valueClass="w-full text-right font-semibold text-base"
       [showAffordance]="showAffordance()"
       [min]="min()"

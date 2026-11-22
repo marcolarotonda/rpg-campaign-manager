@@ -20,6 +20,8 @@ export class GaugeStat {
   min = input<number | null>(null);
   /** False for a max computed elsewhere: shown, not editable. */
   maxEditable = input(true);
+  /** True when the current value cannot exceed the max: typing it stops at the max. */
+  capCurrent = input(false);
 
   currentUpdate = output<number>();
   maxUpdate = output<number>();
