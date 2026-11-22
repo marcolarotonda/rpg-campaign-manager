@@ -22,6 +22,10 @@ type LocalStatus = Exclude<PlaybackStatus, 'stopped'>;
   imports: [YouTubePlayer],
   templateUrl: './music-player.html',
   styleUrl: './music-player.css',
+  host: {
+    '(document:pointerdown)': 'onUserGesture()',
+    '(document:keydown)': 'onUserGesture()',
+  },
 })
 export class MusicPlayer {
   readonly musicPlayerService = inject(MusicPlayerService);
@@ -36,6 +40,11 @@ export class MusicPlayer {
   private readyVideoId: string | undefined;
   /** Status the player is moving to because of syncPlayer: that state change is not shared. */
   private pendingStatus: LocalStatus | null = null;
+  /**
+   * A play was requested and the track has not started yet: when the browser blocks autoplay
+   * (no interaction with the page yet) it stays so until the user does something.
+   */
+  private awaitingPlay = false;
 
   constructor() {
     this.musicPlayerService.connect().pipe(takeUntilDestroyed()).subscribe();
@@ -52,6 +61,7 @@ export class MusicPlayer {
     this.readyPlayer = this.player();
     this.readyVideoId = this.readyPlayer?.videoId;
     this.pendingStatus = null;
+    this.awaitingPlay = false;
     // the first sync waits for CUED: youtube-player cues the video right after (ready), and a
     // playVideo() sent before the cue completes is discarded
   }
@@ -72,6 +82,9 @@ export class MusicPlayer {
     }
     if (playerState !== PLAYING && playerState !== PAUSED) return;
     const localStatus: LocalStatus = playerState === PLAYING ? 'playing' : 'paused';
+    if (localStatus === 'playing') {
+      this.awaitingPlay = false;
+    }
 
     const pendingStatus = this.pendingStatus;
     if (pendingStatus) {
@@ -90,6 +103,25 @@ export class MusicPlayer {
       // listeners can pause locally, but resuming catches up with the others
       this.resync();
     }
+  }
+
+  /**
+   * The first interaction with the page lifts the browser block on autoplay: a play that was
+   * blocked is tried again, from the shared position. The player controls are in a cross-origin
+   * iframe, so a click on them does not get here (and needs no help).
+   *
+   * Seek and play both, always: syncPlayer only seeks a track that is not started, counting on
+   * the seek to start it, which a blocked track does not do.
+   */
+  onUserGesture() {
+    if (!this.awaitingPlay) return;
+    const state = this.musicPlayerService.playback();
+    const player = this.player();
+    if (!player || !this.isReadyFor(state) || state.status !== 'playing') return;
+
+    player.seekTo(this.loopedSec(player, this.musicPlayerService.expectedPositionSec()), true);
+    this.pendingStatus = 'playing';
+    player.playVideo();
   }
 
   private isReadyFor(state: PlaybackState | null): state is PlaybackState {
@@ -111,6 +143,10 @@ export class MusicPlayer {
   private syncPlayer(state: PlaybackState) {
     const player = this.player();
     if (!player || state.status === 'stopped') return;
+    if (state.status !== 'playing') {
+      // a shared pause: nothing left to start
+      this.awaitingPlay = false;
+    }
 
     const playerState = player.getPlayerState();
     const isStarted =
@@ -122,18 +158,21 @@ export class MusicPlayer {
       if (!isStarted) {
         // seeking a video that is not started yet makes it play
         this.pendingStatus = 'playing';
+        this.awaitingPlay = state.status === 'playing';
         return;
       }
     }
 
     if (state.status === 'playing' && playerState !== PLAYING && playerState !== BUFFERING) {
       this.pendingStatus = 'playing';
+      this.awaitingPlay = true;
       player.playVideo();
     } else if (
       state.status === 'paused' &&
       (playerState === PLAYING || playerState === BUFFERING)
     ) {
       this.pendingStatus = 'paused';
+      this.awaitingPlay = false;
       player.pauseVideo();
     }
   }
