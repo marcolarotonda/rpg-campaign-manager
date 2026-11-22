@@ -51,7 +51,9 @@
                     />
                   }
                 </td>
-                <td class="py-1 text-center font-semibold">{{ row.value }}</td>
+                <td class="py-1 text-center computed">
+                  {{ row.value }}
+                </td>
                 @if (canEdit()) {
                   <td class="py-1 text-right whitespace-nowrap">
                     <app-confirm-delete

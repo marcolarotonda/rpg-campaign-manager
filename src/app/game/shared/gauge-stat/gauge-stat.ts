@@ -1,9 +1,10 @@
 import { Component, effect, input, output, signal } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
+import { Tooltip } from '@game/shared/tooltip';
 
 @Component({
   selector: 'app-gauge-stat',
-  imports: [EditableNumber],
+  imports: [Tooltip, EditableNumber],
   templateUrl: './gauge-stat.html',
   styleUrl: './gauge-stat.css',
 })
@@ -20,6 +21,8 @@ export class GaugeStat {
   min = input<number | null>(null);
   /** False for a max computed elsewhere: shown, not editable. */
   maxEditable = input(true);
+  /** How a max that is not editable is computed, shown on hover. */
+  maxTitle = input<string | null>(null);
   /** True when the current value cannot exceed the max: typing it stops at the max. */
   capCurrent = input(false);
 

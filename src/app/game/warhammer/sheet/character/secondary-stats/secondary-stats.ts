@@ -50,8 +50,8 @@ export class SecondaryStats {
         label: 'Ferite',
         rangeClass: 'range-error',
         current: stat('healthCurrent'),
-        // characteristics + Gagliardo
         max: c.healthMax,
+        maxTitle: 'BF + 2×BR + BVol, più BR per ogni grado di Gagliardo',
         source: null,
       },
       {
@@ -59,8 +59,8 @@ export class SecondaryStats {
         label: 'Fortuna',
         rangeClass: 'range-accent',
         current: stat('fortuneCurrent'),
-        // fate + Fortunato
         max: c.fortuneMax,
+        maxTitle: 'Fato + gradi di Fortunato',
         source: { icon: 'fate', label: 'Fato', stat: stat('fate') },
       },
       {
@@ -68,8 +68,8 @@ export class SecondaryStats {
         label: 'Risolutezza',
         rangeClass: 'range-info',
         current: stat('resolveCurrent'),
-        // resilience + Risoluto
         max: c.resolveMax,
+        maxTitle: 'Resilienza + gradi di Risoluto',
         source: { icon: 'resilience', label: 'Resilienza', stat: stat('resilience') },
       },
     ] as const;

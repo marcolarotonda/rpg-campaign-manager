@@ -31,7 +31,7 @@
                   (valueUpdate)="onValueUpdate(row.id, $event)"
                 />
               </td>
-              <td class="py-1 text-center opacity-70">
+              <td class="py-1 text-center">
                 <app-editable-number
                   [value]="row.advancement"
                   valueClass="w-full text-center"
@@ -40,8 +40,12 @@
                   (valueUpdate)="onAdvancementUpdate(row.id, $event)"
                 />
               </td>
-              <td class="py-1 text-center font-semibold">{{ row.current }}</td>
-              <td class="py-1 text-center text-primary">{{ row.bonus }}</td>
+              <td class="py-1 text-center computed">
+                {{ row.current }}
+              </td>
+              <td class="py-1 text-center text-primary computed">
+                {{ row.bonus }}
+              </td>
             </tr>
           }
         </tbody>

@@ -2,10 +2,11 @@ import { Component, computed, input, output } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { MovementIcon } from '@game/shared/icons/movement-icon/movement-icon';
 import { Character, UpdateCharacterStatsBody } from '@game/warhammer/sheet/sheet.types';
+import { Tooltip } from '@game/shared/tooltip';
 
 @Component({
   selector: 'app-movement',
-  imports: [EditableNumber, MovementIcon],
+  imports: [Tooltip, EditableNumber, MovementIcon],
   templateUrl: './movement.html',
   // a section of the Statistiche box: no box of its own
   host: { class: 'block' },
@@ -20,8 +21,8 @@ export class Movement {
   movement = computed(() => {
     const movement = this.character().movement;
     return [
-      { label: 'Camminare', value: movement * 2 },
-      { label: 'Correre', value: movement * 4 },
+      { label: 'Camminare', value: movement * 2, title: 'Movimento × 2' },
+      { label: 'Correre', value: movement * 4, title: 'Movimento × 4' },
     ];
   });
 }

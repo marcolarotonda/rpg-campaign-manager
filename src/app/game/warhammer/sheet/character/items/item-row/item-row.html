@@ -10,7 +10,7 @@
       appAutoFocus
     />
   } @else {
-    <span class="cursor-pointer" (click)="startEditName()">{{ item().name }}</span>
+    <span class="editable" (click)="startEditName()">{{ item().name }}</span>
   }
 </td>
 <td class="py-1 text-center">
@@ -58,7 +58,7 @@
       />p
     </span>
   } @else {
-    <span class="cursor-pointer" [class.opacity-50]="price() === null" (click)="startEditPrice()">{{
+    <span class="editable" [class.opacity-50]="price() === null" (click)="startEditPrice()">{{
       price() ?? '—'
     }}</span>
   }

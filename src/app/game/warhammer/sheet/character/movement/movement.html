@@ -17,7 +17,7 @@
   @for (stat of movement(); track stat.label) {
     <div class="flex items-center justify-between gap-2">
       <span class="text-sm opacity-70">{{ stat.label }}</span>
-      <span class="w-16 text-right font-semibold">{{ stat.value }} m</span>
+      <span class="w-16 text-right computed" [appTooltip]="stat.title">{{ stat.value }} m</span>
     </div>
   }
 </div>

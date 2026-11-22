@@ -13,11 +13,12 @@ import { bonus, formatPrice } from '../character.utils';
 import { WeaponAdd } from './weapon-add/weapon-add';
 import { WeaponForm } from './weapon-form/weapon-form';
 import { damageTotal, formatDamage, qualityLabel, rangeTotal } from './weapon.utils';
+import { Tooltip } from '@game/shared/tooltip';
 
 /** The weapons of the character: copied from the manual or custom, all editable. */
 @Component({
   selector: 'app-weapons',
-  imports: [OrnateBox, ConfirmDelete, WeaponAdd, WeaponForm],
+  imports: [Tooltip, OrnateBox, ConfirmDelete, WeaponAdd, WeaponForm],
   templateUrl: './weapons.html',
   styleUrl: './weapons.css',
 })

@@ -18,8 +18,9 @@
     appAutoFocus
   />
 } @else {
+  <!-- `editable` (styles.css): highlighted on hover, so it reads as editable -->
   <span
-    class="cursor-pointer"
+    class="editable"
     [class]="(showAffordance() ? 'border-b border-dotted border-primary ' : '') + valueClass()"
     (click)="startEdit()"
   >

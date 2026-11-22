@@ -2,10 +2,11 @@ import { Component, computed, input, output, signal } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { ExpIcon } from '@game/shared/icons/exp-icon/exp-icon';
 import { Character, UpdateCharacterStatsBody } from '@game/warhammer/sheet/sheet.types';
+import { Tooltip } from '@game/shared/tooltip';
 
 @Component({
   selector: 'app-experience',
-  imports: [ExpIcon, EditableNumber],
+  imports: [Tooltip, ExpIcon, EditableNumber],
   templateUrl: './experience.html',
   // a section of the Statistiche box: no box of its own
   host: { class: 'block' },

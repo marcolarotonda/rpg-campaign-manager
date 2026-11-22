@@ -24,9 +24,11 @@
       (valueUpdate)="onSpentExperienceUpdate($event)"
     />
   </div>
-  <div class="flex items-center justify-between gap-2" title="Attuali + Spesi">
+  <div class="flex items-center justify-between gap-2">
     <span class="text-sm opacity-70">Totali</span>
-    <span class="w-16 text-right font-semibold">{{ totalExperience() }}</span>
+    <span class="w-16 text-right computed" appTooltip="Attuali + Spesi">{{
+      totalExperience()
+    }}</span>
   </div>
 
   @if (experienceError()) {

@@ -43,7 +43,7 @@
         (valueUpdate)="maxUpdate.emit($event)"
       />
     } @else {
-      <span class="font-semibold text-base">{{ max() }}</span>
+      <span class="computed text-base" [appTooltip]="maxTitle()">{{ max() }}</span>
     }
   </span>
 </div>
