@@ -1,35 +1,59 @@
 <div class="flex flex-col gap-2">
   @for (pool of pools(); track pool.label) {
-    <!-- drag the slider or type the numbers, as for health and mana in LUT -->
-    <app-gauge-stat
-      [label]="pool.label"
-      [current]="pool.current.value"
-      [max]="pool.max.value"
-      [rangeColorClass]="pool.rangeClass"
-      labelClass="w-28"
-      [showAffordance]="false"
-      [min]="0"
-      [maxEditable]="pool.max.field !== null"
-      (currentUpdate)="onUpdate(pool.current.field, $event)"
-      (maxUpdate)="onUpdate(pool.max.field, $event)"
-    >
-      @switch (pool.icon) {
-        @case ('health') {
-          <app-health-icon icon sizeClass="w-7 h-7 shrink-0" />
+    <!-- the value the pool depends on first, so the row reads source → pool -->
+    <div class="flex items-center gap-3">
+      <!-- same width in every row, empty for Ferite; on narrow screens only icon and number -->
+      <span class="flex items-center gap-1.5 shrink-0 w-14 sm:w-36">
+        @if (pool.source; as source) {
+          @switch (source.icon) {
+            @case ('fate') {
+              <app-fate-icon sizeClass="w-5 h-5 shrink-0" />
+            }
+            @case ('resilience') {
+              <app-resilience-icon sizeClass="w-5 h-5 shrink-0" />
+            }
+          }
+          <!-- fixed width: the numbers of Fato and Resilienza line up in one column -->
+          <span class="hidden sm:block sm:w-20 shrink-0 text-sm opacity-70">{{
+            source.label
+          }}</span>
+          <app-editable-number
+            [value]="source.stat.value"
+            valueClass="w-6 font-semibold text-base"
+            [showAffordance]="false"
+            [min]="0"
+            [attr.title]="source.label"
+            (valueUpdate)="onUpdate(source.stat.field, $event)"
+          />
         }
-        @case ('fate') {
-          <app-fate-icon icon sizeClass="w-7 h-7 shrink-0" />
+      </span>
+
+      <!-- drag the slider or type the numbers, as for health and mana in LUT -->
+      <app-gauge-stat
+        class="block flex-1 min-w-0"
+        [label]="pool.label"
+        [current]="pool.current.value"
+        [max]="pool.max.value"
+        [rangeColorClass]="pool.rangeClass"
+        labelClass="w-28"
+        [showAffordance]="false"
+        [min]="0"
+        [maxEditable]="pool.max.field !== null"
+        (currentUpdate)="onUpdate(pool.current.field, $event)"
+        (maxUpdate)="onUpdate(pool.max.field, $event)"
+      >
+        @switch (pool.icon) {
+          @case ('health') {
+            <app-health-icon icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('fortune') {
+            <app-fortune-icon icon sizeClass="w-7 h-7 shrink-0" />
+          }
+          @case ('resolve') {
+            <app-resolve-icon icon sizeClass="w-7 h-7 shrink-0" />
+          }
         }
-        @case ('fortune') {
-          <app-fortune-icon icon sizeClass="w-7 h-7 shrink-0" />
-        }
-        @case ('resilience') {
-          <app-resilience-icon icon sizeClass="w-7 h-7 shrink-0" />
-        }
-        @case ('resolve') {
-          <app-resolve-icon icon sizeClass="w-7 h-7 shrink-0" />
-        }
-      }
-    </app-gauge-stat>
+      </app-gauge-stat>
+    </div>
   }
 </div>

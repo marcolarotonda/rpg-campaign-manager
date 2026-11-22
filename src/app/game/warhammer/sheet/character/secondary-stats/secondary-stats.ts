@@ -1,5 +1,6 @@
 import { Component, computed, input, output } from '@angular/core';
 import { GaugeStat } from '@game/shared/gauge-stat/gauge-stat';
+import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { FateIcon } from '@game/shared/icons/fate-icon/fate-icon';
 import { FortuneIcon } from '@game/shared/icons/fortune-icon/fortune-icon';
 import { HealthIcon } from '@game/shared/icons/health-icon/health-icon';
@@ -16,7 +17,15 @@ type Stat = { field: CharacterStatField | null; value: number };
 
 @Component({
   selector: 'app-secondary-stats',
-  imports: [HealthIcon, FateIcon, FortuneIcon, ResilienceIcon, ResolveIcon, GaugeStat],
+  imports: [
+    HealthIcon,
+    FortuneIcon,
+    ResolveIcon,
+    FateIcon,
+    ResilienceIcon,
+    GaugeStat,
+    EditableNumber,
+  ],
   templateUrl: './secondary-stats.html',
   // a section of the Statistiche box: no box of its own
   host: { class: 'block' },
@@ -28,8 +37,9 @@ export class SecondaryStats {
   statsUpdate = output<UpdateCharacterStatsBody>();
 
   /**
-   * The pools shown as "current / max", one per row with a slider. Fortuna is refilled by
-   * Fato and Risolutezza by Resilienza: each pair shares a color.
+   * The pools shown as "current / max", one per row with a slider. Fato and Resilienza are single
+   * values (no max) shown at the start of the row of the pool they refill, Fortuna and Risolutezza;
+   * Ferite has none, its column stays empty so that the pools line up.
    */
   pools = computed(() => {
     const c = this.character();
@@ -42,13 +52,7 @@ export class SecondaryStats {
         current: stat('healthCurrent'),
         // derived from characteristics and talents
         max: { field: null, value: c.healthMax },
-      },
-      {
-        icon: 'fate',
-        label: 'Fato',
-        rangeClass: 'range-accent',
-        current: stat('fateCurrent'),
-        max: stat('fateMax'),
+        source: null,
       },
       {
         icon: 'fortune',
@@ -56,13 +60,7 @@ export class SecondaryStats {
         rangeClass: 'range-accent',
         current: stat('fortuneCurrent'),
         max: stat('fortuneMax'),
-      },
-      {
-        icon: 'resilience',
-        label: 'Resilienza',
-        rangeClass: 'range-info',
-        current: stat('resilienceCurrent'),
-        max: stat('resilienceMax'),
+        source: { icon: 'fate', label: 'Fato', stat: stat('fate') },
       },
       {
         icon: 'resolve',
@@ -70,6 +68,7 @@ export class SecondaryStats {
         rangeClass: 'range-info',
         current: stat('resolveCurrent'),
         max: stat('resolveMax'),
+        source: { icon: 'resilience', label: 'Resilienza', stat: stat('resilience') },
       },
     ] as const;
   });
