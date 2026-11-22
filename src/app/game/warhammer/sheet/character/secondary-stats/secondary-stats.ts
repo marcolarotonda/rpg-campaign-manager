@@ -51,7 +51,10 @@ export class SecondaryStats {
         rangeClass: 'range-error',
         current: stat('healthCurrent'),
         max: c.healthMax,
-        maxTitle: 'BF + 2×BR + BVol, più BR per ogni grado di Gagliardo',
+        // races without strength (e.g. Halfling) skip BF
+        maxTitle:
+          (c.race.woundsUseStrength ? 'BF + ' : '') +
+          '2×BR + BVol, più BR per ogni grado di Gagliardo',
         source: null,
       },
       {

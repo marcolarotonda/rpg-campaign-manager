@@ -223,7 +223,8 @@ export type ArmourWornChange = { id: number; worn: boolean };
 export type Character = {
   id: number;
   name: string;
-  race: NamedRef;
+  /** woundsUseStrength: false for races whose max wounds skip BF (e.g. Halfling) */
+  race: NamedRef & { woundsUseStrength: boolean };
   career: { id: number; name: string; class: NamedRef; level: number; levelName: string };
   tier: NamedRef;
   standing: number;
