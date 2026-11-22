@@ -12,8 +12,7 @@ import {
   UpdateCharacterStatsBody,
 } from '@game/warhammer/sheet/sheet.types';
 
-/** A stat with no field is computed by the backend: shown, not editable. */
-type Stat = { field: CharacterStatField | null; value: number };
+type Stat = { field: CharacterStatField; value: number };
 
 @Component({
   selector: 'app-secondary-stats',
@@ -39,7 +38,8 @@ export class SecondaryStats {
   /**
    * The pools shown as "current / max", one per row with a slider. Fato and Resilienza are single
    * values (no max) shown at the start of the row of the pool they refill, Fortuna and Risolutezza;
-   * Ferite has none, its column stays empty so that the pools line up.
+   * Ferite has none, its column stays empty so that the pools line up. The max of every pool is
+   * computed by the backend: shown, not editable.
    */
   pools = computed(() => {
     const c = this.character();
@@ -50,8 +50,8 @@ export class SecondaryStats {
         label: 'Ferite',
         rangeClass: 'range-error',
         current: stat('healthCurrent'),
-        // derived from characteristics and talents
-        max: { field: null, value: c.healthMax },
+        // characteristics + Gagliardo
+        max: c.healthMax,
         source: null,
       },
       {
@@ -59,7 +59,8 @@ export class SecondaryStats {
         label: 'Fortuna',
         rangeClass: 'range-accent',
         current: stat('fortuneCurrent'),
-        max: stat('fortuneMax'),
+        // fate + Fortunato
+        max: c.fortuneMax,
         source: { icon: 'fate', label: 'Fato', stat: stat('fate') },
       },
       {
@@ -67,15 +68,14 @@ export class SecondaryStats {
         label: 'Risolutezza',
         rangeClass: 'range-info',
         current: stat('resolveCurrent'),
-        max: stat('resolveMax'),
+        // resilience + Risoluto
+        max: c.resolveMax,
         source: { icon: 'resilience', label: 'Resilienza', stat: stat('resilience') },
       },
     ] as const;
   });
 
-  onUpdate(field: CharacterStatField | null, value: number) {
-    if (field !== null) {
-      this.statsUpdate.emit({ [field]: value });
-    }
+  onUpdate(field: CharacterStatField, value: number) {
+    this.statsUpdate.emit({ [field]: value });
   }
 }

@@ -238,17 +238,34 @@ export class Sheet {
     this.statsErrorMessage.set('');
 
     this.sheetService.updateStats(changes).subscribe({
-      // nothing else on the sheet depends on these: no reload needed; the backend caps the
-      // current wounds to the max wounds, and so does the local patch
-      next: () =>
-        this.character.update(
-          (c) =>
-            c && {
-              ...c,
-              ...changes,
-              healthCurrent: Math.min(changes.healthCurrent ?? c.healthCurrent, c.healthMax),
-            },
-        ),
+      next: () => {
+        // fate and resilience move the max of fortune and resolve, and with it their current
+        // value: reloaded rather than patched locally
+        if (changes.fate !== undefined || changes.resilience !== undefined) {
+          this.refreshSheet(
+            () => {},
+            () =>
+              this.statsErrorMessage.set(
+                'Statistiche salvate, ma impossibile ricaricare la scheda.',
+              ),
+          );
+          return;
+        }
+        // nothing else depends on the other stats: patched locally, capping the current value
+        // of the pools to their max as the backend does
+        this.character.update((c) => {
+          if (!c) {
+            return c;
+          }
+          const next = { ...c, ...changes };
+          return {
+            ...next,
+            healthCurrent: Math.min(next.healthCurrent, next.healthMax),
+            fortuneCurrent: Math.min(next.fortuneCurrent, next.fortuneMax),
+            resolveCurrent: Math.min(next.resolveCurrent, next.resolveMax),
+          };
+        });
+      },
       error: () => this.statsErrorMessage.set('Impossibile salvare le statistiche.'),
     });
   }

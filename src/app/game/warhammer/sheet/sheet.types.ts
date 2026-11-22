@@ -237,10 +237,12 @@ export type Character = {
   /** a single value, spent and awarded: no max */
   fate: number;
   fortuneCurrent: number;
+  /** computed by the backend: fate + advances of Fortunato */
   fortuneMax: number;
   /** a single value, as fate */
   resilience: number;
   resolveCurrent: number;
+  /** computed by the backend: resilience + advances of Risoluto */
   resolveMax: number;
   extraPoints: number;
   /** not spent yet; the total is expActual + expSpent */
@@ -257,15 +259,16 @@ export type Character = {
   armour: CharacterArmour[];
 };
 
-/** The numeric stats the user can set freely, each one independent of the others. */
+/**
+ * The numeric stats the user can set. The max of the pools is computed by the backend, which caps
+ * their current value to it.
+ */
 export type CharacterStatField =
   | 'healthCurrent'
   | 'fate'
   | 'fortuneCurrent'
-  | 'fortuneMax'
   | 'resilience'
   | 'resolveCurrent'
-  | 'resolveMax'
   | 'movement'
   | 'extraPoints'
   | 'expActual'

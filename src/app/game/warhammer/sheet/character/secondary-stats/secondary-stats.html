@@ -33,14 +33,13 @@
         class="block flex-1 min-w-0"
         [label]="pool.label"
         [current]="pool.current.value"
-        [max]="pool.max.value"
+        [max]="pool.max"
         [rangeColorClass]="pool.rangeClass"
         labelClass="w-28"
         [showAffordance]="false"
         [min]="0"
-        [maxEditable]="pool.max.field !== null"
+        [maxEditable]="false"
         (currentUpdate)="onUpdate(pool.current.field, $event)"
-        (maxUpdate)="onUpdate(pool.max.field, $event)"
       >
         @switch (pool.icon) {
           @case ('health') {
