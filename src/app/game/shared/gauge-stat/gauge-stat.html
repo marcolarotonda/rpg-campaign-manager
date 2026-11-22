@@ -7,7 +7,7 @@
 
   <input
     type="range"
-    [class]="'range range-sm flex-1 ' + rangeColorClass()"
+    [class]="'range range-sm flex-1 min-w-0 ' + rangeColorClass()"
     min="0"
     [max]="sliderMax()"
     [value]="displayValue()"
@@ -15,26 +15,34 @@
     (change)="onSliderChange($event)"
   />
 
-  <app-editable-number
-    [value]="displayValue()"
-    [editSeed]="current()"
-    valueClass="w-14 text-right font-semibold text-base"
-    [showAffordance]="showAffordance()"
-    [min]="min()"
-    (valueUpdate)="currentUpdate.emit($event)"
-  />
-
-  <span>/</span>
-
-  @if (maxEditable()) {
+  <!--
+    the numbers sit in fixed-width boxes: the slider, the only flexible item, keeps the same
+    length whatever the digits, in every row and while a number is being edited
+  -->
+  <span class="w-14 shrink-0 text-right">
     <app-editable-number
-      [value]="max()"
-      valueClass="w-14 font-semibold text-base"
+      [value]="displayValue()"
+      [editSeed]="current()"
+      valueClass="w-full text-right font-semibold text-base"
       [showAffordance]="showAffordance()"
       [min]="min()"
-      (valueUpdate)="maxUpdate.emit($event)"
+      (valueUpdate)="currentUpdate.emit($event)"
     />
-  } @else {
-    <span class="w-14 font-semibold text-base">{{ max() }}</span>
-  }
+  </span>
+
+  <span class="shrink-0">/</span>
+
+  <span class="w-14 shrink-0">
+    @if (maxEditable()) {
+      <app-editable-number
+        [value]="max()"
+        valueClass="w-full font-semibold text-base"
+        [showAffordance]="showAffordance()"
+        [min]="min()"
+        (valueUpdate)="maxUpdate.emit($event)"
+      />
+    } @else {
+      <span class="font-semibold text-base">{{ max() }}</span>
+    }
+  </span>
 </div>
