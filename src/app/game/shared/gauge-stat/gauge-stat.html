@@ -26,11 +26,15 @@
 
   <span>/</span>
 
-  <app-editable-number
-    [value]="max()"
-    valueClass="w-14 font-semibold text-base"
-    [showAffordance]="showAffordance()"
-    [min]="min()"
-    (valueUpdate)="maxUpdate.emit($event)"
-  />
+  @if (maxEditable()) {
+    <app-editable-number
+      [value]="max()"
+      valueClass="w-14 font-semibold text-base"
+      [showAffordance]="showAffordance()"
+      [min]="min()"
+      (valueUpdate)="maxUpdate.emit($event)"
+    />
+  } @else {
+    <span class="w-14 font-semibold text-base">{{ max() }}</span>
+  }
 </div>

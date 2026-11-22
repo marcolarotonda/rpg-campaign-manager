@@ -11,7 +11,8 @@ import {
   UpdateCharacterStatsBody,
 } from '@game/warhammer/sheet/sheet.types';
 
-type Stat = { field: CharacterStatField; value: number };
+/** A stat with no field is computed by the backend: shown, not editable. */
+type Stat = { field: CharacterStatField | null; value: number };
 
 @Component({
   selector: 'app-secondary-stats',
@@ -39,7 +40,8 @@ export class SecondaryStats {
         label: 'Ferite',
         rangeClass: 'range-error',
         current: stat('healthCurrent'),
-        max: stat('healthMax'),
+        // derived from characteristics and talents
+        max: { field: null, value: c.healthMax },
       },
       {
         icon: 'fate',
@@ -72,7 +74,9 @@ export class SecondaryStats {
     ] as const;
   });
 
-  onUpdate(field: CharacterStatField, value: number) {
-    this.statsUpdate.emit({ [field]: value });
+  onUpdate(field: CharacterStatField | null, value: number) {
+    if (field !== null) {
+      this.statsUpdate.emit({ [field]: value });
+    }
   }
 }

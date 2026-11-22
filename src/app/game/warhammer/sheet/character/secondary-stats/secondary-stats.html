@@ -9,6 +9,7 @@
       labelClass="w-28"
       [showAffordance]="false"
       [min]="0"
+      [maxEditable]="pool.max.field !== null"
       (currentUpdate)="onUpdate(pool.current.field, $event)"
       (maxUpdate)="onUpdate(pool.max.field, $event)"
     >

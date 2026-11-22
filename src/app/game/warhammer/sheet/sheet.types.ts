@@ -232,6 +232,7 @@ export type Character = {
   talents: CharacterTalent[];
   movement: number;
   healthCurrent: number;
+  /** computed by the backend from characteristics and talents: read only */
   healthMax: number;
   fateCurrent: number;
   fateMax: number;
@@ -259,7 +260,6 @@ export type Character = {
 /** The numeric stats the user can set freely, each one independent of the others. */
 export type CharacterStatField =
   | 'healthCurrent'
-  | 'healthMax'
   | 'fateCurrent'
   | 'fateMax'
   | 'fortuneCurrent'

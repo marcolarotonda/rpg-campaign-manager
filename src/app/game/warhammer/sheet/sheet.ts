@@ -238,8 +238,17 @@ export class Sheet {
     this.statsErrorMessage.set('');
 
     this.sheetService.updateStats(changes).subscribe({
-      // nothing else on the sheet depends on these: no reload needed
-      next: () => this.character.update((c) => (c ? { ...c, ...changes } : c)),
+      // nothing else on the sheet depends on these: no reload needed; the backend caps the
+      // current wounds to the max wounds, and so does the local patch
+      next: () =>
+        this.character.update(
+          (c) =>
+            c && {
+              ...c,
+              ...changes,
+              healthCurrent: Math.min(changes.healthCurrent ?? c.healthCurrent, c.healthMax),
+            },
+        ),
       error: () => this.statsErrorMessage.set('Impossibile salvare le statistiche.'),
     });
   }
@@ -308,16 +317,14 @@ export class Sheet {
     this.talentErrorMessage.set('');
 
     this.sheetService.updateTalentAdvancement(update).subscribe({
-      // nothing on the sheet derives from it: patched locally, no reload
+      // reloaded rather than patched locally: the wounds depend on some talents (Gagliardo)
       next: () =>
-        this.character.update(
-          (character) =>
-            character && {
-              ...character,
-              talents: character.talents.map((t) =>
-                t.id === update.specializationId ? { ...t, advancement: update.advancement } : t,
-              ),
-            },
+        this.refreshSheet(
+          () => {},
+          () =>
+            this.talentErrorMessage.set(
+              'Grado del talento salvato, ma impossibile ricaricare la scheda.',
+            ),
         ),
       error: () => this.talentErrorMessage.set('Impossibile salvare il grado del talento.'),
     });
@@ -327,15 +334,13 @@ export class Sheet {
     this.talentErrorMessage.set('');
 
     this.sheetService.removeTalent(specializationId).subscribe({
-      // nothing on the sheet derives from it: patched locally, no reload (the add panel
-      // reloads the available list each time it opens)
+      // reloaded rather than patched locally: the wounds depend on some talents (Gagliardo);
+      // the add panel reloads the available list each time it opens
       next: () =>
-        this.character.update(
-          (character) =>
-            character && {
-              ...character,
-              talents: character.talents.filter((t) => t.id !== specializationId),
-            },
+        this.refreshSheet(
+          () => {},
+          () =>
+            this.talentErrorMessage.set('Talento rimosso, ma impossibile ricaricare la scheda.'),
         ),
       error: () => this.talentErrorMessage.set('Impossibile rimuovere il talento.'),
     });

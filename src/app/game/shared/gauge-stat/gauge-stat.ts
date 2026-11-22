@@ -18,6 +18,8 @@ export class GaugeStat {
   showAffordance = input(true);
   /** Lowest value accepted when typing current or max; no limit by default. */
   min = input<number | null>(null);
+  /** False for a max computed elsewhere: shown, not editable. */
+  maxEditable = input(true);
 
   currentUpdate = output<number>();
   maxUpdate = output<number>();
