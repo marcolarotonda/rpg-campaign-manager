@@ -49,12 +49,14 @@ export class Weapons {
     return this.weapons().map((w) => {
       const range = w.kind === 'melee' ? w.reach : w.range;
       const rangeMetres = w.kind === 'ranged' ? rangeTotal(w.range, sb) : null;
+      // shown bare, signed as a damage without the Strength Bonus: "+7"
+      const total = damageTotal(w, sb);
       return {
         weapon: w,
         reachOrRange: range ?? '–',
         rangeMetres,
         damage: formatDamage(w),
-        damageTotal: damageTotal(w, sb),
+        damageTotal: total === null ? null : total < 0 ? String(total) : `+${total}`,
         qualities: w.qualities.map((q) => ({
           id: q.id,
           label: qualityLabel(q),

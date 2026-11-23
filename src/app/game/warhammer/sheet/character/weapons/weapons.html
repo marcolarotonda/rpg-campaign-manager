@@ -46,13 +46,16 @@
               <td class="py-1 pr-2 whitespace-nowrap">
                 @if (row.damage === null) {
                   <span class="opacity-50">–</span>
+                } @else if (row.damageTotal !== null) {
+                  <span
+                    class="computed"
+                    [appTooltip]="row.damage + ' (Bonus Forza ' + strengthBonus() + ')'"
+                    >{{ row.damageTotal }}</span
+                  >
                 } @else {
-                  {{ row.damage }}
-                  @if (row.damageTotal !== null) {
-                    <span class="computed" [appTooltip]="'Con Bonus Forza ' + strengthBonus()"
-                      >({{ row.damageTotal }})</span
-                    >
-                  }
+                  <span appTooltip="Danno fisso: non dipende dal Bonus Forza">{{
+                    row.damage
+                  }}</span>
                 }
               </td>
               <td class="py-1 pr-2">
