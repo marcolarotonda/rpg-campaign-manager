@@ -13,13 +13,15 @@
       </div>
     }
   </div>
-  <p class="text-sm opacity-70 mb-3">
-    Contano solo le armature indossate.
+  <p class="text-sm opacity-70">
     @if (shield() > 0) {
-      Scudo: +{{ shield() }} PA su tutte le locazioni, solo in parata.
+      Se ti difendi con lo scudo: +{{ shield() }} PA su tutte le locazioni.
     } @else {
       Nessuno scudo impugnato.
     }
+  </p>
+  <p class="text-sm opacity-70 mb-3">
+    Spunta «Indossata» su un'armatura per aggiungere i suoi PA alle locazioni.
   </p>
 
   @if (rows().length === 0) {
