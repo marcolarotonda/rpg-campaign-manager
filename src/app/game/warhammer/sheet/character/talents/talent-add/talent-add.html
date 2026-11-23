@@ -30,11 +30,14 @@
               type="button"
               class="w-full flex items-baseline gap-2 text-left rounded-sm border border-base-300 bg-base-100 px-2 py-1.5 cursor-pointer transition-colors hover:border-success hover:bg-success/10 disabled:cursor-not-allowed disabled:opacity-50"
               [disabled]="isAdding()"
-              [appTooltip]="row.tests ? 'Prove: ' + row.tests : null"
+              [appTooltip]="row.tooltip"
               (click)="selectTalent(row.id, panel)"
             >
               <span class="text-success font-bold">+</span>
               <span class="flex-1">{{ row.name }}</span>
+              @if (row.automatic) {
+                <span class="badge badge-sm badge-outline badge-info shrink-0">Automatico</span>
+              }
               <span class="text-sm opacity-70 shrink-0">Max: {{ row.max }}</span>
             </button>
           </li>

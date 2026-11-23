@@ -13,6 +13,13 @@
                 >›</span
               >
               {{ row.name }}
+              @if (row.automatic) {
+                <span
+                  class="badge badge-sm badge-outline badge-info ml-1 align-middle"
+                  [appTooltip]="row.automatic"
+                  >Automatico</span
+                >
+              }
             </summary>
             <div class="pl-4 pt-1 text-sm flex flex-col gap-1">
               <p>

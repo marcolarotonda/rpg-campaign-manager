@@ -26,7 +26,7 @@ export class Characteristics {
       current: currentValue(c),
       currentFormula:
         c.talentBonus > 0
-          ? `Base + Avanzamenti + ${c.talentBonus} da talenti`
+          ? `Base + Avanzamenti + ${c.talentBonus} (${c.talentBonusSource ?? 'talenti'})`
           : 'Base + Avanzamenti',
       bonus: bonus(c),
     })),

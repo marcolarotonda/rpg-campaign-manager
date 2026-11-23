@@ -38,7 +38,11 @@ export class TalentAdd {
         id: t.id,
         name: talentName(t),
         max: talentMaxDescription(t.max),
-        tests: t.tests,
+        automatic: t.automatic,
+        tooltip:
+          [t.automatic && `Automatico: ${t.automatic}`, t.tests && `Prove: ${t.tests}`]
+            .filter(Boolean)
+            .join(' · ') || null,
       }))
       .filter((row) => normalize(row.name).includes(query));
   });

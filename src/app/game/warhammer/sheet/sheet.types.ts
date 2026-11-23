@@ -56,6 +56,8 @@ export type CharacterTalent = {
   /** How many times it is taken, at least 1. */
   advancement: number;
   max: TalentMax;
+  /** What the sheet computes for it (e.g. Forzuto), from the backend; null when applied by hand. */
+  automatic: string | null;
 };
 
 /** A talent specialization the character can add to its sheet. */
@@ -68,6 +70,8 @@ export type AvailableTalent = {
   group: boolean;
   tests: string | null;
   max: TalentMax;
+  /** What the sheet computes for it (e.g. Forzuto); null when applied by hand. */
+  automatic: string | null;
 };
 
 export type TalentAdvancementUpdate = { specializationId: number; advancement: number };
@@ -77,6 +81,8 @@ export type CharacterCharacteristic = NamedRef & {
   value: number;
   /** +5 from talents such as Forzuto: computed by the backend, read only */
   talentBonus: number;
+  /** the talent giving talentBonus (e.g. "Forzuto"), null without bonus */
+  talentBonusSource: string | null;
   advancement: number;
 };
 

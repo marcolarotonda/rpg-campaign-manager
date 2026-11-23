@@ -44,6 +44,7 @@ export class Talents {
       maxDescription: talentMaxDescription(t.max),
       tests: t.tests,
       description: t.description,
+      automatic: t.automatic,
     })),
   );
 
