@@ -1,5 +1,6 @@
 <app-inline-add-panel
   #panel
+  [closeOnOutsideClick]="!isCustom()"
   toggleLabel="+ Aggiungi arma"
   [panelTitle]="isCustom() ? 'Arma personalizzata' : 'Scegli un\'arma del manuale'"
   (opened)="onOpened()"
