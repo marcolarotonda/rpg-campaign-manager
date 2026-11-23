@@ -20,8 +20,8 @@ const EDGE = 8;
     '(pointerdown)': 'onPointerDown($event)',
     '(window:scroll)': 'hide()',
     '(window:resize)': 'hide()',
-    // the help cursor hints that there is something to read
-    '[style.cursor]': "text() ? 'help' : null",
+    // the help cursor hints that there is something to read; a button keeps its own cursor
+    '[style.cursor]': "text() && !interactive ? 'help' : null",
   },
 })
 export class Tooltip implements OnDestroy {
@@ -29,6 +29,7 @@ export class Tooltip implements OnDestroy {
 
   private element = inject<ElementRef<HTMLElement>>(ElementRef);
   private document = inject(DOCUMENT);
+  protected interactive = ['BUTTON', 'A'].includes(this.element.nativeElement.tagName);
   private tip: HTMLElement | null = null;
 
   show() {

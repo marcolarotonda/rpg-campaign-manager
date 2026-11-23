@@ -15,11 +15,12 @@ import { qualityLabel } from '../weapons/weapon.utils';
 import { ArmourAdd } from './armour-add/armour-add';
 import { ArmourForm } from './armour-form/armour-form';
 import { HIT_LOCATIONS, locationPoints, locationsLabel, shieldPoints } from './armour.utils';
+import { Tooltip } from '@game/shared/tooltip';
 
 /** The armour of the character, with the Armour Points of each hit location. */
 @Component({
   selector: 'app-armour',
-  imports: [OrnateBox, ConfirmDelete, ArmourAdd, ArmourForm],
+  imports: [OrnateBox, ConfirmDelete, ArmourAdd, ArmourForm, Tooltip],
   templateUrl: './armour.html',
   styleUrl: './armour.css',
 })

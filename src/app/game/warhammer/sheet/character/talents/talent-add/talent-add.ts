@@ -4,6 +4,7 @@ import { AutoFocus } from '@game/shared/auto-focus';
 import { InlineAddPanel } from '@game/shared/inline-add-panel/inline-add-panel';
 import { AvailableTalent } from '@game/warhammer/sheet/sheet.types';
 import { talentMaxDescription, talentName } from '../../character.utils';
+import { Tooltip } from '@game/shared/tooltip';
 
 /** Lower case, without accents: "Abilità" matches "abilita". */
 const normalize = (text: string) =>
@@ -14,7 +15,7 @@ const normalize = (text: string) =>
 
 @Component({
   selector: 'app-talent-add',
-  imports: [InlineAddPanel, FormsModule, AutoFocus],
+  imports: [InlineAddPanel, FormsModule, AutoFocus, Tooltip],
   templateUrl: './talent-add.html',
   styleUrl: './talent-add.css',
 })

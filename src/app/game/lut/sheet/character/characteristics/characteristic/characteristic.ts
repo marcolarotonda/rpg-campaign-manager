@@ -5,10 +5,11 @@ import {
   UpdateCharacteristicValueBody,
 } from '@game/lut/sheet/character/characteristics/characteristics.types';
 import { NumericCharacteristicValueField } from './characteristic.types';
+import { Tooltip } from '@game/shared/tooltip';
 
 @Component({
   selector: 'li[app-characteristic]',
-  imports: [EditableNumber],
+  imports: [EditableNumber, Tooltip],
   templateUrl: './characteristic.html',
   styleUrl: './characteristic.css',
 })

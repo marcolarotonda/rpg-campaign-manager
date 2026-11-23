@@ -7,6 +7,7 @@ import { formatPrice } from '../../character.utils';
 import { qualityLabel } from '../../weapons/weapon.utils';
 import { ArmourForm } from '../armour-form/armour-form';
 import { locationsLabel } from '../armour.utils';
+import { Tooltip } from '@game/shared/tooltip';
 
 /** Lower case, without accents. */
 const normalize = (text: string) =>
@@ -18,7 +19,7 @@ const normalize = (text: string) =>
 /** Picks a piece of armour of the manual (copied to the character) or opens the custom form. */
 @Component({
   selector: 'app-armour-add',
-  imports: [InlineAddPanel, FormsModule, AutoFocus, ArmourForm],
+  imports: [InlineAddPanel, FormsModule, AutoFocus, ArmourForm, Tooltip],
   templateUrl: './armour-add.html',
   styleUrl: './armour-add.css',
 })

@@ -26,13 +26,13 @@
               <td class="py-1 pr-2">
                 {{ row.weapon.name }}
                 @if (row.weapon.notes) {
-                  <span class="cursor-help opacity-60" [title]="row.weapon.notes">ⓘ</span>
+                  <span class="cursor-help opacity-60" [appTooltip]="row.weapon.notes">ⓘ</span>
                 }
               </td>
               <td class="py-1 pr-2 text-sm">
                 {{ row.weapon.group }}
                 @if (row.weapon.twoHanded) {
-                  <span class="opacity-70" title="A due mani">(2M)</span>
+                  <span class="opacity-70" appTooltip="A due mani">(2M)</span>
                 }
               </td>
               <td class="py-1 pr-2 text-sm whitespace-nowrap">
@@ -61,7 +61,7 @@
                     <span
                       class="cursor-help rounded-sm border px-1.5 text-xs leading-5"
                       [class]="q.flaw ? 'border-error/60 text-error' : 'border-base-300'"
-                      [title]="q.description"
+                      [appTooltip]="q.description"
                       >{{ q.label }}</span
                     >
                   } @empty {

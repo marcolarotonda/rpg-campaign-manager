@@ -1,6 +1,7 @@
 import { Component, computed, input, model } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ItemQuality, QualityOption } from '@game/warhammer/sheet/sheet.types';
+import { Tooltip } from '@game/shared/tooltip';
 
 /** A Quality or Flaw being edited, with its option (for name, grade and description). */
 export type QualityDraft = { option: QualityOption; grade: number | null };
@@ -31,7 +32,7 @@ export function qualityDraftsToInput(drafts: QualityDraft[]) {
 /** The Qualities and Flaws of a weapon or an armour: chips with grade, plus a picker. */
 @Component({
   selector: 'app-quality-editor',
-  imports: [FormsModule],
+  imports: [FormsModule, Tooltip],
   templateUrl: './quality-editor.html',
   styleUrl: './quality-editor.css',
 })

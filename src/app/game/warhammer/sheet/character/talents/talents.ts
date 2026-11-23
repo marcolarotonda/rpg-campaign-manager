@@ -10,10 +10,11 @@ import {
 } from '@game/warhammer/sheet/sheet.types';
 import { bonus, talentMaxDescription, talentName } from '../character.utils';
 import { TalentAdd } from './talent-add/talent-add';
+import { Tooltip } from '@game/shared/tooltip';
 
 @Component({
   selector: 'app-talents',
-  imports: [OrnateBox, TalentAdd, ConfirmDelete, EditableNumber],
+  imports: [OrnateBox, TalentAdd, ConfirmDelete, EditableNumber, Tooltip],
   templateUrl: './talents.html',
   styleUrl: './talents.css',
 })

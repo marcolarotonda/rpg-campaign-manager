@@ -6,7 +6,7 @@
         <li
           class="flex items-center gap-1 rounded-sm border px-2 py-0.5 text-sm"
           [class]="q.option.kind === 'flaw' ? 'border-error/60' : 'border-base-300'"
-          [title]="q.option.description"
+          [appTooltip]="q.option.description"
         >
           <span>{{ q.option.name }}</span>
           @if (q.option.graded) {

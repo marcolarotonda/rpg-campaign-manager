@@ -29,7 +29,7 @@
               type="button"
               class="w-full flex items-baseline gap-2 text-left rounded-sm border border-base-300 bg-base-100 px-2 py-1.5 cursor-pointer transition-colors hover:border-success hover:bg-success/10 disabled:cursor-not-allowed disabled:opacity-50"
               [disabled]="isAdding()"
-              [title]="row.tests ? 'Prove: ' + row.tests : ''"
+              [appTooltip]="row.tests ? 'Prove: ' + row.tests : null"
               (click)="selectTalent(row.id, panel)"
             >
               <span class="text-success font-bold">+</span>

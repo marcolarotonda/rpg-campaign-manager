@@ -61,7 +61,7 @@
               <td class="py-1 pr-2">
                 {{ row.armour.name }}
                 @if (row.armour.notes) {
-                  <span class="cursor-help opacity-60" [title]="row.armour.notes">ⓘ</span>
+                  <span class="cursor-help opacity-60" [appTooltip]="row.armour.notes">ⓘ</span>
                 }
               </td>
               <td class="py-1 pr-2 text-sm">{{ row.armour.group }}</td>
@@ -76,7 +76,7 @@
                     <span
                       class="cursor-help rounded-sm border px-1.5 text-xs leading-5"
                       [class]="q.flaw ? 'border-error/60 text-error' : 'border-base-300'"
-                      [title]="q.description"
+                      [appTooltip]="q.description"
                       >{{ q.label }}</span
                     >
                   } @empty {

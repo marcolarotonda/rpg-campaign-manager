@@ -6,6 +6,7 @@ import { CatalogueWeapon, QualityOption, WeaponInput } from '@game/warhammer/she
 import { formatPrice } from '../../character.utils';
 import { formatDamage, qualityLabel } from '../weapon.utils';
 import { WeaponForm } from '../weapon-form/weapon-form';
+import { Tooltip } from '@game/shared/tooltip';
 
 /** Lower case, without accents: "Zweihänder" matches "zweihander". */
 const normalize = (text: string) =>
@@ -17,7 +18,7 @@ const normalize = (text: string) =>
 /** Picks a weapon of the manual (copied to the character) or opens the form of a custom one. */
 @Component({
   selector: 'app-weapon-add',
-  imports: [InlineAddPanel, FormsModule, AutoFocus, WeaponForm],
+  imports: [InlineAddPanel, FormsModule, AutoFocus, WeaponForm, Tooltip],
   templateUrl: './weapon-add.html',
   styleUrl: './weapon-add.css',
 })
