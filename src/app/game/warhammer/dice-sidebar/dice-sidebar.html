@@ -1,6 +1,6 @@
 <aside
   class="shrink-0 h-full bg-base-100 border-l-2 border-primary flex flex-col font-['EB_Garamond'] text-base-content transition-[width] duration-200"
-  [class]="collapsed() ? 'w-16' : 'w-64'"
+  [class]="collapsed() ? 'w-16' : 'w-68'"
 >
   <button
     type="button"
@@ -25,31 +25,31 @@
   @if (!collapsed()) {
     <div class="p-3 flex flex-col gap-3 border-b border-primary/30">
       <div class="flex flex-col gap-1">
-        <span class="text-xs uppercase tracking-wide opacity-70">Modificatore</span>
+        <span class="text-sm uppercase tracking-wide opacity-70">Modificatore</span>
         <div class="flex items-center gap-1.5">
-          <button type="button" class="btn btn-sm btn-outline" (click)="stepModifier(-10)">
+          <button type="button" class="btn btn-sm btn-outline text-[15px]" (click)="stepModifier(-10)">
             -10
           </button>
           <input
             type="number"
-            class="input input-sm input-bordered flex-1 min-w-0 text-center no-spinner"
+            class="input input-sm input-bordered text-[15px] flex-1 min-w-0 text-center no-spinner"
             aria-label="Modificatore"
             [(ngModel)]="draftModifier"
           />
-          <button type="button" class="btn btn-sm btn-outline" (click)="stepModifier(10)">
+          <button type="button" class="btn btn-sm btn-outline text-[15px]" (click)="stepModifier(10)">
             +10
           </button>
         </div>
       </div>
 
       <div class="flex flex-col gap-1">
-        <span class="text-xs uppercase tracking-wide opacity-70">Tira 1d100</span>
-        <span class="text-xs opacity-60">Clicca la difficoltà della prova per lanciare.</span>
+        <span class="text-sm uppercase tracking-wide opacity-70">Tira 1d100</span>
+        <span class="text-sm opacity-60">Clicca la difficoltà della prova per lanciare.</span>
         <div class="flex flex-col gap-1">
           @for (difficulty of difficulties; track difficulty.label) {
             <button
               type="button"
-              class="btn btn-sm w-full justify-between"
+              class="btn btn-sm w-full justify-between text-[15px]"
               [class]="lastDifficulty() === difficulty ? 'btn-primary' : 'btn-outline'"
               [attr.aria-label]="'Tira 1d100, ' + difficulty.label"
               (click)="roll(difficulty)"
@@ -65,41 +65,56 @@
 
   @if (!collapsed() && lastRoll(); as last) {
     <div class="p-3 border-b border-primary/30 flex flex-col gap-1.5">
-      <div class="flex items-end gap-4">
-        <div class="flex flex-col">
-          <span class="text-xs uppercase tracking-wide opacity-70">Modificato</span>
-          <span class="text-3xl font-semibold text-primary">{{ last.modifiedRoll }}</span>
-        </div>
-        <div class="flex flex-col">
-          <span class="text-xs uppercase tracking-wide opacity-70">Tiro</span>
-          <span class="text-xl">{{ last.roll.value }}</span>
-        </div>
-        @if (last.double) {
-          <span class="badge badge-sm badge-primary mb-1">Doppio</span>
-        }
+      <div class="flex flex-col">
+        <span class="text-sm uppercase tracking-wide opacity-70">Totale</span>
+        <span class="text-4xl font-semibold text-primary">{{ last.modifiedRoll }}</span>
       </div>
-      <p class="text-sm">
-        {{ last.difficulty.label }} {{ signed(rollModifier(last.difficulty)) }}
-        @if (last.modifier !== 0) {
-          · modificatore {{ signed(last.modifier) }}
-        }
-      </p>
-      @if (last.automatic) {
-        <p class="text-sm font-semibold">
-          {{
-            last.automatic === 'success'
-              ? 'Successo automatico (01–05).'
-              : 'Fallimento automatico (96–00).'
-          }}
-        </p>
+      @if (last.automatic || last.double) {
+        <div class="flex flex-wrap gap-1.5">
+          @if (last.automatic === 'success') {
+            <span class="badge badge-success" appTooltip="Il dado è uscito 01–05"
+              >Successo automatico</span
+            >
+          } @else if (last.automatic === 'failure') {
+            <span class="badge badge-error" appTooltip="Il dado è uscito 96–00"
+              >Fallimento automatico</span
+            >
+          }
+          @if (last.double) {
+            <span
+              class="badge badge-primary"
+              appTooltip="Critico se la prova riesce, fumble se fallisce"
+              >Doppio</span
+            >
+          }
+        </div>
       }
+      <dl class="text-base flex flex-col gap-0.5 tabular-nums">
+        <div class="flex justify-between items-baseline gap-2">
+          <dt class="font-semibold">Dado</dt>
+          <dd class="text-2xl font-semibold">{{ last.roll.value }}</dd>
+        </div>
+        <div class="flex justify-between gap-2 opacity-80">
+          <dt>Difficoltà {{ last.difficulty.label }}</dt>
+          <dd>{{ signed(rollModifier(last.difficulty)) }}</dd>
+        </div>
+        @if (last.modifier !== 0) {
+          <div class="flex justify-between gap-2 opacity-80">
+            <dt>Modificatore</dt>
+            <dd>{{ signed(last.modifier) }}</dd>
+          </div>
+        }
+      </dl>
     </div>
   }
 
   @if (!collapsed() && history().length > 0) {
     <div class="flex-1 min-h-0 overflow-y-auto p-3">
-      <p class="text-xs uppercase tracking-wide opacity-70 mb-2">Storico</p>
-      <ul class="flex flex-col gap-1 text-sm">
+      <div class="flex items-center justify-between mb-2">
+        <p class="text-sm uppercase tracking-wide opacity-70">Storico</p>
+        <app-confirm-delete label="Pulisci storico" (confirmed)="clearHistory()" />
+      </div>
+      <ul class="flex flex-col gap-1 text-base">
         @for (entry of history(); track entry.id) {
           <li class="opacity-80 flex justify-between gap-2">
             <span>{{ entry.difficulty.label }} {{ signed(entry.totalModifier) }}</span>

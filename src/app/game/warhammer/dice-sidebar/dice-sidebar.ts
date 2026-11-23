@@ -1,5 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ConfirmDelete } from '@game/shared/confirm-delete/confirm-delete';
+import { Tooltip } from '@game/shared/tooltip';
 import { DIFFICULTIES, Difficulty, rollModifier } from './dice-rules';
 import { DiceRollerService } from './dice-roller.service';
 
@@ -10,7 +12,7 @@ function signed(value: number): string {
 
 @Component({
   selector: 'app-dice-sidebar',
-  imports: [FormsModule],
+  imports: [FormsModule, Tooltip, ConfirmDelete],
   templateUrl: './dice-sidebar.html',
   styleUrl: './dice-sidebar.css',
 })
@@ -36,5 +38,9 @@ export class DiceSidebar {
   /** Choosing the difficulty rolls the d100. */
   roll(difficulty: Difficulty) {
     this.diceRoller.roll(difficulty, this.draftModifier() ?? 0);
+  }
+
+  clearHistory() {
+    this.diceRoller.clearHistory();
   }
 }

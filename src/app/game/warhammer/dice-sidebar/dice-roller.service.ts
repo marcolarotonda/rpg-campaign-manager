@@ -16,6 +16,11 @@ export class DiceRollerService {
     return this.push(this.d100(difficulty, modifier));
   }
 
+  /** Empties the history; the last roll stays shown. */
+  clearHistory() {
+    this.history.set([]);
+  }
+
   private d100(difficulty: Difficulty, modifier: number): D100Entry {
     const roll = rollD100();
     const totalModifier = rollModifier(difficulty) + modifier;
