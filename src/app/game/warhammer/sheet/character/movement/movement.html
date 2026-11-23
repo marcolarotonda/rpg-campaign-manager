@@ -5,7 +5,7 @@
     <span class="text-sm uppercase tracking-wide text-primary">Movimento</span>
   </div>
   <div class="flex items-center justify-between gap-2">
-    <span class="text-sm opacity-70">Movimento</span>
+    <span class="text-sm opacity-70">{{ fleetFooted() > 0 ? 'Base' : 'Movimento' }}</span>
     <app-editable-number
       [value]="character().movement"
       valueClass="w-16 text-right font-semibold text-base"
@@ -14,6 +14,14 @@
       (valueUpdate)="statsUpdate.emit({ movement: $event })"
     />
   </div>
+  @if (fleetFooted() > 0) {
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-sm opacity-70">Movimento</span>
+      <span class="w-16 text-right computed font-semibold" appTooltip="Base + Piè Veloce">{{
+        total()
+      }}</span>
+    </div>
+  }
   @for (stat of movement(); track stat.label) {
     <div class="flex items-center justify-between gap-2">
       <span class="text-sm opacity-70">{{ stat.label }}</span>
