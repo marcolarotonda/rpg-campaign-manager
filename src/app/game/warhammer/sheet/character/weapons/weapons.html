@@ -62,7 +62,7 @@
                 } @else if (row.damageTotal !== null) {
                   <span
                     class="computed"
-                    [appTooltip]="row.damage + ' (Bonus Forza ' + strengthBonus() + ')'"
+                    [appTooltip]="row.damageFormula"
                     >{{ row.damageTotal }}</span
                   >
                 } @else {

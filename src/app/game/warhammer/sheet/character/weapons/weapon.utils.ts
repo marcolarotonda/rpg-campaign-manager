@@ -32,12 +32,17 @@ export function formatDamage({ damage, damageAddsSb }: Damage): string | null {
   return damage > 0 ? `+BF+${damage}` : `+BF${damage}`;
 }
 
-/** The damage with the current Strength Bonus, when it depends on it. */
+/**
+ * The damage with the current Strength Bonus (when it depends on it) and the talent bonuses;
+ * null when there is nothing to add to the damage as written.
+ */
 export function damageTotal(
   { damage, damageAddsSb }: Damage,
   strengthBonus: number,
+  talentBonus = 0,
 ): number | null {
-  return damage === null || !damageAddsSb ? null : strengthBonus + damage;
+  if (damage === null || (!damageAddsSb && talentBonus === 0)) return null;
+  return (damageAddsSb ? strengthBonus : 0) + damage + talentBonus;
 }
 
 /**

@@ -15,6 +15,12 @@ describe('weapon utils', () => {
     expect(damageTotal({ damage: null, damageAddsSb: true }, 3)).toBeNull();
   });
 
+  it('adds the talent bonus, also to a fixed damage', () => {
+    expect(damageTotal({ damage: 4, damageAddsSb: true }, 3, 2)).toBe(9);
+    expect(damageTotal({ damage: 9, damageAddsSb: false }, 3, 2)).toBe(11);
+    expect(damageTotal({ damage: null, damageAddsSb: false }, 3, 2)).toBeNull();
+  });
+
   it('computes the ranges written with the Strength Bonus', () => {
     expect(rangeTotal('BF', 3)).toBe(3);
     expect(rangeTotal('BF×2', 3)).toBe(6);
