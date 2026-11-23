@@ -3,6 +3,9 @@
     <div
       class="flex flex-col gap-2 rounded-sm border border-dashed border-success/50 bg-success/5 p-3"
     >
+      <!-- above the title: an alternative to the panel's main content, e.g. a custom entry -->
+      <ng-content select="[panelTop]" />
+
       @if (panelTitle()) {
         <p class="text-xs uppercase tracking-wide text-success font-semibold">
           {{ panelTitle() }}

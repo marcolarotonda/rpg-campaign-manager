@@ -5,6 +5,18 @@
   [panelTitle]="isCustom() ? 'Armatura personalizzata' : 'Scegli un\'armatura del manuale'"
   (opened)="onOpened()"
 >
+  <ng-container ngProjectAs="[panelTop]">
+    @if (!isLoading() && !isCustom()) {
+      <button
+        type="button"
+        class="btn btn-sm btn-outline w-full"
+        (click)="isCustom.set(true)"
+      >
+        + Crea armatura personalizzata
+      </button>
+    }
+  </ng-container>
+
   @if (isLoading()) {
     <p class="text-base opacity-60 italic text-center">Caricamento armature...</p>
   } @else if (isCustom()) {
@@ -18,20 +30,15 @@
       />
     }
   } @else {
-    <div class="flex flex-wrap items-center gap-2">
-      <input
-        appAutoFocus
-        type="search"
-        class="input input-sm flex-1 min-w-48"
-        placeholder="Cerca per nome o tipo..."
-        aria-label="Cerca armatura"
-        [ngModel]="search()"
-        (ngModelChange)="search.set($event)"
-      />
-      <button type="button" class="btn btn-sm btn-outline" (click)="isCustom.set(true)">
-        Armatura personalizzata
-      </button>
-    </div>
+    <input
+      appAutoFocus
+      type="search"
+      class="input input-sm w-full"
+      placeholder="Cerca per nome o tipo..."
+      aria-label="Cerca armatura"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
 
     @if (rows().length === 0) {
       <p class="text-base opacity-60 italic text-center">Nessuna armatura trovata.</p>
