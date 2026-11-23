@@ -7,10 +7,10 @@
         <!-- the second header would repeat mid-list once the columns stack -->
         <thead [class.hidden]="!first" class="md:table-header-group">
           <tr class="text-xs uppercase tracking-wide opacity-70 border-b border-base-content/20">
-            <th class="text-left font-normal pb-1">Nome</th>
-            <th class="w-14 text-center font-normal pb-1">Iniz.</th>
-            <th class="w-14 text-center font-normal pb-1">Av.</th>
-            <th class="w-14 text-center font-normal pb-1">Att.</th>
+            <th class="text-left font-normal pb-1">Caratteristica</th>
+            <th class="w-14 text-center font-normal pb-1">Base</th>
+            <th class="w-24 text-center font-normal pb-1">Avanzamenti</th>
+            <th class="w-14 text-center font-normal pb-1">Totale</th>
             <th class="w-14 text-center font-normal pb-1">Bonus</th>
           </tr>
         </thead>
@@ -40,11 +40,11 @@
                   (valueUpdate)="onAdvancementUpdate(row.id, $event)"
                 />
               </td>
-              <td class="py-1 text-center computed">
-                {{ row.current }}
+              <td class="py-1 text-center">
+                <span class="computed" appTooltip="Base + Avanzamenti">{{ row.current }}</span>
               </td>
-              <td class="py-1 text-center text-primary computed">
-                {{ row.bonus }}
+              <td class="py-1 text-center text-primary">
+                <span class="computed" appTooltip="Decine del Totale">{{ row.bonus }}</span>
               </td>
             </tr>
           }

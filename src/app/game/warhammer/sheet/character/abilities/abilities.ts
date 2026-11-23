@@ -2,6 +2,7 @@ import { booleanAttribute, Component, computed, input, output } from '@angular/c
 import { ConfirmDelete } from '@game/shared/confirm-delete/confirm-delete';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
+import { Tooltip } from '@game/shared/tooltip';
 import {
   AbilityAdvancementUpdate,
   AvailableAbility,
@@ -12,7 +13,7 @@ import { entryName } from '../character.utils';
 
 @Component({
   selector: 'app-abilities',
-  imports: [OrnateBox, AbilityAdd, ConfirmDelete, EditableNumber],
+  imports: [OrnateBox, AbilityAdd, ConfirmDelete, EditableNumber, Tooltip],
   templateUrl: './abilities.html',
   styleUrl: './abilities.css',
 })

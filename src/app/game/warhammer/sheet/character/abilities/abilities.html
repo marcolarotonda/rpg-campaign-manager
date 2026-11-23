@@ -11,9 +11,9 @@
           <thead [class.hidden]="!first" class="md:table-header-group">
             <tr class="text-xs uppercase tracking-wide opacity-70 border-b border-base-content/20">
               <th class="text-left font-normal pb-1">Abilità</th>
-              <th class="text-left font-normal pb-1">Car.</th>
-              <th class="w-12 text-center font-normal pb-1">Av.</th>
-              <th class="w-12 text-center font-normal pb-1">Val.</th>
+              <th class="text-left font-normal pb-1">Caratteristica</th>
+              <th class="w-24 text-center font-normal pb-1">Avanzamenti</th>
+              <th class="w-14 text-center font-normal pb-1">Totale</th>
               @if (canEdit()) {
                 <th class="w-10 pb-1"><span class="sr-only">Rimuovi</span></th>
               }
@@ -51,8 +51,10 @@
                     />
                   }
                 </td>
-                <td class="py-1 text-center computed">
-                  {{ row.value }}
+                <td class="py-1 text-center">
+                  <span class="computed" appTooltip="Caratteristica + Avanzamenti">{{
+                    row.value
+                  }}</span>
                 </td>
                 @if (canEdit()) {
                   <td class="py-1 text-right whitespace-nowrap">

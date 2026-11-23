@@ -1,12 +1,13 @@
 import { Component, computed, input, output } from '@angular/core';
 import { EditableNumber } from '@game/shared/editable-number/editable-number';
 import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
+import { Tooltip } from '@game/shared/tooltip';
 import { CharacterCharacteristic, CharacteristicUpdate } from '@game/warhammer/sheet/sheet.types';
 import { bonus, currentValue } from '../character.utils';
 
 @Component({
   selector: 'app-characteristics',
-  imports: [OrnateBox, EditableNumber],
+  imports: [OrnateBox, EditableNumber, Tooltip],
   templateUrl: './characteristics.html',
   styleUrl: './characteristics.css',
 })
