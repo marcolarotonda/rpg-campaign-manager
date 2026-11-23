@@ -60,82 +60,78 @@
         @if (initiativeOrder.length === 0) {
           <p class="text-base opacity-60 italic text-center">Nessuna iniziativa calcolata.</p>
         } @else {
-          <div class="overflow-x-auto">
-            <table class="table">
-              <thead>
-                <tr class="text-xs uppercase tracking-wide opacity-70">
-                  <th class="w-6"></th>
-                  <th class="w-10 text-right">#</th>
-                  <th>Combattente</th>
-                  <th class="text-right">Iniziativa</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (item of sortedInitiativeOrder(); track item.id) {
-                  <tr
-                    class="border-b border-dotted border-base-300"
-                    [class.opacity-40]="draggedItemId() === item.id"
-                    (dragover)="onDragOver($event)"
-                    (drop)="onDrop($event, item)"
-                  >
-                    <td class="w-6 px-0 text-center">
-                      <span
-                        class="cursor-grab active:cursor-grabbing opacity-50 hover:opacity-90 select-none inline-flex"
-                        draggable="true"
-                        title="Trascina per riordinare"
-                        (dragstart)="onDragStart($event, item)"
-                        (dragend)="onDragEnd()"
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          class="w-3.5 h-3.5"
-                        >
-                          <path d="m7 9 5-5 5 5" />
-                          <path d="m7 15 5 5 5-5" />
-                        </svg>
-                      </span>
-                    </td>
-                    <td class="text-right opacity-70">{{ item.order + 1 }}</td>
-                    <td>
-                      @if (isEditingCombatant(item)) {
-                        <input
-                          type="text"
-                          class="input input-xs input-bordered w-full"
-                          draggable="false"
-                          [(ngModel)]="draftCombatant"
-                          (blur)="confirmEditCombatant(item)"
-                          (keydown.enter)="confirmEditCombatant(item)"
-                          appAutoFocus
-                        />
-                      } @else {
-                        <span class="editable" (click)="startEditCombatant(item)">{{
-                          item.combatant
-                        }}</span>
-                      }
-                    </td>
-                    <td
-                      class="text-right font-semibold cursor-pointer"
-                      (click)="en.isEditing() || en.startEdit()"
-                    >
-                      <app-editable-number
-                        #en
-                        [value]="item.value"
-                        inputClass="input input-xs input-bordered w-20 text-right"
-                        [showAffordance]="false"
-                        (valueUpdate)="onValueUpdate(item, $event)"
-                      />
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
+          <div
+            class="grid grid-cols-[2rem_2rem_1fr_auto] gap-x-3 px-2 pb-2 border-b border-base-content/20 text-xs uppercase tracking-wide opacity-70"
+          >
+            <span></span>
+            <span class="text-right">#</span>
+            <span>Combattente</span>
+            <span class="text-right">Iniziativa</span>
           </div>
+
+          <!-- the preview stays in the list: it keeps the box's font and text sizes -->
+          <div
+            cdkDropList
+            cdkDropListLockAxis="y"
+            class="initiative-list flex flex-col"
+            (cdkDropListDropped)="onDrop($event)"
+          >
+            @for (item of sortedInitiativeOrder(); track item.id) {
+              <div
+                cdkDrag
+                cdkDragPreviewContainer="parent"
+                class="initiative-row group grid grid-cols-[2rem_2rem_1fr_auto] items-center gap-x-3 px-2 py-1.5 border-b border-dotted border-base-300 bg-base-100 text-base"
+              >
+                <span
+                  cdkDragHandle
+                  class="drag-handle flex items-center justify-center w-8 h-8 rounded-sm cursor-grab active:cursor-grabbing opacity-50 group-hover:opacity-100 hover:bg-base-300"
+                  aria-label="Trascina per cambiare l'ordine di turno"
+                >
+                  <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5" aria-hidden="true">
+                    <circle cx="9" cy="6" r="1.6" />
+                    <circle cx="15" cy="6" r="1.6" />
+                    <circle cx="9" cy="12" r="1.6" />
+                    <circle cx="15" cy="12" r="1.6" />
+                    <circle cx="9" cy="18" r="1.6" />
+                    <circle cx="15" cy="18" r="1.6" />
+                  </svg>
+                </span>
+                <span class="text-right opacity-70">{{ $index + 1 }}</span>
+                <span class="min-w-0">
+                  @if (isEditingCombatant(item)) {
+                    <input
+                      type="text"
+                      class="input input-xs input-bordered w-full"
+                      [(ngModel)]="draftCombatant"
+                      (blur)="confirmEditCombatant(item)"
+                      (keydown.enter)="confirmEditCombatant(item)"
+                      appAutoFocus
+                    />
+                  } @else {
+                    <span class="editable" (click)="startEditCombatant(item)">{{
+                      item.combatant
+                    }}</span>
+                  }
+                </span>
+                <span
+                  class="text-right font-semibold cursor-pointer"
+                  (click)="en.isEditing() || en.startEdit()"
+                >
+                  <app-editable-number
+                    #en
+                    [value]="item.value"
+                    inputClass="input input-xs input-bordered w-20 text-right"
+                    [showAffordance]="false"
+                    (valueUpdate)="onValueUpdate(item, $event)"
+                  />
+                </span>
+              </div>
+            }
+          </div>
+
+          <p class="text-sm opacity-60 mt-3">
+            Trascina un combattente dai puntini a sinistra per spostarlo.
+          </p>
         }
       }
 

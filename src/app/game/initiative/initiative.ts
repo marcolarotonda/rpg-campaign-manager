@@ -1,4 +1,11 @@
 import { HttpErrorResponse } from '@angular/common/http';
+import {
+  CdkDrag,
+  CdkDragDrop,
+  CdkDragHandle,
+  CdkDropList,
+  moveItemInArray,
+} from '@angular/cdk/drag-drop';
 import { Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
@@ -12,7 +19,16 @@ import { InitiativeItem, InitiativeItemUpdate } from './initiative.types';
 
 @Component({
   selector: 'app-initiative',
-  imports: [OrnateBox, InitiativeAdd, FormsModule, AutoFocus, EditableNumber],
+  imports: [
+    OrnateBox,
+    InitiativeAdd,
+    FormsModule,
+    AutoFocus,
+    EditableNumber,
+    CdkDropList,
+    CdkDrag,
+    CdkDragHandle,
+  ],
   templateUrl: './initiative.html',
   styleUrl: './initiative.css',
 })
@@ -32,8 +48,6 @@ export class Initiative {
   isConfirmingCalculate = signal(false);
   isDeleting = signal(false);
   isConfirmingDelete = signal(false);
-
-  draggedItemId = signal<number | null>(null);
 
   constructor() {
     this.isLoading.set(true);
@@ -91,42 +105,22 @@ export class Initiative {
     this.initiativeOrder.set(initiativeOrder);
   }
 
-  onDragStart(event: DragEvent, item: InitiativeItem) {
-    this.draggedItemId.set(item.id);
-    event.dataTransfer?.setData('text/plain', String(item.id));
-    if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
-  }
+  onDrop(event: CdkDragDrop<unknown>) {
+    const { previousIndex, currentIndex } = event;
+    if (previousIndex === currentIndex) return;
 
-  onDragOver(event: DragEvent) {
-    event.preventDefault();
-    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
-  }
+    const previous = this.initiativeOrder();
+    const reordered = [...this.sortedInitiativeOrder()];
+    const dragged = reordered[previousIndex];
+    moveItemInArray(reordered, previousIndex, currentIndex);
+    this.initiativeOrder.set(reordered.map((item, index) => ({ ...item, order: index })));
 
-  onDragEnd() {
-    this.draggedItemId.set(null);
-  }
-
-  onDrop(event: DragEvent, targetItem: InitiativeItem) {
-    event.preventDefault();
-
-    const draggedId = this.draggedItemId();
-    this.draggedItemId.set(null);
-    if (draggedId === null || draggedId === targetItem.id) return;
-
-    const current = this.sortedInitiativeOrder();
-    const draggedIndex = current.findIndex((item) => item.id === draggedId);
-    const targetIndex = current.findIndex((item) => item.id === targetItem.id);
-    if (draggedIndex === -1 || targetIndex === -1) return;
-
-    const reordered = [...current];
-    const [dragged] = reordered.splice(draggedIndex, 1);
-    reordered.splice(targetIndex, 0, dragged);
-
-    const renumbered = reordered.map((item, index) => ({ ...item, order: index }));
-    this.initiativeOrder.set(renumbered);
-
-    this.initiativeService.updateOrder(draggedId, targetIndex).subscribe({
-      error: () => this.errorMessage.set('Impossibile salvare il nuovo ordine.'),
+    this.initiativeService.updateOrder(dragged.id, currentIndex).subscribe({
+      error: () => {
+        // back to the order the server still has
+        this.initiativeOrder.set(previous);
+        this.errorMessage.set('Impossibile salvare il nuovo ordine.');
+      },
     });
   }
 

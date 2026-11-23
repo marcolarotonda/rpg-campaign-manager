@@ -1,0 +1,31 @@
+/* Angular CDK drag and drop (initiative.html): the classes are set by the CDK. */
+
+/* the row being dragged, following the pointer */
+.cdk-drag-preview {
+  border-radius: 0.25rem;
+  outline: 1px solid var(--color-primary);
+  box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.6);
+}
+
+/* the gap left where the row will be dropped */
+.cdk-drag-placeholder {
+  opacity: 0.3;
+}
+
+/* the other rows make room, and the dropped one settles, smoothly */
+.cdk-drag-animating,
+.initiative-list.cdk-drop-list-dragging .initiative-row:not(.cdk-drag-placeholder) {
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* a touch on the handle drags the row instead of scrolling the page */
+.drag-handle {
+  touch-action: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-drag-animating,
+  .initiative-list.cdk-drop-list-dragging .initiative-row:not(.cdk-drag-placeholder) {
+    transition: none;
+  }
+}
