@@ -4,6 +4,51 @@
   display: contents;
 }
 
+/* Text in a box reads one step larger than elsewhere: the Tailwind `text-*` utilities read these
+   variables, so redefining them here scales every text size in the box (and in what it
+   projects) at once. The line heights are ratios and follow. */
+.ornate-box {
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.3125rem;
+}
+
+/* The same step for the daisyUI controls, whose sizes are their own and ignore the variables
+   above. Projected content, hence ::ng-deep (scoped by .ornate-box). The size modifiers come
+   after the base classes: same specificity, so the later rule wins on e.g. `btn btn-sm`. */
+.ornate-box ::ng-deep .btn {
+  --fontsize: 0.9375rem;
+}
+.ornate-box ::ng-deep .btn-sm {
+  --fontsize: 0.8125rem;
+}
+.ornate-box ::ng-deep .btn-xs {
+  --fontsize: 0.75rem;
+}
+.ornate-box ::ng-deep :is(.input, .textarea) {
+  --font-size: 0.9375rem;
+}
+.ornate-box ::ng-deep :is(.input-sm, .textarea-sm) {
+  --font-size: 0.8125rem;
+}
+.ornate-box ::ng-deep .input-xs {
+  --font-size: 0.75rem;
+}
+.ornate-box ::ng-deep .select {
+  font-size: 0.9375rem;
+}
+.ornate-box ::ng-deep .select-sm {
+  font-size: 0.8125rem;
+}
+.ornate-box ::ng-deep .badge {
+  font-size: 0.9375rem;
+}
+.ornate-box ::ng-deep .badge-sm {
+  font-size: 0.8125rem;
+}
+
 .box-header {
   display: contents;
 }
