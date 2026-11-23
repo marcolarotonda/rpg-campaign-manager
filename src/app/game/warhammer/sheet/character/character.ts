@@ -7,6 +7,7 @@ import {
   ArmourInput,
   ArmourUpdate,
   ArmourWornChange,
+  WeaponWieldedChange,
   CatalogueArmour,
   AvailableAbility,
   AvailableTalent,
@@ -102,6 +103,7 @@ export class CharacterComponent {
   customWeaponAdd = output<WeaponInput>();
   weaponUpdate = output<WeaponUpdate>();
   weaponRemove = output<number>();
+  weaponWieldedChange = output<WeaponWieldedChange>();
   armourCatalogueRequest = output<void>();
   armourAdd = output<number>();
   customArmourAdd = output<ArmourInput>();

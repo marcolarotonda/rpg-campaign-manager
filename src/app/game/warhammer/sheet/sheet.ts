@@ -15,6 +15,7 @@ import {
   ArmourInput,
   ArmourUpdate,
   ArmourWornChange,
+  WeaponWieldedChange,
   CatalogueArmour,
   AvailableAbility,
   AvailableTalent,
@@ -444,6 +445,27 @@ export class Sheet {
 
   onWeaponUpdate(update: WeaponUpdate) {
     this.saveWeapon(this.sheetService.updateWeapon(update), "Impossibile salvare l'arma.");
+  }
+
+  /** Applied at once (the shield follows the checkbox), undone if the save fails. */
+  onWeaponWieldedChange(change: WeaponWieldedChange) {
+    this.weaponErrorMessage.set('');
+    const setWielded = (wielded: boolean) =>
+      this.character.update(
+        (c) =>
+          c && {
+            ...c,
+            weapons: c.weapons.map((w) => (w.id === change.id ? { ...w, wielded } : w)),
+          },
+      );
+    setWielded(change.wielded);
+
+    this.sheetService.setWeaponWielded(change).subscribe({
+      error: () => {
+        setWielded(!change.wielded);
+        this.weaponErrorMessage.set("Impossibile salvare se l'arma è impugnata.");
+      },
+    });
   }
 
   onWeaponRemove(id: number) {

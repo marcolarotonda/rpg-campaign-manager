@@ -46,13 +46,13 @@ export function locationPoints(
 
 /**
  * The Armour Points a shield adds to every location when used to block (Scudo quality,
- * manual p. 298): the best Scudo grade among the weapons, 0 without a shield.
+ * manual p. 298): the best Scudo grade among the wielded weapons, 0 without a shield in hand.
  */
 export function shieldPoints(weapons: CharacterWeapon[]): number {
   return Math.max(
     0,
-    ...weapons.flatMap((w) =>
-      w.qualities.filter((q) => q.name === 'Scudo').map((q) => q.grade ?? 0),
-    ),
+    ...weapons
+      .filter((w) => w.wielded)
+      .flatMap((w) => w.qualities.filter((q) => q.name === 'Scudo').map((q) => q.grade ?? 0)),
   );
 }

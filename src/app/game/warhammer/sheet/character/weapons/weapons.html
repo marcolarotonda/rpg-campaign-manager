@@ -8,6 +8,7 @@
       <table class="w-full text-base">
         <thead>
           <tr class="text-xs uppercase tracking-wide opacity-70 border-b border-base-content/20">
+            <th class="text-center font-normal pb-1 pr-2">Impugnata</th>
             <th class="text-left font-normal pb-1 pr-2">Nome</th>
             <th class="text-left font-normal pb-1 pr-2">Gruppo</th>
             <th class="text-left font-normal pb-1 pr-2">Portata / Gittata</th>
@@ -22,7 +23,19 @@
             <tr
               class="border-b border-dotted border-base-300 last:border-0 align-top"
               [class.bg-primary/5]="editingId() === row.weapon.id"
+              [class.opacity-60]="!row.weapon.wielded"
             >
+              <td class="py-1 pr-2 text-center">
+                <input
+                  type="checkbox"
+                  class="checkbox checkbox-sm"
+                  [attr.aria-label]="'Impugna ' + row.weapon.name"
+                  [checked]="row.weapon.wielded"
+                  (change)="
+                    wieldedChange.emit({ id: row.weapon.id, wielded: $any($event.target).checked })
+                  "
+                />
+              </td>
               <td class="py-1 pr-2">
                 {{ row.weapon.name }}
                 @if (row.weapon.notes) {

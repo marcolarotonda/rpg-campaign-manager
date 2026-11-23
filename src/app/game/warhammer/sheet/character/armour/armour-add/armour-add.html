@@ -7,11 +7,7 @@
 >
   <ng-container ngProjectAs="[panelTop]">
     @if (!isLoading() && !isCustom()) {
-      <button
-        type="button"
-        class="btn btn-sm btn-outline w-full"
-        (click)="isCustom.set(true)"
-      >
+      <button type="button" class="btn btn-sm btn-outline w-full" (click)="isCustom.set(true)">
         + Crea armatura personalizzata
       </button>
     }

@@ -8,6 +8,7 @@ import {
   QualityOption,
   WeaponInput,
   WeaponUpdate,
+  WeaponWieldedChange,
 } from '@game/warhammer/sheet/sheet.types';
 import { bonus, formatPrice } from '../character.utils';
 import { WeaponAdd } from './weapon-add/weapon-add';
@@ -38,6 +39,7 @@ export class Weapons {
   customAdd = output<WeaponInput>();
   weaponUpdate = output<WeaponUpdate>();
   weaponRemove = output<number>();
+  wieldedChange = output<WeaponWieldedChange>();
 
   strengthBonus = computed(() => {
     const strength = this.characteristics().find((c) => c.name === 'Forza');

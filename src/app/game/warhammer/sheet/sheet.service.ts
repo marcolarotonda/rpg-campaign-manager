@@ -12,6 +12,7 @@ import {
   ArmourInput,
   ArmourUpdate,
   ArmourWornChange,
+  WeaponWieldedChange,
   CatalogueArmour,
   AvailableAbility,
   AvailableTalent,
@@ -133,6 +134,10 @@ export class SheetService {
 
   updateArmour({ id, changes }: ArmourUpdate) {
     return this.http.patch<Message>(`${this.apiUrl}/characters/armour/${id}`, changes);
+  }
+
+  setWeaponWielded({ id, wielded }: WeaponWieldedChange) {
+    return this.http.patch<Message>(`${this.apiUrl}/characters/weapons/${id}`, { wielded });
   }
 
   setArmourWorn({ id, worn }: ArmourWornChange) {

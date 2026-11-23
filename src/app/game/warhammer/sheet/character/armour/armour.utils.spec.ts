@@ -45,9 +45,9 @@ describe('armour utils', () => {
     expect(locationPoints(armour, 'head')).toBe(0);
   });
 
-  it('takes the best Scudo grade among the weapons', () => {
-    const weapon = (qualities: { name: string; grade: number | null }[]) =>
-      ({ qualities }) as unknown as CharacterWeapon;
+  it('takes the best Scudo grade among the wielded weapons', () => {
+    const weapon = (qualities: { name: string; grade: number | null }[], wielded = true) =>
+      ({ qualities, wielded }) as unknown as CharacterWeapon;
 
     expect(shieldPoints([])).toBe(0);
     expect(
@@ -57,5 +57,12 @@ describe('armour utils', () => {
         weapon([{ name: 'Scudo', grade: 3 }]),
       ]),
     ).toBe(3);
+    // a shield not in hand does not count
+    expect(
+      shieldPoints([
+        weapon([{ name: 'Scudo', grade: 1 }]),
+        weapon([{ name: 'Scudo', grade: 3 }], false),
+      ]),
+    ).toBe(1);
   });
 });

@@ -166,9 +166,16 @@ export type CatalogueWeapon = { id: number } & WeaponFields & {
   };
 
 /** A weapon of the character: a copy of a catalogue one (weaponId) or a custom one. */
-export type CharacterWeapon = { id: number; weaponId: number | null } & WeaponFields & {
+export type CharacterWeapon = {
+  id: number;
+  weaponId: number | null;
+  /** in hand: only a wielded shield adds its Armour Points */
+  wielded: boolean;
+} & WeaponFields & {
     qualities: ItemQuality[];
   };
+
+export type WeaponWieldedChange = { id: number; wielded: boolean };
 
 export type WeaponQualityInput = { qualityId: number; grade: number | null };
 
