@@ -60,11 +60,9 @@
                 @if (row.damage === null) {
                   <span class="opacity-50">–</span>
                 } @else if (row.damageTotal !== null) {
-                  <span
-                    class="computed"
-                    [appTooltip]="row.damageFormula"
-                    >{{ row.damageTotal }}</span
-                  >
+                  <span class="computed" [appTooltip]="row.damageFormula">{{
+                    row.damageTotal
+                  }}</span>
                 } @else {
                   <span appTooltip="Danno fisso: non dipende dal Bonus Forza">{{
                     row.damage

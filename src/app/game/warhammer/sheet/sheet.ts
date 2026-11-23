@@ -335,7 +335,7 @@ export class Sheet {
     this.talentErrorMessage.set('');
 
     this.sheetService.updateTalentAdvancement(update).subscribe({
-      // reloaded rather than patched locally: the wounds depend on some talents (Gagliardo)
+      // reloaded rather than patched locally: the wounds and characteristics depend on some talents (Gagliardo, Forzuto)
       next: () =>
         this.refreshSheet(
           () => {},
@@ -352,7 +352,7 @@ export class Sheet {
     this.talentErrorMessage.set('');
 
     this.sheetService.removeTalent(specializationId).subscribe({
-      // reloaded rather than patched locally: the wounds depend on some talents (Gagliardo);
+      // reloaded rather than patched locally: the wounds and characteristics depend on some talents (Gagliardo, Forzuto);
       // the add panel reloads the available list each time it opens
       next: () =>
         this.refreshSheet(

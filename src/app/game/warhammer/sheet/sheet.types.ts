@@ -75,6 +75,8 @@ export type TalentAdvancementUpdate = { specializationId: number; advancement: n
 export type CharacterCharacteristic = NamedRef & {
   /** initial value (race + rolls) */
   value: number;
+  /** +5 from talents such as Forzuto: computed by the backend, read only */
+  talentBonus: number;
   advancement: number;
 };
 

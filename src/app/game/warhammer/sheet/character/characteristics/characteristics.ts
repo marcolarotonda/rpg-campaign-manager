@@ -24,6 +24,10 @@ export class Characteristics {
       initial: c.value,
       advancement: c.advancement,
       current: currentValue(c),
+      currentFormula:
+        c.talentBonus > 0
+          ? `Base + Avanzamenti + ${c.talentBonus} da talenti`
+          : 'Base + Avanzamenti',
       bonus: bonus(c),
     })),
   );

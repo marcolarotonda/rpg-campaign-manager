@@ -41,7 +41,7 @@
                 />
               </td>
               <td class="py-1 text-center">
-                <span class="computed" appTooltip="Base + Avanzamenti">{{ row.current }}</span>
+                <span class="computed" [appTooltip]="row.currentFormula">{{ row.current }}</span>
               </td>
               <td class="py-1 text-center text-primary">
                 <span class="computed" appTooltip="Decine del Totale">{{ row.bonus }}</span>

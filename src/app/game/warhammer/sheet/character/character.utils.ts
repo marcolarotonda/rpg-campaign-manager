@@ -1,8 +1,8 @@
 import { CharacterCharacteristic, ItemPrice, TalentMax } from '@game/warhammer/sheet/sheet.types';
 
-/** Initial value plus advances. */
+/** Initial value plus the talent bonus and the advances. */
 export function currentValue(characteristic: CharacterCharacteristic): number {
-  return characteristic.value + characteristic.advancement;
+  return characteristic.value + characteristic.talentBonus + characteristic.advancement;
 }
 
 /** The tens digit of the current value. */
