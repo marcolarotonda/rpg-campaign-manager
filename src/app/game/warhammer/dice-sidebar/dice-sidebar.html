@@ -27,7 +27,11 @@
       <div class="flex flex-col gap-1">
         <span class="text-sm uppercase tracking-wide opacity-70">Modificatore</span>
         <div class="flex items-center gap-1.5">
-          <button type="button" class="btn btn-sm btn-outline text-[15px]" (click)="stepModifier(-10)">
+          <button
+            type="button"
+            class="btn btn-sm btn-outline text-[15px]"
+            (click)="stepModifier(-10)"
+          >
             -10
           </button>
           <input
@@ -36,7 +40,11 @@
             aria-label="Modificatore"
             [(ngModel)]="draftModifier"
           />
-          <button type="button" class="btn btn-sm btn-outline text-[15px]" (click)="stepModifier(10)">
+          <button
+            type="button"
+            class="btn btn-sm btn-outline text-[15px]"
+            (click)="stepModifier(10)"
+          >
             +10
           </button>
         </div>
