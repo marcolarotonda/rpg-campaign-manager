@@ -1,6 +1,7 @@
 <app-inline-add-panel
   #panel
-  [closeOnOutsideClick]="!isCustom()"
+  closeOnOutsideClick
+  [hideActions]="isCustom()"
   toggleLabel="+ Aggiungi arma"
   [panelTitle]="isCustom() ? 'Arma personalizzata' : 'Scegli un\'arma del manuale'"
   (opened)="onOpened()"
@@ -22,7 +23,7 @@
         [isSaving]="isAdding()"
         confirmLabel="Aggiungi"
         (save)="saveCustom($event, panel)"
-        (cancelled)="isCustom.set(false)"
+        (cancelled)="panel.close()"
       />
     }
   } @else {

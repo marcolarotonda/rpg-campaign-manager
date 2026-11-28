@@ -14,19 +14,21 @@
 
       <ng-content />
 
-      <div class="flex gap-2 justify-end">
-        <button type="button" class="btn btn-sm btn-ghost" (click)="close()">Annulla</button>
-        @if (confirmLabel()) {
-          <button
-            type="button"
-            class="btn btn-sm btn-success"
-            [disabled]="confirmDisabled()"
-            (click)="confirmed.emit()"
-          >
-            {{ confirmLabel() }}
-          </button>
-        }
-      </div>
+      @if (!hideActions()) {
+        <div class="flex gap-2 justify-end">
+          <button type="button" class="btn btn-sm btn-ghost" (click)="close()">Annulla</button>
+          @if (confirmLabel()) {
+            <button
+              type="button"
+              class="btn btn-sm btn-success"
+              [disabled]="confirmDisabled()"
+              (click)="confirmed.emit()"
+            >
+              {{ confirmLabel() }}
+            </button>
+          }
+        </div>
+      }
     </div>
   } @else {
     <button type="button" class="btn btn-sm btn-outline btn-success w-full" (click)="open()">

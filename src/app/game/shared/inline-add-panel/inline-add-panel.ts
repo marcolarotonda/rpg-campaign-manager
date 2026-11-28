@@ -26,10 +26,12 @@ export class InlineAddPanel {
   confirmLabel = input<string | null>(null);
   confirmDisabled = input(false);
   /**
-   * Close on a press anywhere outside the panel, as if "Annulla" was clicked. Only for panels
-   * that pick from a list: on a form it would throw away what was typed.
+   * Close on a press anywhere outside the panel, as if "Annulla" was clicked. On a form it throws
+   * away what was typed.
    */
   closeOnOutsideClick = input(false, { transform: booleanAttribute });
+  /** Hide "Annulla" and the confirm button: the projected content has its own (e.g. a form). */
+  hideActions = input(false, { transform: booleanAttribute });
 
   /** Fired when the panel transitions from closed to open. */
   opened = output<void>();
