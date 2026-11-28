@@ -1,4 +1,12 @@
-import { Component, computed, input, output, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  ElementRef,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { CareerLevelDetails } from '@game/warhammer/sheet/character-creation/career-level/career-level';
@@ -19,6 +27,9 @@ import { CareerChange, Character } from '@game/warhammer/sheet/sheet.types';
   imports: [OrnateBox, FormsModule, CareerLevelDetails],
   templateUrl: './career.html',
   styleUrl: './career.css',
+  host: {
+    '(document:pointerdown)': 'onDocumentPointerDown($event)',
+  },
 })
 export class Career {
   character = input.required<Character>();
@@ -98,6 +109,20 @@ export class Career {
 
   cancel() {
     this.mode.set(null);
+  }
+
+  /** the selection panel, while open */
+  private panel = viewChild<ElementRef<HTMLElement>>('panel');
+
+  /**
+   * A press outside the selection panel closes it, as "Annulla" does. On press, not on click, as
+   * the panels to add items; the composed path, not `contains`: the press may remove its target.
+   */
+  onDocumentPointerDown(event: PointerEvent) {
+    const panel = this.panel()?.nativeElement;
+    if (this.mode() !== null && panel && !event.composedPath().includes(panel)) {
+      this.cancel();
+    }
   }
 
   confirm() {
