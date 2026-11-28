@@ -7,6 +7,7 @@ import {
   ArmourInput,
   ArmourUpdate,
   ArmourWornChange,
+  CareerChange,
   WeaponWieldedChange,
   CatalogueArmour,
   AvailableAbility,
@@ -23,7 +24,12 @@ import {
   WeaponInput,
   WeaponUpdate,
 } from '@game/warhammer/sheet/sheet.types';
+import {
+  CareerOption,
+  ClassOption,
+} from '@game/warhammer/sheet/character-creation/character-creation.types';
 import { Abilities } from './abilities/abilities';
+import { Career } from './career/career';
 import { Armour } from './armour/armour';
 import { Characteristics } from './characteristics/characteristics';
 import { Header } from './header/header';
@@ -40,6 +46,7 @@ import { Weapons } from './weapons/weapons';
   imports: [
     OrnateBox,
     Header,
+    Career,
     Characteristics,
     Experience,
     SecondaryStats,
@@ -60,6 +67,10 @@ export class CharacterComponent {
   /** whether the Statistiche box is folded: its name only shows then */
   statsCollapsed = signal(false);
   character = input.required<Character>();
+  careerClasses = input<ClassOption[] | null>(null);
+  careerDetails = input<CareerOption | null>(null);
+  isSavingCareer = input(false);
+  careerErrorMessage = input('');
   availableAbilities = input<AvailableAbility[] | null>(null);
   isLoadingAvailableAbilities = input(false);
   isAddingAbility = input(false);
@@ -84,6 +95,9 @@ export class CharacterComponent {
   isSavingArmour = input(false);
   armourErrorMessage = input('');
 
+  careerClassesRequest = output<void>();
+  careerDetailsRequest = output<number>();
+  careerChange = output<CareerChange>();
   availableAbilitiesRequest = output<void>();
   abilityAdd = output<number>();
   abilityRemove = output<number>();

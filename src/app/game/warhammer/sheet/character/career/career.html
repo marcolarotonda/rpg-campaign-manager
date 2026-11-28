@@ -1,0 +1,157 @@
+<app-ornate-box collapsible boxClass="p-4 pt-6">
+  <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">Carriera</h3>
+
+  @let c = current();
+  <p class="text-lg">
+    {{ c.name }}
+    <span class="text-sm opacity-70">· {{ c.levelName }} (livello {{ c.level }})</span>
+  </p>
+  <p class="text-sm opacity-70">
+    {{ c.class.name }} · Status {{ character().tier.name }} {{ character().standing }}
+  </p>
+
+  @if (history().length > 0) {
+    <div class="mt-3">
+      <p class="text-xs uppercase tracking-wide opacity-70 mb-1">Carriere precedenti</p>
+      <ul class="flex flex-col gap-0.5">
+        @for (past of history(); track past.id) {
+          <li>
+            {{ past.name }}
+            <span class="text-sm opacity-70"
+              >· {{ past.levelName }} (livello {{ past.level }}) — {{ past.class.name }}</span
+            >
+          </li>
+        }
+      </ul>
+    </div>
+  }
+
+  @if (mode() === null) {
+    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
+      <button
+        type="button"
+        class="btn btn-sm btn-outline"
+        [disabled]="isSaving()"
+        (click)="startLevelChange()"
+      >
+        Cambia livello
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm btn-outline"
+        [disabled]="isSaving()"
+        (click)="startChange()"
+      >
+        Cambia carriera
+      </button>
+    </div>
+  } @else {
+    <div
+      class="mt-4 flex flex-col gap-3 rounded-sm border border-dashed border-primary/50 bg-primary/5 p-3"
+    >
+      @if (mode() === 'level') {
+        <p class="text-xs uppercase tracking-wide text-primary font-semibold">Cambia livello</p>
+        @if (levelDetails(); as details) {
+          <div class="flex flex-col gap-1">
+            <span class="text-sm opacity-70">
+              @if (isLastLevel()) {
+                Hai già raggiunto l'ultimo livello: puoi solo tornare a uno precedente.
+              } @else {
+                Nuovo livello (uno precedente annulla un avanzamento)
+              }
+            </span>
+            <div class="flex flex-wrap gap-1.5">
+              @for (level of otherLevels(); track level.level) {
+                <button
+                  type="button"
+                  class="btn btn-sm"
+                  [class]="selectedLevel() === level.level ? 'btn-primary' : 'btn-outline'"
+                  (click)="selectedLevel.set(level.level)"
+                >
+                  {{ level.level }} · {{ level.name }}
+                </button>
+              }
+            </div>
+          </div>
+          <app-career-level [career]="details" [level]="selectedLevel()" label="Livello" />
+        } @else {
+          <p class="text-base opacity-60 italic">Caricamento carriera...</p>
+        }
+      } @else {
+        <p class="text-xs uppercase tracking-wide text-primary font-semibold">Cambia carriera</p>
+        @if (classes(); as classes) {
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex flex-col gap-1">
+              <span class="text-sm opacity-70">Classe</span>
+              <select
+                class="select select-sm w-full"
+                [ngModel]="selectedClassId()"
+                (ngModelChange)="selectClass($event)"
+              >
+                @for (cls of classes; track cls.id) {
+                  <option [ngValue]="cls.id">{{ cls.name }}</option>
+                }
+              </select>
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="text-sm opacity-70">Carriera</span>
+              <select
+                class="select select-sm w-full"
+                [ngModel]="selectedCareerId()"
+                (ngModelChange)="selectCareer($event)"
+              >
+                <option [ngValue]="null" disabled>Scegli una carriera</option>
+                @for (career of careers(); track career.id) {
+                  <option [ngValue]="career.id">{{ career.name }}</option>
+                }
+              </select>
+            </label>
+          </div>
+
+          @if (selectedCareerId() !== null) {
+            @if (changeDetails(); as details) {
+              <div class="flex flex-col gap-1">
+                <span class="text-sm opacity-70">Livello di ingresso</span>
+                <div class="flex flex-wrap gap-1.5">
+                  @for (level of details.levels; track level.level) {
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      [class]="selectedLevel() === level.level ? 'btn-primary' : 'btn-outline'"
+                      (click)="selectedLevel.set(level.level)"
+                    >
+                      {{ level.level }} · {{ level.name }}
+                    </button>
+                  }
+                </div>
+              </div>
+              <app-career-level [career]="details" [level]="selectedLevel()" label="Livello" />
+            } @else {
+              <p class="text-base opacity-60 italic">Caricamento carriera...</p>
+            }
+          }
+        } @else {
+          <p class="text-base opacity-60 italic">Caricamento classi...</p>
+        }
+      }
+
+      <p class="text-sm opacity-70">Il costo in PE non viene scalato in automatico.</p>
+
+      <div class="flex gap-2 justify-end">
+        <button type="button" class="btn btn-sm btn-ghost" (click)="cancel()">Annulla</button>
+        <button
+          type="button"
+          class="btn btn-sm btn-primary"
+          [disabled]="!canConfirm()"
+          (click)="confirm()"
+        >
+          Conferma
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (errorMessage()) {
+    <p class="text-sm text-error mt-2">{{ errorMessage() }}</p>
+  }
+</app-ornate-box>

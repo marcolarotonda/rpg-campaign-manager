@@ -6,6 +6,17 @@
 
   <app-header [character]="character()" />
 
+  <app-career
+    [character]="character()"
+    [classes]="careerClasses()"
+    [careerDetails]="careerDetails()"
+    [isSaving]="isSavingCareer()"
+    [errorMessage]="careerErrorMessage()"
+    (classesRequest)="careerClassesRequest.emit()"
+    (careerRequest)="careerDetailsRequest.emit($event)"
+    (careerChange)="careerChange.emit($event)"
+  />
+
   <!-- one box per row, full width: folding a box frees its whole row -->
   <app-characteristics
     [characteristics]="character().characteristics"

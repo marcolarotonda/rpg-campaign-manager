@@ -1,0 +1,20 @@
+@if (details(); as level) {
+  <div class="flex flex-col gap-1.5 text-sm border-t border-dotted border-base-300 pt-3">
+    <p>
+      <span class="font-semibold">{{ label() }}.</span>
+      <span class="opacity-80"> {{ level.name }} — {{ level.status }}</span>
+    </p>
+    <p>
+      <span class="font-semibold">Caratteristiche.</span>
+      <span class="opacity-80"> {{ level.characteristics }}</span>
+    </p>
+    <p>
+      <span class="font-semibold">Abilità.</span>
+      <span class="opacity-80"> {{ level.abilities }}</span>
+    </p>
+    <p>
+      <span class="font-semibold">Talenti.</span>
+      <span class="opacity-80"> {{ level.talents }}</span>
+    </p>
+  </div>
+}

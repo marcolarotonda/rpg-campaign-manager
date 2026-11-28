@@ -15,6 +15,7 @@ import {
   ArmourInput,
   ArmourUpdate,
   ArmourWornChange,
+  CareerChange,
   WeaponWieldedChange,
   CatalogueArmour,
   AvailableAbility,
@@ -50,6 +51,10 @@ export class Sheet {
   career = signal<CareerOption | null>(null);
   isLoadingCreationData = signal(false);
   isLoadingCareer = signal(false);
+  // advancing or changing career on the sheet: the classes and career signals above are shared
+  // with the creation, which never shows at the same time
+  isSavingCareer = signal(false);
+  careerErrorMessage = signal('');
   isCreatingCharacter = signal(false);
   creationErrorMessage = signal('');
 
@@ -620,6 +625,46 @@ export class Sheet {
   }
 
   /** Reloads the sheet in place, without the loading state of the first load. */
+  /** The classes, loaded once: the catalogue does not change. */
+  onCareerClassesRequest() {
+    if (this.classes() !== null) return;
+    this.careerErrorMessage.set('');
+    this.sheetService.getClasses().subscribe({
+      next: (classes) => this.classes.set(classes),
+      error: () => this.careerErrorMessage.set('Impossibile caricare le classi.'),
+    });
+  }
+
+  onCareerDetailsRequest(careerId: number) {
+    if (this.career()?.id === careerId) return;
+    this.careerErrorMessage.set('');
+    this.sheetService.getCareer(careerId).subscribe({
+      next: (career) => this.career.set(career),
+      error: () => this.careerErrorMessage.set('Impossibile caricare la carriera.'),
+    });
+  }
+
+  onCareerChange(change: CareerChange) {
+    this.isSavingCareer.set(true);
+    this.careerErrorMessage.set('');
+
+    this.sheetService.setCareer(change).subscribe({
+      // reloaded rather than patched locally: tier and standing follow the new level
+      next: () =>
+        this.refreshSheet(
+          () => this.isSavingCareer.set(false),
+          () =>
+            this.careerErrorMessage.set(
+              'Carriera aggiornata, ma impossibile ricaricare la scheda.',
+            ),
+        ),
+      error: () => {
+        this.isSavingCareer.set(false);
+        this.careerErrorMessage.set('Impossibile aggiornare la carriera.');
+      },
+    });
+  }
+
   private refreshSheet(done: () => void, onError: () => void) {
     this.sheetService.getSheet().subscribe({
       next: (character) => {

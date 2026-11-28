@@ -30,6 +30,13 @@
   @if (character(); as character) {
     <app-character
       [character]="character"
+      [careerClasses]="classes()"
+      [careerDetails]="career()"
+      [isSavingCareer]="isSavingCareer()"
+      [careerErrorMessage]="careerErrorMessage()"
+      (careerClassesRequest)="onCareerClassesRequest()"
+      (careerDetailsRequest)="onCareerDetailsRequest($event)"
+      (careerChange)="onCareerChange($event)"
       [availableAbilities]="availableAbilities()"
       [isLoadingAvailableAbilities]="isLoadingAvailableAbilities()"
       [isAddingAbility]="isAddingAbility()"

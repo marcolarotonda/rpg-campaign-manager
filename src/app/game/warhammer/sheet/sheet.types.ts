@@ -235,12 +235,27 @@ export type ArmourUpdate = { id: number; changes: ArmourInput };
 
 export type ArmourWornChange = { id: number; worn: boolean };
 
+/** A career of the character: the current one or one in its history. */
+export type CharacterCareer = {
+  id: number;
+  name: string;
+  class: NamedRef;
+  level: number;
+  /** name of the level reached (e.g. Recluta) */
+  levelName: string;
+};
+
+/** The career to make current, at which level: an advance or a change of career. */
+export type CareerChange = { careerId: number; level: number };
+
 export type Character = {
   id: number;
   name: string;
   /** woundsUseStrength: false for races whose max wounds skip BF (e.g. Halfling) */
   race: NamedRef & { woundsUseStrength: boolean };
-  career: { id: number; name: string; class: NamedRef; level: number; levelName: string };
+  career: CharacterCareer;
+  /** the careers taken before the current one, the latest first */
+  careerHistory: CharacterCareer[];
   tier: NamedRef;
   standing: number;
   characteristics: CharacterCharacteristic[];
