@@ -16,6 +16,7 @@ import {
   WeaponWieldedChange,
   CatalogueArmour,
   AvailableAbility,
+  AvailableMiracle,
   AvailableTalent,
   CatalogueWeapon,
   Character,
@@ -77,6 +78,18 @@ export class SheetService {
 
   removeTalent(specializationId: number) {
     return this.http.delete<Message>(`${this.apiUrl}/characters/talents/${specializationId}`);
+  }
+
+  getAvailableMiracles() {
+    return this.http.get<AvailableMiracle[]>(`${this.apiUrl}/characters/miracles/available`);
+  }
+
+  addMiracle(miracleId: number) {
+    return this.http.post<Message>(`${this.apiUrl}/characters/miracles`, { miracleId });
+  }
+
+  removeMiracle(miracleId: number) {
+    return this.http.delete<Message>(`${this.apiUrl}/characters/miracles/${miracleId}`);
   }
 
   addItem(body: NewItemBody) {

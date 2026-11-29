@@ -79,6 +79,21 @@
     (talentAdvancementUpdate)="talentAdvancementUpdate.emit($event)"
   />
 
+  @if (character().faith; as faith) {
+    <app-faith
+      [faith]="faith"
+      [sin]="character().sin"
+      [availableMiracles]="availableMiracles()"
+      [isLoadingAvailableMiracles]="isLoadingAvailableMiracles()"
+      [isAddingMiracle]="isAddingMiracle()"
+      [errorMessage]="faithErrorMessage()"
+      (sinUpdate)="sinUpdate.emit($event)"
+      (availableMiraclesRequest)="availableMiraclesRequest.emit()"
+      (miracleAdd)="miracleAdd.emit($event)"
+      (miracleRemove)="miracleRemove.emit($event)"
+    />
+  }
+
   <app-weapons
     [weapons]="character().weapons"
     [characteristics]="character().characteristics"

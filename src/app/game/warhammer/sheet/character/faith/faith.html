@@ -1,0 +1,56 @@
+<app-ornate-box collapsible boxClass="p-4 pt-6">
+  <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">Preghiere</h3>
+
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-3">
+    <p class="text-lg">Culto di {{ cults() }}</p>
+    <p
+      class="flex items-baseline gap-2"
+      appTooltip="In una Prova di Pregare, se il dado delle unità è pari o inferiore ai Punti Peccato si subisce l'Ira degli Dei, anche con un successo."
+    >
+      <span class="text-sm uppercase tracking-wide opacity-70">Punti Peccato</span>
+      <app-editable-number
+        [value]="sin()"
+        valueClass="w-8 font-semibold text-lg"
+        [showAffordance]="false"
+        [min]="0"
+        (valueUpdate)="sinUpdate.emit($event)"
+      />
+    </p>
+  </div>
+
+  @if (faith().blessing; as blessing) {
+    <section class="mb-4">
+      <p class="text-xs uppercase tracking-wide opacity-70 mb-1">Benedizioni</p>
+      <app-prayer-list [prayers]="blessing.blessings" emptyLabel="Nessuna benedizione." />
+      <p class="text-sm opacity-70 mt-1">
+        Ogni +2 LS: +6 m di gittata, +1 bersaglio o +6 Round di durata.
+      </p>
+    </section>
+  }
+
+  @if (faith().invocation; as invocation) {
+    <section>
+      <p class="text-xs uppercase tracking-wide opacity-70 mb-1">Miracoli</p>
+      <app-prayer-list
+        [prayers]="invocation.miracles"
+        emptyLabel="Nessun miracolo."
+        removeLabel="Rimuovi miracolo"
+        (remove)="miracleRemove.emit($event)"
+      />
+      <p class="text-sm opacity-70 mt-1">
+        Ogni +2 LS: gittata, bersagli o durata aumentano del loro valore iniziale.
+      </p>
+      <app-miracle-add
+        [availableMiracles]="availableMiracles()"
+        [isLoading]="isLoadingAvailableMiracles()"
+        [isAdding]="isAddingMiracle()"
+        (availableRequest)="availableMiraclesRequest.emit()"
+        (miracleAdd)="miracleAdd.emit($event)"
+      />
+    </section>
+  }
+
+  @if (errorMessage()) {
+    <p class="text-sm text-error mt-2">{{ errorMessage() }}</p>
+  }
+</app-ornate-box>

@@ -19,6 +19,7 @@ import {
   WeaponWieldedChange,
   CatalogueArmour,
   AvailableAbility,
+  AvailableMiracle,
   AvailableTalent,
   CatalogueWeapon,
   Character,
@@ -69,6 +70,10 @@ export class Sheet {
   isLoadingAvailableTalents = signal(false);
   isAddingTalent = signal(false);
   talentErrorMessage = signal('');
+  availableMiracles = signal<AvailableMiracle[] | null>(null);
+  isLoadingAvailableMiracles = signal(false);
+  isAddingMiracle = signal(false);
+  faithErrorMessage = signal('');
   isDeletingCharacter = signal(false);
   isAddingItem = signal(false);
   itemErrorMessage = signal('');
@@ -273,6 +278,69 @@ export class Sheet {
         });
       },
       error: () => this.statsErrorMessage.set('Impossibile salvare le statistiche.'),
+    });
+  }
+
+  /** Nothing depends on the Sin Points: patched locally. */
+  onSinUpdate(sin: number) {
+    this.faithErrorMessage.set('');
+
+    this.sheetService.updateStats({ sin }).subscribe({
+      next: () => this.character.update((c) => (c ? { ...c, sin } : c)),
+      error: () => this.faithErrorMessage.set('Impossibile salvare i Punti Peccato.'),
+    });
+  }
+
+  onAvailableMiraclesRequest() {
+    this.isLoadingAvailableMiracles.set(true);
+    this.faithErrorMessage.set('');
+
+    this.sheetService.getAvailableMiracles().subscribe({
+      next: (miracles) => {
+        this.availableMiracles.set(miracles);
+        this.isLoadingAvailableMiracles.set(false);
+      },
+      error: () => {
+        this.faithErrorMessage.set('Impossibile caricare i miracoli disponibili.');
+        this.isLoadingAvailableMiracles.set(false);
+      },
+    });
+  }
+
+  onMiracleAdd(miracleId: number) {
+    this.isAddingMiracle.set(true);
+    this.faithErrorMessage.set('');
+
+    this.sheetService.addMiracle(miracleId).subscribe({
+      // the cost of the others grows with each miracle known: the list is reloaded when opened
+      next: () =>
+        this.refreshSheet(
+          () => this.isAddingMiracle.set(false),
+          () =>
+            this.faithErrorMessage.set('Miracolo aggiunto, ma impossibile ricaricare la scheda.'),
+        ),
+      error: (err) => {
+        this.isAddingMiracle.set(false);
+        this.faithErrorMessage.set(
+          err.status === 409
+            ? 'Il personaggio conosce già questo miracolo.'
+            : 'Impossibile aggiungere il miracolo.',
+        );
+      },
+    });
+  }
+
+  onMiracleRemove(miracleId: number) {
+    this.faithErrorMessage.set('');
+
+    this.sheetService.removeMiracle(miracleId).subscribe({
+      next: () =>
+        this.refreshSheet(
+          () => {},
+          () =>
+            this.faithErrorMessage.set('Miracolo rimosso, ma impossibile ricaricare la scheda.'),
+        ),
+      error: () => this.faithErrorMessage.set('Impossibile rimuovere il miracolo.'),
     });
   }
 

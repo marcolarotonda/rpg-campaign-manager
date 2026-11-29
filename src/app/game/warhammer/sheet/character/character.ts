@@ -11,6 +11,7 @@ import {
   WeaponWieldedChange,
   CatalogueArmour,
   AvailableAbility,
+  AvailableMiracle,
   AvailableTalent,
   CatalogueWeapon,
   Character,
@@ -38,6 +39,7 @@ import { Experience } from './experience/experience';
 import { Money } from './money/money';
 import { Movement } from './movement/movement';
 import { SecondaryStats } from './secondary-stats/secondary-stats';
+import { FaithBox } from './faith/faith';
 import { Talents } from './talents/talents';
 import { Weapons } from './weapons/weapons';
 
@@ -54,6 +56,7 @@ import { Weapons } from './weapons/weapons';
     Money,
     Abilities,
     Talents,
+    FaithBox,
     Weapons,
     Armour,
     Items,
@@ -81,6 +84,10 @@ export class CharacterComponent {
   isLoadingAvailableTalents = input(false);
   isAddingTalent = input(false);
   talentErrorMessage = input('');
+  availableMiracles = input<AvailableMiracle[] | null>(null);
+  isLoadingAvailableMiracles = input(false);
+  isAddingMiracle = input(false);
+  faithErrorMessage = input('');
   isDeletingCharacter = input(false);
   isAddingItem = input(false);
   itemErrorMessage = input('');
@@ -108,6 +115,10 @@ export class CharacterComponent {
   talentAdd = output<number>();
   talentRemove = output<number>();
   talentAdvancementUpdate = output<TalentAdvancementUpdate>();
+  sinUpdate = output<number>();
+  availableMiraclesRequest = output<void>();
+  miracleAdd = output<number>();
+  miracleRemove = output<number>();
   characterDelete = output<void>();
   itemAdd = output<NewItemBody>();
   itemUpdate = output<ItemUpdate>();

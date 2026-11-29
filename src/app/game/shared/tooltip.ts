@@ -60,8 +60,18 @@ export class Tooltip implements OnDestroy {
     this.tip = null;
   }
 
-  /** On touch there is no hover: a tap shows the tooltip, the next one hides it. */
+  /**
+   * Pressing a button or link runs its action: the tooltip goes away at once. It must, as the
+   * action may remove the element without destroying this directive (projected content of a panel
+   * that closes), and then no mouseleave would ever hide it.
+   *
+   * Elsewhere, on touch there is no hover: a tap shows the tooltip, the next one hides it.
+   */
   onPointerDown(event: PointerEvent) {
+    if (this.interactive) {
+      this.hide();
+      return;
+    }
     if (event.pointerType !== 'touch') {
       return;
     }

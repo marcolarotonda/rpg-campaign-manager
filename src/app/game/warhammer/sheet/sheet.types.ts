@@ -288,7 +288,32 @@ export type Character = {
   weapons: CharacterWeapon[];
   /** in insertion order */
   armour: CharacterArmour[];
+  /** Sin Points: they matter only to the Blessed (Benedizione, Invocazione) */
+  sin: number;
+  /** null unless the character has Benedizione or Invocazione */
+  faith: Faith | null;
 };
+
+/** A blessing or a miracle: range, targets and duration are text, often a formula. */
+export type Prayer = {
+  id: number;
+  name: string;
+  range: string;
+  targets: string;
+  duration: string;
+  description: string;
+};
+
+/** What Benedizione and Invocazione give, each with the cult of its own specialization. */
+export type Faith = {
+  /** null without Benedizione; else all the blessings of its cult */
+  blessing: { cult: NamedRef; blessings: Prayer[] } | null;
+  /** null without Invocazione; else the miracles picked of its cult */
+  invocation: { cult: NamedRef; miracles: Prayer[] } | null;
+};
+
+/** A miracle of the cult the character can add: the cost is shown, never spent. */
+export type AvailableMiracle = Prayer & { cost: number };
 
 /**
  * The numeric stats the user can set. The max of the pools is computed by the backend, which caps
@@ -306,6 +331,7 @@ export type CharacterStatField =
   | 'expSpent'
   | 'moneyGold'
   | 'moneySilver'
-  | 'moneyCopper';
+  | 'moneyCopper'
+  | 'sin';
 
 export type UpdateCharacterStatsBody = Partial<Pick<Character, CharacterStatField>>;
