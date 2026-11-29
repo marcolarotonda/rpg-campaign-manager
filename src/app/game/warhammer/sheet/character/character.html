@@ -94,6 +94,20 @@
     />
   }
 
+  @if (character().magic; as magic) {
+    <app-magic
+      [magic]="magic"
+      [abilities]="character().abilities"
+      [availableSpells]="availableSpells()"
+      [isLoadingAvailableSpells]="isLoadingAvailableSpells()"
+      [isAddingSpell]="isAddingSpell()"
+      [errorMessage]="magicErrorMessage()"
+      (availableSpellsRequest)="availableSpellsRequest.emit()"
+      (spellAdd)="spellAdd.emit($event)"
+      (spellRemove)="spellRemove.emit($event)"
+    />
+  }
+
   <app-weapons
     [weapons]="character().weapons"
     [characteristics]="character().characteristics"

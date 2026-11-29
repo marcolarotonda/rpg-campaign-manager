@@ -20,6 +20,7 @@ import {
   CatalogueArmour,
   AvailableAbility,
   AvailableMiracle,
+  AvailableSpell,
   AvailableTalent,
   CatalogueWeapon,
   Character,
@@ -74,6 +75,10 @@ export class Sheet {
   isLoadingAvailableMiracles = signal(false);
   isAddingMiracle = signal(false);
   faithErrorMessage = signal('');
+  availableSpells = signal<AvailableSpell[] | null>(null);
+  isLoadingAvailableSpells = signal(false);
+  isAddingSpell = signal(false);
+  magicErrorMessage = signal('');
   isDeletingCharacter = signal(false);
   isAddingItem = signal(false);
   itemErrorMessage = signal('');
@@ -341,6 +346,61 @@ export class Sheet {
             this.faithErrorMessage.set('Miracolo rimosso, ma impossibile ricaricare la scheda.'),
         ),
       error: () => this.faithErrorMessage.set('Impossibile rimuovere il miracolo.'),
+    });
+  }
+
+  onAvailableSpellsRequest() {
+    this.isLoadingAvailableSpells.set(true);
+    this.magicErrorMessage.set('');
+
+    this.sheetService.getAvailableSpells().subscribe({
+      next: (spells) => {
+        this.availableSpells.set(spells);
+        this.isLoadingAvailableSpells.set(false);
+      },
+      error: () => {
+        this.magicErrorMessage.set('Impossibile caricare gli incantesimi disponibili.');
+        this.isLoadingAvailableSpells.set(false);
+      },
+    });
+  }
+
+  onSpellAdd(spellId: number) {
+    this.isAddingSpell.set(true);
+    this.magicErrorMessage.set('');
+
+    this.sheetService.addSpell(spellId).subscribe({
+      // the cost of the others grows with each spell known: the list is reloaded when opened
+      next: () =>
+        this.refreshSheet(
+          () => this.isAddingSpell.set(false),
+          () =>
+            this.magicErrorMessage.set(
+              'Incantesimo aggiunto, ma impossibile ricaricare la scheda.',
+            ),
+        ),
+      error: (err) => {
+        this.isAddingSpell.set(false);
+        this.magicErrorMessage.set(
+          err.status === 409
+            ? 'Il personaggio conosce già questo incantesimo.'
+            : "Impossibile aggiungere l'incantesimo.",
+        );
+      },
+    });
+  }
+
+  onSpellRemove(spellId: number) {
+    this.magicErrorMessage.set('');
+
+    this.sheetService.removeSpell(spellId).subscribe({
+      next: () =>
+        this.refreshSheet(
+          () => {},
+          () =>
+            this.magicErrorMessage.set('Incantesimo rimosso, ma impossibile ricaricare la scheda.'),
+        ),
+      error: () => this.magicErrorMessage.set("Impossibile rimuovere l'incantesimo."),
     });
   }
 

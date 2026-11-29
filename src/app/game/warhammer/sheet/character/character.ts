@@ -12,6 +12,7 @@ import {
   CatalogueArmour,
   AvailableAbility,
   AvailableMiracle,
+  AvailableSpell,
   AvailableTalent,
   CatalogueWeapon,
   Character,
@@ -40,6 +41,7 @@ import { Money } from './money/money';
 import { Movement } from './movement/movement';
 import { SecondaryStats } from './secondary-stats/secondary-stats';
 import { FaithBox } from './faith/faith';
+import { MagicBox } from './magic/magic';
 import { Talents } from './talents/talents';
 import { Weapons } from './weapons/weapons';
 
@@ -57,6 +59,7 @@ import { Weapons } from './weapons/weapons';
     Abilities,
     Talents,
     FaithBox,
+    MagicBox,
     Weapons,
     Armour,
     Items,
@@ -88,6 +91,10 @@ export class CharacterComponent {
   isLoadingAvailableMiracles = input(false);
   isAddingMiracle = input(false);
   faithErrorMessage = input('');
+  availableSpells = input<AvailableSpell[] | null>(null);
+  isLoadingAvailableSpells = input(false);
+  isAddingSpell = input(false);
+  magicErrorMessage = input('');
   isDeletingCharacter = input(false);
   isAddingItem = input(false);
   itemErrorMessage = input('');
@@ -119,6 +126,9 @@ export class CharacterComponent {
   availableMiraclesRequest = output<void>();
   miracleAdd = output<number>();
   miracleRemove = output<number>();
+  availableSpellsRequest = output<void>();
+  spellAdd = output<number>();
+  spellRemove = output<number>();
   characterDelete = output<void>();
   itemAdd = output<NewItemBody>();
   itemUpdate = output<ItemUpdate>();

@@ -17,6 +17,7 @@ import {
   CatalogueArmour,
   AvailableAbility,
   AvailableMiracle,
+  AvailableSpell,
   AvailableTalent,
   CatalogueWeapon,
   Character,
@@ -90,6 +91,18 @@ export class SheetService {
 
   removeMiracle(miracleId: number) {
     return this.http.delete<Message>(`${this.apiUrl}/characters/miracles/${miracleId}`);
+  }
+
+  getAvailableSpells() {
+    return this.http.get<AvailableSpell[]>(`${this.apiUrl}/characters/spells/available`);
+  }
+
+  addSpell(spellId: number) {
+    return this.http.post<Message>(`${this.apiUrl}/characters/spells`, { spellId });
+  }
+
+  removeSpell(spellId: number) {
+    return this.http.delete<Message>(`${this.apiUrl}/characters/spells/${spellId}`);
   }
 
   addItem(body: NewItemBody) {

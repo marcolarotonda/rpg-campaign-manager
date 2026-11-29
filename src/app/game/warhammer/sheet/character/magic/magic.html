@@ -1,0 +1,103 @@
+<app-ornate-box collapsible boxClass="p-4 pt-6">
+  <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">Magia</h3>
+
+  <!-- the casting and channelling skills on one row; each tooltip sits on its own label and value -->
+  <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 mb-3">
+    <span
+      class="inline-flex items-baseline gap-2"
+      appTooltip="Prova di Lancio: l'incantesimo riesce se il LS è pari o superiore al suo VL."
+    >
+      <span class="text-sm uppercase tracking-wide opacity-70">Linguaggio (Magico)</span>
+      @if (languageMagick() !== null) {
+        <span class="font-semibold text-lg">{{ languageMagick() }}</span>
+      } @else {
+        <span class="text-sm opacity-60 italic">non appreso: senza non si può lanciare</span>
+      }
+    </span>
+    @for (lore of lores(); track lore.id) {
+      <span
+        class="inline-flex items-baseline gap-2"
+        appTooltip="Prova Prolungata: si accumulano LS round dopo round fino al VL, poi si lancia come se il VL fosse 0. Un doppio o un tiro che finisce con 0 causa un Incidente Magico Maggiore."
+      >
+        <span class="text-sm uppercase tracking-wide opacity-70">{{ lore.channellingLabel }}</span>
+        @if (lore.channelling !== null) {
+          <span class="font-semibold text-lg">{{ lore.channelling }}</span>
+        } @else {
+          <span class="text-sm opacity-60 italic">non appreso</span>
+        }
+      </span>
+    }
+  </div>
+
+  @for (lore of lores(); track lore.id) {
+    <section class="mb-4">
+      <p class="text-lg">{{ lore.name }}</p>
+      <details class="group text-sm mb-1">
+        <summary class="cursor-pointer list-none opacity-70">
+          <span class="inline-block w-3 opacity-50 group-open:rotate-90 transition-transform"
+            >›</span
+          >
+          Regola del sapere{{ lore.ingredients ? ' e ingredienti' : '' }}
+        </summary>
+        <div class="pl-4 pt-1 flex flex-col gap-1">
+          <p class="opacity-80">{{ lore.description }}</p>
+          @if (lore.ingredients) {
+            <p>
+              <span class="font-semibold">Ingredienti.</span>
+              <span class="opacity-80"> {{ lore.ingredients }}</span>
+            </p>
+          }
+        </div>
+      </details>
+      <app-power-list
+        [powers]="lore.spells"
+        emptyLabel="Nessun incantesimo del sapere."
+        removeLabel="Rimuovi incantesimo"
+        (remove)="spellRemove.emit($event)"
+      />
+    </section>
+  }
+
+  @if (magic().arcane; as arcane) {
+    <section class="mb-4">
+      <p class="text-xs uppercase tracking-wide opacity-70 mb-1">Incantesimi Arcani</p>
+      <app-power-list
+        [powers]="arcane"
+        emptyLabel="Nessun incantesimo arcano."
+        removeLabel="Rimuovi incantesimo"
+        (remove)="spellRemove.emit($event)"
+      />
+      <p class="text-sm opacity-70 mt-1">
+        Durata con «+»: al termine si può fare una Prova di Volontà per estenderla di 1 Round.
+      </p>
+    </section>
+  }
+
+  @if (magic().minor; as minor) {
+    <section class="mb-4">
+      <p class="text-xs uppercase tracking-wide opacity-70 mb-1">Incantesimi Minori</p>
+      <app-power-list
+        [powers]="minor"
+        emptyLabel="Nessun incantesimo minore."
+        removeLabel="Rimuovi incantesimo"
+        (remove)="spellRemove.emit($event)"
+      />
+    </section>
+  }
+
+  <p class="text-sm opacity-70">
+    Ogni +2 LS oltre il VL: gittata, area, durata o bersagli aumentano del valore indicato.
+  </p>
+
+  <app-spell-add
+    [availableSpells]="availableSpells()"
+    [isLoading]="isLoadingAvailableSpells()"
+    [isAdding]="isAddingSpell()"
+    (availableRequest)="availableSpellsRequest.emit()"
+    (spellAdd)="spellAdd.emit($event)"
+  />
+
+  @if (errorMessage()) {
+    <p class="text-sm text-error mt-2">{{ errorMessage() }}</p>
+  }
+</app-ornate-box>

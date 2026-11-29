@@ -292,6 +292,8 @@ export type Character = {
   sin: number;
   /** null unless the character has Benedizione or Invocazione */
   faith: Faith | null;
+  /** null unless the character has Magia Minore, Magia Arcana or Magia del Caos */
+  magic: Magic | null;
 };
 
 /** A blessing or a miracle: range, targets and duration are text, often a formula. */
@@ -314,6 +316,40 @@ export type Faith = {
 
 /** A miracle of the cult the character can add: the cost is shown, never spent. */
 export type AvailableMiracle = Prayer & { cost: number };
+
+/** A spell: the format of a prayer plus its Valore di Lancio. */
+export type Spell = Prayer & { cn: number };
+
+export type SpellKind = 'minor' | 'arcane' | 'lore';
+
+/** A lore of the character, with the spells it memorized of it. */
+export type CharacterLore = {
+  id: number;
+  name: string;
+  /** the lore's own rule */
+  description: string;
+  ingredients: string | null;
+  /** the Incanalare channelled (an ability specialization) and its Wind, null for the generic one */
+  wind: { specializationId: number; name: string | null };
+  spells: Spell[];
+};
+
+/** The spells memorized, grouped as Magia Minore, Arcana and del Caos give access to them. */
+export type Magic = {
+  /** null without Magia Minore */
+  minor: Spell[] | null;
+  /** null without a lore */
+  arcane: Spell[] | null;
+  lores: CharacterLore[];
+};
+
+/** A spell the character can memorize: the cost is shown, never spent. */
+export type AvailableSpell = Spell & {
+  kind: SpellKind;
+  /** the name of its lore, null for petty and arcane spells */
+  lore: string | null;
+  cost: number;
+};
 
 /**
  * The numeric stats the user can set. The max of the pools is computed by the backend, which caps

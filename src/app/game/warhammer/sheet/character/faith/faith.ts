@@ -4,7 +4,7 @@ import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { Tooltip } from '@game/shared/tooltip';
 import { AvailableMiracle, Faith } from '@game/warhammer/sheet/sheet.types';
 import { MiracleAdd } from './miracle-add/miracle-add';
-import { PrayerList } from './prayer-list/prayer-list';
+import { PowerList } from '../power-list/power-list';
 
 /**
  * What the talents Benedizione and Invocazione give: the blessings of the cult (all of them), the
@@ -12,7 +12,7 @@ import { PrayerList } from './prayer-list/prayer-list';
  */
 @Component({
   selector: 'app-faith',
-  imports: [OrnateBox, EditableNumber, Tooltip, PrayerList, MiracleAdd],
+  imports: [OrnateBox, EditableNumber, Tooltip, PowerList, MiracleAdd],
   templateUrl: './faith.html',
   styleUrl: './faith.css',
 })

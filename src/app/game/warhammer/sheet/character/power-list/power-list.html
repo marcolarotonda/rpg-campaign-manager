@@ -1,0 +1,35 @@
+@if (powers().length === 0) {
+  <p class="text-base opacity-60 italic">{{ emptyLabel() }}</p>
+} @else {
+  <ul class="flex flex-col">
+    @for (power of powers(); track power.id) {
+      <li class="flex items-start gap-3 border-b border-dotted border-base-300 last:border-0">
+        <details class="group flex-1 min-w-0 py-1.5">
+          <summary class="cursor-pointer list-none flex items-baseline gap-2">
+            <span class="inline-block w-3 opacity-50 group-open:rotate-90 transition-transform"
+              >›</span
+            >
+            <span class="flex-1">{{ power.name }}</span>
+            @if (power.cn !== undefined) {
+              <span class="text-sm font-semibold shrink-0">VL {{ power.cn }}</span>
+            }
+          </summary>
+          <div class="pl-4 pt-1 text-sm flex flex-col gap-1">
+            <p class="flex flex-wrap gap-x-4">
+              <span><span class="font-semibold">Gittata.</span> {{ power.range }}</span>
+              <span><span class="font-semibold">Bersagli.</span> {{ power.targets }}</span>
+              <span><span class="font-semibold">Durata.</span> {{ power.duration }}</span>
+            </p>
+            <p class="opacity-80 whitespace-pre-line">{{ power.description }}</p>
+          </div>
+        </details>
+
+        @if (removeLabel(); as label) {
+          <div class="py-1.5 shrink-0">
+            <app-confirm-delete [label]="label" (confirmed)="remove.emit(power.id)" />
+          </div>
+        }
+      </li>
+    }
+  </ul>
+}

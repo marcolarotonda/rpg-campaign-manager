@@ -21,7 +21,7 @@
   @if (faith().blessing; as blessing) {
     <section class="mb-4">
       <p class="text-xs uppercase tracking-wide opacity-70 mb-1">Benedizioni</p>
-      <app-prayer-list [prayers]="blessing.blessings" emptyLabel="Nessuna benedizione." />
+      <app-power-list [powers]="blessing.blessings" emptyLabel="Nessuna benedizione." />
       <p class="text-sm opacity-70 mt-1">
         Ogni +2 LS: +6 m di gittata, +1 bersaglio o +6 Round di durata.
       </p>
@@ -31,8 +31,8 @@
   @if (faith().invocation; as invocation) {
     <section>
       <p class="text-xs uppercase tracking-wide opacity-70 mb-1">Miracoli</p>
-      <app-prayer-list
-        [prayers]="invocation.miracles"
+      <app-power-list
+        [powers]="invocation.miracles"
         emptyLabel="Nessun miracolo."
         removeLabel="Rimuovi miracolo"
         (remove)="miracleRemove.emit($event)"

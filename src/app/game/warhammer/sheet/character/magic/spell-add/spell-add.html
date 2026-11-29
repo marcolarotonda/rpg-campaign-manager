@@ -1,0 +1,56 @@
+<app-inline-add-panel
+  #panel
+  closeOnOutsideClick
+  toggleLabel="+ Aggiungi incantesimo"
+  panelTitle="Scegli un incantesimo da memorizzare"
+  (opened)="onOpened()"
+>
+  @if (isLoading()) {
+    <p class="text-base opacity-60 italic text-center">Caricamento incantesimi...</p>
+  } @else if (!availableSpells() || availableSpells()!.length === 0) {
+    <p class="text-base opacity-60 italic text-center">Nessun incantesimo disponibile.</p>
+  } @else {
+    <input
+      appAutoFocus
+      type="search"
+      class="input input-sm w-full"
+      placeholder="Cerca incantesimo..."
+      aria-label="Cerca incantesimo"
+      [ngModel]="search()"
+      (ngModelChange)="search.set($event)"
+    />
+
+    @if (groups().length === 0) {
+      <p class="text-base opacity-60 italic text-center">Nessun incantesimo trovato.</p>
+    } @else {
+      <div class="flex flex-col gap-2 max-h-80 overflow-y-auto">
+        @for (group of groups(); track group.name) {
+          <section>
+            <p class="text-xs uppercase tracking-wide opacity-70 mb-1">{{ group.name }}</p>
+            <ul class="flex flex-col gap-1.5 text-base">
+              @for (spell of group.spells; track spell.id) {
+                <li>
+                  <button
+                    type="button"
+                    class="w-full flex items-baseline gap-2 text-left rounded-sm border border-base-300 bg-base-100 px-2 py-1.5 cursor-pointer transition-colors hover:border-success hover:bg-success/10 disabled:cursor-not-allowed disabled:opacity-50"
+                    [disabled]="isAdding()"
+                    [appTooltip]="spell.description"
+                    (click)="selectSpell(spell.id, panel)"
+                  >
+                    <span class="text-success font-bold">+</span>
+                    <span class="flex-1">{{ spell.name }}</span>
+                    <span class="text-sm font-semibold shrink-0">VL {{ spell.cn }}</span>
+                    <span class="text-sm opacity-70 shrink-0 w-20 text-right">{{
+                      costLabel(spell.cost)
+                    }}</span>
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
+      </div>
+    }
+    <p class="text-sm opacity-70">I PE non vengono scalati in automatico.</p>
+  }
+</app-inline-add-panel>
