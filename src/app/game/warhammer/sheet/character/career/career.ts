@@ -1,13 +1,6 @@
-import {
-  Component,
-  computed,
-  ElementRef,
-  input,
-  output,
-  signal,
-  viewChild,
-} from '@angular/core';
+import { Component, computed, ElementRef, input, output, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ConfirmDelete } from '@game/shared/confirm-delete/confirm-delete';
 import { OrnateBox } from '@game/shared/ornate-box/ornate-box';
 import { CareerLevelDetails } from '@game/warhammer/sheet/character-creation/career-level/career-level';
 import {
@@ -20,11 +13,12 @@ import { CareerChange, Character } from '@game/warhammer/sheet/sheet.types';
  * The current career, the ones taken before, and the two ways to move on: changing level in the
  * current career (the next one by default, a lower one to undo an advance), or changing career at
  * a chosen level. Nothing is checked (level completed, experience)
- * and nothing is added: the player, or the master, decides.
+ * and nothing is added: the player, or the master, decides. A career taken by mistake can be removed:
+ * a previous one leaves the history, the current one undoes the change (back to the previous one).
  */
 @Component({
   selector: 'app-career',
-  imports: [OrnateBox, FormsModule, CareerLevelDetails],
+  imports: [OrnateBox, FormsModule, CareerLevelDetails, ConfirmDelete],
   templateUrl: './career.html',
   styleUrl: './career.css',
   host: {
@@ -44,6 +38,8 @@ export class Career {
   /** The career whose levels are needed. */
   careerRequest = output<number>();
   careerChange = output<CareerChange>();
+  /** A career to remove: from the history, or the current one to undo a change of career. */
+  careerRemove = output<number>();
 
   mode = signal<'level' | 'change' | null>(null);
   selectedClassId = signal<number | null>(null);

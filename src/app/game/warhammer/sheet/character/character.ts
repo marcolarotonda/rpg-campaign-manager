@@ -112,6 +112,7 @@ export class CharacterComponent {
   careerClassesRequest = output<void>();
   careerDetailsRequest = output<number>();
   careerChange = output<CareerChange>();
+  careerRemove = output<number>();
   availableAbilitiesRequest = output<void>();
   abilityAdd = output<number>();
   abilityRemove = output<number>();

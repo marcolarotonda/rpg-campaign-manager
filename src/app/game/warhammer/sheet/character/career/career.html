@@ -2,10 +2,19 @@
   <h3 boxTitle class="text-lg text-primary tracking-wide mb-3">Carriera</h3>
 
   @let c = current();
-  <p class="text-lg">
-    {{ c.name }}
-    <span class="text-sm opacity-70">· {{ c.levelName }} (livello {{ c.level }})</span>
-  </p>
+  <div class="flex items-center justify-between gap-2">
+    <p class="text-lg">
+      {{ c.name }}
+      <span class="text-sm opacity-70">· {{ c.levelName }} (livello {{ c.level }})</span>
+    </p>
+    <!-- undoes a change of career: the previous one becomes current again -->
+    @if (history().length > 0 && !isSaving()) {
+      <app-confirm-delete
+        label="Annulla il cambio: torna alla carriera precedente"
+        (confirmed)="careerRemove.emit(c.id)"
+      />
+    }
+  </div>
   <p class="text-sm opacity-70">
     {{ c.class.name }} · Status {{ character().tier.name }} {{ character().standing }}
   </p>
@@ -15,11 +24,19 @@
       <p class="text-xs uppercase tracking-wide opacity-70 mb-1">Carriere precedenti</p>
       <ul class="flex flex-col gap-0.5">
         @for (past of history(); track past.id) {
-          <li>
-            {{ past.name }}
-            <span class="text-sm opacity-70"
-              >· {{ past.levelName }} (livello {{ past.level }}) — {{ past.class.name }}</span
-            >
+          <li class="flex items-center justify-between gap-2">
+            <span>
+              {{ past.name }}
+              <span class="text-sm opacity-70"
+                >· {{ past.levelName }} (livello {{ past.level }}) — {{ past.class.name }}</span
+              >
+            </span>
+            @if (!isSaving()) {
+              <app-confirm-delete
+                label="Rimuovi dallo storico"
+                (confirmed)="careerRemove.emit(past.id)"
+              />
+            }
           </li>
         }
       </ul>

@@ -793,6 +793,25 @@ export class Sheet {
     });
   }
 
+  onCareerRemove(careerId: number) {
+    this.isSavingCareer.set(true);
+    this.careerErrorMessage.set('');
+
+    this.sheetService.removeCareer(careerId).subscribe({
+      // reloaded rather than patched locally: removing the current career changes tier and standing
+      next: () =>
+        this.refreshSheet(
+          () => this.isSavingCareer.set(false),
+          () =>
+            this.careerErrorMessage.set('Carriera rimossa, ma impossibile ricaricare la scheda.'),
+        ),
+      error: () => {
+        this.isSavingCareer.set(false);
+        this.careerErrorMessage.set('Impossibile rimuovere la carriera.');
+      },
+    });
+  }
+
   private refreshSheet(done: () => void, onError: () => void) {
     this.sheetService.getSheet().subscribe({
       next: (character) => {

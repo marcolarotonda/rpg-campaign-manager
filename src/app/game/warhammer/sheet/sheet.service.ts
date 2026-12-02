@@ -171,6 +171,14 @@ export class SheetService {
     return this.http.put<Message>(`${this.apiUrl}/characters/career`, change);
   }
 
+  /**
+   * Removes a career taken by mistake: a previous one leaves the history, the current one undoes
+   * the change (back to the previous career). The only career cannot be removed.
+   */
+  removeCareer(careerId: number) {
+    return this.http.delete<Message>(`${this.apiUrl}/characters/careers/${careerId}`);
+  }
+
   setArmourWorn({ id, worn }: ArmourWornChange) {
     return this.http.patch<Message>(`${this.apiUrl}/characters/armour/${id}`, { worn });
   }
