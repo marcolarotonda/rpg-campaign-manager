@@ -26,12 +26,12 @@ In development the app calls the services on `localhost:3000-3003`
 
 ## Commands
 
-| Command | |
-|---|---|
-| `ng serve` | development server, Warhammer (default); `--configuration game-lut-dev` for L'Ultima Torcia |
-| `npm run build:warhammer`, `npm run build:lut` | production build in `dist/campaign-manager/browser/` (a plain `ng build` selects no game) |
-| `ng test` | unit tests (Vitest) |
-| `npm run lint`, `npm run format` | |
+| Command                                        |                                                                                             |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `ng serve`                                     | development server, Warhammer (default); `--configuration game-lut-dev` for L'Ultima Torcia |
+| `npm run build:warhammer`, `npm run build:lut` | production build in `dist/campaign-manager/browser/` (a plain `ng build` selects no game)   |
+| `ng test`                                      | unit tests (Vitest)                                                                         |
+| `npm run lint`, `npm run format`               |                                                                                             |
 
 ## Image
 
