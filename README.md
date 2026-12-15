@@ -20,9 +20,9 @@ It needs the backends (auth-server, the game's backend, youtube-stream): the who
 runs from [rpg-platform](https://github.com/marcolarotonda/rpg-platform) with `dev/start.sh warhammer` (or `lut`), on
 http://localhost:4200. See [dev/README.md](https://github.com/marcolarotonda/rpg-platform/blob/main/dev/README.md).
 
-In development the app calls the services on `localhost:3000-3003`
-(`src/environments/environment.ts`); in production on relative paths (`/auth/v1`,
-`/warhammer/v1`...), routed by a reverse proxy.
+The app calls the services on relative paths (`/auth/v1`, `/warhammer/v1`...): in development
+`ng serve` proxies them (`proxy.conf.mjs`; by default to `localhost:3000-3003`, or to
+`AUTH_URL`, `LUT_URL`, `YOUTUBE_STREAM_URL` and `WARHAMMER_URL`), in production a reverse proxy.
 
 ## Commands
 

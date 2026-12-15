@@ -142,6 +142,9 @@
         },
         "serve": {
           "builder": "@angular/build:dev-server",
+          "options": {
+            "proxyConfig": "proxy.conf.mjs"
+          },
           "configurations": {
             "game-lut-dev": {
               "buildTarget": "campaign-manager:build:development,game-lut"
